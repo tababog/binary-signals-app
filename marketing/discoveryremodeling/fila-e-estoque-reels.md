@@ -76,3 +76,14 @@ O Trial que for bem (decisão pelos insights de 24 h) é compartilhado com todos
 - Plano: Trial na quinta 19/11 às 14h30 de Connecticut (o Alessandro posta). Leitura de 24 h na sexta; se for bem, "Compartilhar com todos".
 - Teste de cores: cap. 2 verde saiu como Trial em 18/11. Cap. 2 vermelho CANCELADO (decisão do Alessandro em 20/11: não vai postar). O teste fica amarelo × verde.
 - Autorização das pessoas que aparecem: confirmada pelo Alessandro em 18/11.
+
+## Série "Lance ou fuga?" (visitas de campo de 30/11, 14 casas que vão a leilão; nenhuma é nossa)
+Vídeos brutos: Drive "Visita de campo NY 30 nov" (id 1KiMYupvFb68Th95doH42-cHYDNfqyC-y).
+Formato fixo de cada Reel (25 a 35 s), decidido pelo Claude em 29/11:
+1. 0–2 s: a pior/melhor imagem da casa + faixa "VAI A LEILÃO" + contador "CASA 3/14" + pergunta "VOCÊ DARIA LANCE?".
+2. Meio: a fala dele com legenda palavra a palavra; cada problema citado ganha círculo/seta animada e zoom rápido (telhado, trailer, lixo, estrutura).
+3. Suspense: "Minha resposta..." (1 s de pausa, música para).
+4. Carimbo na tela com som: verde "LANCE ✅" ou vermelho "FUGA ❌".
+5. Final: "E você? SIM ou NÃO 👇 · Me segue para a próxima casa".
+Extra: um Reel-resumo "14 casas em 1 dia: só X passaram" (placar com todos os carimbos), para fechar a série.
+Sem número da casa, placa ou rua (borrar); casa com morador: só de passagem, sem pessoas.
