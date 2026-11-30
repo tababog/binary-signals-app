@@ -504,3 +504,7 @@ Regras: usar a descrição do produto (interior/exterior, uso). Se uma linha nã
 - REDUZIDAS: leitura da Central e recibos só 1x/dia (18h47 CT); Secretário só o e-mail da manhã (6h53 CT, "Seu dia hoje"), sem o "Fechamento".
 - Mantidas: analista de crescimento (diário), ouvidor (quarta), concorrentes (sexta), aplicativos (segunda), varredura de leilões (sexta), publicação do Instagram até 29/11.
 - Não criar rotina nova nem aumentar frequência sem pedir a ele. Conversas longas gastam muito: quando o histórico ficar grande, sugerir abrir uma conversa nova com resumo.
+
+## "Hoje" e "amanhã" = data de Connecticut (30/11)
+- Erro de 30/11: o Alessandro aprovou "postar amanhã" às 23h30 de Connecticut do dia 29 (já era dia 30 no horário UTC) e o Claude agendou para 01/12. Ele queria 30/11.
+- Regra: "hoje", "amanhã" e dias da semana sempre pela data e hora de CONNECTICUT (America/New_York) no momento em que ele escreveu. Na dúvida, confirmar a data no próprio aviso ("sai segunda 30/11, 12h CT").
