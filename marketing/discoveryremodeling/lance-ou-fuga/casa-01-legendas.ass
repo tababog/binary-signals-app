@@ -1,0 +1,154 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,Inter,78,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,7,2,2,60,60,520,1
+Style: Top,Inter,72,&H00000000,&H00000000,&H0000D7FF,&H0000D7FF,-1,0,0,0,100,100,0,0,3,18,0,8,50,50,300,1
+Style: Tag,Inter,40,&H00FFFFFF,&H00FFFFFF,&H002D2DE6,&H002D2DE6,-1,0,0,0,100,100,1,0,3,12,0,7,60,60,170,1
+Style: Cnt,Inter,40,&H00000000,&H00000000,&H00FFFFFF,&H00FFFFFF,-1,0,0,0,100,100,1,0,3,12,0,9,60,60,170,1
+Style: Stamp,Inter,130,&H00FFFFFF,&H00FFFFFF,&H002D2DE6,&H002D2DE6,-1,0,0,0,100,100,6,0,3,26,0,5,0,0,0,1
+Style: Big,Inter,84,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,7,2,5,60,60,0,1
+Style: Box,Inter,62,&H00000000,&H00000000,&H0000D7FF,&H0000D7FF,-1,0,0,0,100,100,0,0,3,16,0,5,60,60,0,1
+Style: Sm,Inter,52,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,5,1,5,60,60,0,1
+
+Style: Lbl,Inter,40,&H00FFFFFF,&H00FFFFFF,&H00000000,&HB0000000,-1,0,0,0,100,100,2,0,3,14,0,5,0,0,0,1
+Style: Val,Inter,96,&H0050E650,&H0050E650,&H00000000,&HB0000000,-1,0,0,0,100,100,0,0,1,6,2,5,0,0,0,1
+Style: ValY,Inter,96,&H0000D7FF,&H0000D7FF,&H00000000,&HB0000000,-1,0,0,0,100,100,0,0,1,6,2,5,0,0,0,1
+Style: Pill,Inter,46,&H00FFFFFF,&H00FFFFFF,&H002D2DE6,&H002D2DE6,-1,0,0,0,100,100,1,0,3,14,0,5,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.20,0:00:00.64,Sub,,0,0,0,,{\c&H00D7FF&}E{\c&HFFFFFF&} QUE NOTA
+Dialogue: 0,0:00:00.64,0:00:00.76,Sub,,0,0,0,,E {\c&H00D7FF&}QUE{\c&HFFFFFF&} NOTA
+Dialogue: 0,0:00:00.76,0:00:01.06,Sub,,0,0,0,,E QUE {\c&H00D7FF&}NOTA{\c&HFFFFFF&}
+Dialogue: 0,0:00:01.06,0:00:01.38,Sub,,0,0,0,,{\c&H00D7FF&}VOCÊ{\c&HFFFFFF&} DARIA PRA
+Dialogue: 0,0:00:01.38,0:00:01.66,Sub,,0,0,0,,VOCÊ {\c&H00D7FF&}DARIA{\c&HFFFFFF&} PRA
+Dialogue: 0,0:00:01.66,0:00:01.80,Sub,,0,0,0,,VOCÊ DARIA {\c&H00D7FF&}PRA{\c&HFFFFFF&}
+Dialogue: 0,0:00:01.80,0:00:01.96,Sub,,0,0,0,,{\c&H00D7FF&}ESSA{\c&HFFFFFF&} CASA AQUI,
+Dialogue: 0,0:00:01.96,0:00:02.20,Sub,,0,0,0,,ESSA {\c&H00D7FF&}CASA{\c&HFFFFFF&} AQUI,
+Dialogue: 0,0:00:02.20,0:00:02.42,Sub,,0,0,0,,ESSA CASA {\c&H00D7FF&}AQUI,{\c&HFFFFFF&}
+Dialogue: 0,0:00:02.42,0:00:02.70,Sub,,0,0,0,,{\c&H00D7FF&}Ó.{\c&HFFFFFF&}
+Dialogue: 0,0:00:02.76,0:00:02.96,Sub,,0,0,0,,{\c&H00D7FF&}ESSA{\c&HFFFFFF&} CASA TÁ
+Dialogue: 0,0:00:02.96,0:00:03.14,Sub,,0,0,0,,ESSA {\c&H00D7FF&}CASA{\c&HFFFFFF&} TÁ
+Dialogue: 0,0:00:03.14,0:00:03.28,Sub,,0,0,0,,ESSA CASA {\c&H00D7FF&}TÁ{\c&HFFFFFF&}
+Dialogue: 0,0:00:03.28,0:00:03.36,Sub,,0,0,0,,{\c&H00D7FF&}INDO{\c&HFFFFFF&} PRA LEILÃO
+Dialogue: 0,0:00:03.36,0:00:03.50,Sub,,0,0,0,,INDO {\c&H00D7FF&}PRA{\c&HFFFFFF&} LEILÃO
+Dialogue: 0,0:00:03.50,0:00:03.76,Sub,,0,0,0,,INDO PRA {\c&H00D7FF&}LEILÃO{\c&HFFFFFF&}
+Dialogue: 0,0:00:03.76,0:00:04.20,Sub,,0,0,0,,{\c&H00D7FF&}TAMBÉM.{\c&HFFFFFF&}
+Dialogue: 0,0:00:04.38,0:00:04.82,Sub,,0,0,0,,{\c&H00D7FF&}O{\c&HFFFFFF&} TELHADO TÁ
+Dialogue: 0,0:00:04.82,0:00:05.12,Sub,,0,0,0,,O {\c&H00D7FF&}TELHADO{\c&HFFFFFF&} TÁ
+Dialogue: 0,0:00:05.12,0:00:05.32,Sub,,0,0,0,,O TELHADO {\c&H00D7FF&}TÁ{\c&HFFFFFF&}
+Dialogue: 0,0:00:05.32,0:00:05.96,Sub,,0,0,0,,{\c&H00D7FF&}BOM,{\c&HFFFFFF&}
+Dialogue: 0,0:00:05.96,0:00:06.02,Sub,,0,0,0,,{\c&H00D7FF&}A{\c&HFFFFFF&} ENTRADA ALI
+Dialogue: 0,0:00:06.02,0:00:06.26,Sub,,0,0,0,,A {\c&H00D7FF&}ENTRADA{\c&HFFFFFF&} ALI
+Dialogue: 0,0:00:06.26,0:00:06.48,Sub,,0,0,0,,A ENTRADA {\c&H00D7FF&}ALI{\c&HFFFFFF&}
+Dialogue: 0,0:00:06.48,0:00:06.62,Sub,,0,0,0,,{\c&H00D7FF&}TÁ{\c&HFFFFFF&} UM POUQUINHO
+Dialogue: 0,0:00:06.62,0:00:06.74,Sub,,0,0,0,,TÁ {\c&H00D7FF&}UM{\c&HFFFFFF&} POUQUINHO
+Dialogue: 0,0:00:06.74,0:00:06.96,Sub,,0,0,0,,TÁ UM {\c&H00D7FF&}POUQUINHO{\c&HFFFFFF&}
+Dialogue: 0,0:00:06.96,0:00:07.40,Sub,,0,0,0,,{\c&H00D7FF&}RUIM.{\c&HFFFFFF&}
+Dialogue: 0,0:00:07.62,0:00:08.26,Sub,,0,0,0,,{\c&H00D7FF&}RELÓGIO{\c&HFFFFFF&} TÁ NOVO.
+Dialogue: 0,0:00:08.26,0:00:08.38,Sub,,0,0,0,,RELÓGIO {\c&H00D7FF&}TÁ{\c&HFFFFFF&} NOVO.
+Dialogue: 0,0:00:08.38,0:00:08.99,Sub,,0,0,0,,RELÓGIO TÁ {\c&H00D7FF&}NOVO.{\c&HFFFFFF&}
+Dialogue: 0,0:00:14.96,0:00:15.64,Sub,,0,0,0,,{\c&H00D7FF&}AQUI,{\c&HFFFFFF&}
+Dialogue: 0,0:00:15.64,0:00:16.03,Sub,,0,0,0,,{\c&H00D7FF&}Ó.{\c&HFFFFFF&}
+Dialogue: 0,0:00:16.06,0:00:16.48,Sub,,0,0,0,,{\c&H00D7FF&}CONDIÇÃO{\c&HFFFFFF&} DA CASA.
+Dialogue: 0,0:00:16.48,0:00:16.64,Sub,,0,0,0,,CONDIÇÃO {\c&H00D7FF&}DA{\c&HFFFFFF&} CASA.
+Dialogue: 0,0:00:16.64,0:00:17.25,Sub,,0,0,0,,CONDIÇÃO DA {\c&H00D7FF&}CASA.{\c&HFFFFFF&}
+Dialogue: 0,0:00:17.48,0:00:17.92,Sub,,0,0,0,,{\c&H00D7FF&}TERIA{\c&HFFFFFF&} DE COMPRAR.
+Dialogue: 0,0:00:17.92,0:00:17.96,Sub,,0,0,0,,TERIA {\c&H00D7FF&}DE{\c&HFFFFFF&} COMPRAR.
+Dialogue: 0,0:00:17.96,0:00:18.34,Sub,,0,0,0,,TERIA DE {\c&H00D7FF&}COMPRAR.{\c&HFFFFFF&}
+Dialogue: 0,0:00:18.34,0:00:18.58,Sub,,0,0,0,,{\c&H00D7FF&}TERIA{\c&HFFFFFF&} A CORAGEM
+Dialogue: 0,0:00:18.58,0:00:18.66,Sub,,0,0,0,,TERIA {\c&H00D7FF&}A{\c&HFFFFFF&} CORAGEM
+Dialogue: 0,0:00:18.66,0:00:18.82,Sub,,0,0,0,,TERIA A {\c&H00D7FF&}CORAGEM{\c&HFFFFFF&}
+Dialogue: 0,0:00:18.82,0:00:18.90,Sub,,0,0,0,,{\c&H00D7FF&}DE{\c&HFFFFFF&} COMPRAR UMA
+Dialogue: 0,0:00:18.90,0:00:19.00,Sub,,0,0,0,,DE {\c&H00D7FF&}COMPRAR{\c&HFFFFFF&} UMA
+Dialogue: 0,0:00:19.00,0:00:19.12,Sub,,0,0,0,,DE COMPRAR {\c&H00D7FF&}UMA{\c&HFFFFFF&}
+Dialogue: 0,0:00:19.12,0:00:19.30,Sub,,0,0,0,,{\c&H00D7FF&}CASA{\c&HFFFFFF&} AQUI.
+Dialogue: 0,0:00:19.30,0:00:19.60,Sub,,0,0,0,,CASA {\c&H00D7FF&}AQUI.{\c&HFFFFFF&}
+Dialogue: 0,0:00:22.06,0:00:22.50,Sub,,0,0,0,,{\c&H00D7FF&}MUITO{\c&HFFFFFF&} MUITA COISA
+Dialogue: 0,0:00:22.50,0:00:22.94,Sub,,0,0,0,,MUITO {\c&H00D7FF&}MUITA{\c&HFFFFFF&} COISA
+Dialogue: 0,0:00:22.94,0:00:23.30,Sub,,0,0,0,,MUITO MUITA {\c&H00D7FF&}COISA{\c&HFFFFFF&}
+Dialogue: 0,0:00:23.30,0:00:23.46,Sub,,0,0,0,,{\c&H00D7FF&}PRA{\c&HFFFFFF&} FAZER NESSA
+Dialogue: 0,0:00:23.46,0:00:23.68,Sub,,0,0,0,,PRA {\c&H00D7FF&}FAZER{\c&HFFFFFF&} NESSA
+Dialogue: 0,0:00:23.68,0:00:23.86,Sub,,0,0,0,,PRA FAZER {\c&H00D7FF&}NESSA{\c&HFFFFFF&}
+Dialogue: 0,0:00:23.86,0:00:24.10,Sub,,0,0,0,,{\c&H00D7FF&}CASA{\c&HFFFFFF&} AQUI.
+Dialogue: 0,0:00:24.10,0:00:24.40,Sub,,0,0,0,,CASA {\c&H00D7FF&}AQUI.{\c&HFFFFFF&}
+Dialogue: 0,0:00:24.58,0:00:25.06,Sub,,0,0,0,,{\c&H00D7FF&}EU{\c&HFFFFFF&} NÃO TERIA
+Dialogue: 0,0:00:25.06,0:00:25.54,Sub,,0,0,0,,EU {\c&H00D7FF&}NÃO{\c&HFFFFFF&} TERIA
+Dialogue: 0,0:00:25.54,0:00:25.76,Sub,,0,0,0,,EU NÃO {\c&H00D7FF&}TERIA{\c&HFFFFFF&}
+Dialogue: 0,0:00:25.76,0:00:25.88,Sub,,0,0,0,,{\c&H00D7FF&}A{\c&HFFFFFF&} CORAGEM DE
+Dialogue: 0,0:00:25.88,0:00:26.18,Sub,,0,0,0,,A {\c&H00D7FF&}CORAGEM{\c&HFFFFFF&} DE
+Dialogue: 0,0:00:26.18,0:00:26.28,Sub,,0,0,0,,A CORAGEM {\c&H00D7FF&}DE{\c&HFFFFFF&}
+Dialogue: 0,0:00:26.28,0:00:26.66,Sub,,0,0,0,,{\c&H00D7FF&}COMPRAR,{\c&HFFFFFF&}
+Dialogue: 0,0:00:26.66,0:00:26.78,Sub,,0,0,0,,{\c&H00D7FF&}VOCÊ{\c&HFFFFFF&} TERIA?
+Dialogue: 0,0:00:26.78,0:00:27.41,Sub,,0,0,0,,VOCÊ {\c&H00D7FF&}TERIA?{\c&HFFFFFF&}
+Dialogue: 0,0:00:27.84,0:00:28.08,Sub,,0,0,0,,{\c&H00D7FF&}ME{\c&HFFFFFF&} MANDA AÍ
+Dialogue: 0,0:00:28.08,0:00:28.32,Sub,,0,0,0,,ME {\c&H00D7FF&}MANDA{\c&HFFFFFF&} AÍ
+Dialogue: 0,0:00:28.32,0:00:28.40,Sub,,0,0,0,,ME MANDA {\c&H00D7FF&}AÍ{\c&HFFFFFF&}
+Dialogue: 0,0:00:28.40,0:00:28.58,Sub,,0,0,0,,{\c&H00D7FF&}NOS{\c&HFFFFFF&} COMENTÁRIOS.
+Dialogue: 0,0:00:28.58,0:00:29.20,Sub,,0,0,0,,NOS {\c&H00D7FF&}COMENTÁRIOS.{\c&HFFFFFF&}
+Dialogue: 1,0:00:00.00,0:00:29.20,Tag,,0,0,0,,VAI A LEILÃO
+Dialogue: 2,0:00:00.00,0:00:04.20,Top,,0,0,0,,{\fad(0,150)}QUE NOTA VOCÊ DÁ\NPARA ESSA CASA?
+Dialogue: 2,0:00:09.70,0:00:11.30,Top,,0,0,0,,{\fad(80,120)}AGORA OLHA\NPOR DENTRO
+Dialogue: 3,0:00:24.70,0:00:29.20,Stamp,,0,0,0,,{\pos(300,1150)\frz-8\fscx260\fscy260\alpha&HFF&\t(0,160,\fscx100\fscy100\alpha&H00&)}FUGA
+Dialogue: 4,0:00:29.25,0:00:32.00,Big,,0,0,0,,{\pos(540,760)\fad(150,0)}E VOCÊ,\NDARIA {\c&H00D7FF&}LANCE?
+Dialogue: 4,0:00:29.65,0:00:32.00,Box,,0,0,0,,{\pos(540,1000)\fad(150,0)}COMENTE SIM OU NÃO
+Dialogue: 4,0:00:30.05,0:00:32.00,Sm,,0,0,0,,{\pos(540,1120)\fad(150,0)}Me segue para ver a {\c&H00D7FF&}casa 2/14
+Dialogue: 5,0:00:04.25,0:00:09.65,Lbl,,0,0,0,,{\pos(540,330)\fad(120,150)\fscx70\fscy70\t(0,180,\fscx100\fscy100)}VALOR DE MERCADO
+Dialogue: 5,0:00:04.40,0:00:04.43,Val,,0,0,0,,{\pos(540,430)}US$ 24.621
+Dialogue: 5,0:00:04.43,0:00:04.47,Val,,0,0,0,,{\pos(540,430)}US$ 47.419
+Dialogue: 5,0:00:04.47,0:00:04.50,Val,,0,0,0,,{\pos(540,430)}US$ 68.464
+Dialogue: 5,0:00:04.50,0:00:04.53,Val,,0,0,0,,{\pos(540,430)}US$ 87.826
+Dialogue: 5,0:00:04.53,0:00:04.57,Val,,0,0,0,,{\pos(540,430)}US$ 105.576
+Dialogue: 5,0:00:04.57,0:00:04.60,Val,,0,0,0,,{\pos(540,430)}US$ 121.783
+Dialogue: 5,0:00:04.60,0:00:04.63,Val,,0,0,0,,{\pos(540,430)}US$ 136.518
+Dialogue: 5,0:00:04.63,0:00:04.67,Val,,0,0,0,,{\pos(540,430)}US$ 149.851
+Dialogue: 5,0:00:04.67,0:00:04.70,Val,,0,0,0,,{\pos(540,430)}US$ 161.852
+Dialogue: 5,0:00:04.70,0:00:04.73,Val,,0,0,0,,{\pos(540,430)}US$ 172.591
+Dialogue: 5,0:00:04.73,0:00:04.77,Val,,0,0,0,,{\pos(540,430)}US$ 182.137
+Dialogue: 5,0:00:04.77,0:00:04.80,Val,,0,0,0,,{\pos(540,430)}US$ 190.562
+Dialogue: 5,0:00:04.80,0:00:04.83,Val,,0,0,0,,{\pos(540,430)}US$ 197.936
+Dialogue: 5,0:00:04.83,0:00:04.87,Val,,0,0,0,,{\pos(540,430)}US$ 204.328
+Dialogue: 5,0:00:04.87,0:00:04.90,Val,,0,0,0,,{\pos(540,430)}US$ 209.808
+Dialogue: 5,0:00:04.90,0:00:04.93,Val,,0,0,0,,{\pos(540,430)}US$ 214.447
+Dialogue: 5,0:00:04.93,0:00:04.97,Val,,0,0,0,,{\pos(540,430)}US$ 218.315
+Dialogue: 5,0:00:04.97,0:00:05.00,Val,,0,0,0,,{\pos(540,430)}US$ 221.481
+Dialogue: 5,0:00:05.00,0:00:05.03,Val,,0,0,0,,{\pos(540,430)}US$ 224.017
+Dialogue: 5,0:00:05.03,0:00:05.07,Val,,0,0,0,,{\pos(540,430)}US$ 225.992
+Dialogue: 5,0:00:05.07,0:00:05.10,Val,,0,0,0,,{\pos(540,430)}US$ 227.476
+Dialogue: 5,0:00:05.10,0:00:05.13,Val,,0,0,0,,{\pos(540,430)}US$ 228.539
+Dialogue: 5,0:00:05.13,0:00:05.17,Val,,0,0,0,,{\pos(540,430)}US$ 229.252
+Dialogue: 5,0:00:05.17,0:00:05.20,Val,,0,0,0,,{\pos(540,430)}US$ 229.684
+Dialogue: 5,0:00:05.20,0:00:05.23,Val,,0,0,0,,{\pos(540,430)}US$ 229.907
+Dialogue: 5,0:00:05.23,0:00:05.27,Val,,0,0,0,,{\pos(540,430)}US$ 229.988
+Dialogue: 5,0:00:05.27,0:00:05.30,Val,,0,0,0,,{\pos(540,430)}US$ 230.000
+Dialogue: 5,0:00:05.30,0:00:09.65,Val,,0,0,0,,{\pos(540,430)\fad(0,150)\t(0,120,\fscx112\fscy112)\t(120,260,\fscx100\fscy100)}US$ 230.000
+Dialogue: 5,0:00:05.75,0:00:09.65,Lbl,,0,0,0,,{\pos(540,560)\fad(120,150)\fscx70\fscy70\t(0,180,\fscx100\fscy100)}LANCE INICIAL NO LEILÃO
+Dialogue: 5,0:00:05.90,0:00:05.93,ValY,,0,0,0,,{\pos(540,660)}US$ 150
+Dialogue: 5,0:00:05.93,0:00:05.97,ValY,,0,0,0,,{\pos(540,660)}US$ 285
+Dialogue: 5,0:00:05.97,0:00:06.00,ValY,,0,0,0,,{\pos(540,660)}US$ 407
+Dialogue: 5,0:00:06.00,0:00:06.03,ValY,,0,0,0,,{\pos(540,660)}US$ 516
+Dialogue: 5,0:00:06.03,0:00:06.07,ValY,,0,0,0,,{\pos(540,660)}US$ 613
+Dialogue: 5,0:00:06.07,0:00:06.10,ValY,,0,0,0,,{\pos(540,660)}US$ 699
+Dialogue: 5,0:00:06.10,0:00:06.13,ValY,,0,0,0,,{\pos(540,660)}US$ 774
+Dialogue: 5,0:00:06.13,0:00:06.17,ValY,,0,0,0,,{\pos(540,660)}US$ 839
+Dialogue: 5,0:00:06.17,0:00:06.20,ValY,,0,0,0,,{\pos(540,660)}US$ 895
+Dialogue: 5,0:00:06.20,0:00:06.23,ValY,,0,0,0,,{\pos(540,660)}US$ 942
+Dialogue: 5,0:00:06.23,0:00:06.27,ValY,,0,0,0,,{\pos(540,660)}US$ 981
+Dialogue: 5,0:00:06.27,0:00:06.30,ValY,,0,0,0,,{\pos(540,660)}US$ 1.013
+Dialogue: 5,0:00:06.30,0:00:06.33,ValY,,0,0,0,,{\pos(540,660)}US$ 1.039
+Dialogue: 5,0:00:06.33,0:00:06.37,ValY,,0,0,0,,{\pos(540,660)}US$ 1.059
+Dialogue: 5,0:00:06.37,0:00:06.40,ValY,,0,0,0,,{\pos(540,660)}US$ 1.074
+Dialogue: 5,0:00:06.40,0:00:06.43,ValY,,0,0,0,,{\pos(540,660)}US$ 1.085
+Dialogue: 5,0:00:06.43,0:00:06.47,ValY,,0,0,0,,{\pos(540,660)}US$ 1.092
+Dialogue: 5,0:00:06.47,0:00:06.50,ValY,,0,0,0,,{\pos(540,660)}US$ 1.097
+Dialogue: 5,0:00:06.50,0:00:06.53,ValY,,0,0,0,,{\pos(540,660)}US$ 1.099
+Dialogue: 5,0:00:06.53,0:00:06.57,ValY,,0,0,0,,{\pos(540,660)}US$ 1.100
+Dialogue: 5,0:00:06.57,0:00:06.60,ValY,,0,0,0,,{\pos(540,660)}US$ 1.100
+Dialogue: 5,0:00:06.60,0:00:09.65,ValY,,0,0,0,,{\pos(540,660)\fad(0,150)\t(0,120,\fscx115\fscy115)\t(120,260,\fscx100\fscy100)}US$ 1.100
+Dialogue: 6,0:00:07.05,0:00:09.65,Pill,,0,0,0,,{\pos(540,780)\frz-4\fad(0,150)\fscx40\fscy40\t(0,160,\fscx108\fscy108)\t(160,280,\fscx100\fscy100)}SERÁ QUE VALE?
+Dialogue: 4,0:00:04.25,0:00:09.65,Lbl,,0,0,0,,{\an7\pos(170,280)\bord0\shad0\1c&H000000&\1a&H60&\fad(150,150)\p1}m 30 0 l 710 0 b 727 0 740 13 740 30 l 740 450 b 740 467 727 480 710 480 l 30 480 b 13 480 0 467 0 450 l 0 30 b 0 13 13 0 30 0{\p0}
