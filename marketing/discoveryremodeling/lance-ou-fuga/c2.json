@@ -1,3 +1,1 @@
-{"src":"../vc30/dl/b.mp4","words":"../vc30/b-words.json","n":2,"out":"casa-02.mp4","tag":"b",
-"segs":[[10.8,14.0,"push"],[14.4,17.1,"push"],[19.4,22.7,"push"],[24.9,26.5,"push"],[29.3,36.0,"push"],[37.0,38.9,"push"],[1.6,8.0,"still"],[43.8,48.1,"still"]],
-"hook":"VOCÊ COMPRARIA\\NESSA CASA?","hook_until":2,"cards":[],"stamp":"FUGA","stamp_at":[6,1.2],"fix":{"ESTRUTURADO":"ESTRUTURAL"}}
+{"src": "../vc30/dl/b.mp4", "words": "../vc30/b-words.json", "n": 2, "out": "casa-02b.mp4", "tag": "b2", "segs": [[1.5, 8.6, "still"], [10.8, 23.2, "push"], [24.8, 39.8, "push"], [43.6, 48.4, "still"]], "hook": "", "hook_until": 1, "counter": false, "cards": [], "stamp": "NEGADO", "stamps": [[0, 1.3, 3.2], [3, 1.5, null]], "stamp_pos": [540, 1180], "stampcol": "&H002D2DE6", "stamptxt": "&H002D2DE6", "stampbs": 1, "stampbord": 4, "endtxt": "Me segue para ver a {Y}próxima casa", "fix": {"ESTRUTURADO": "ESTRUTURAL"}, "stampbox": [620, 210]}
