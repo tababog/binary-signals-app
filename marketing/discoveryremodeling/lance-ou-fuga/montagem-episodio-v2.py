@@ -49,12 +49,17 @@ Style: Big,Inter,84,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100
 Style: Box,Inter,62,&H00000000,&H00000000,&H0000D7FF,&H0000D7FF,-1,0,0,0,100,100,0,0,3,16,0,5,60,60,0,1
 Style: Sm,Inter,52,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,5,1,5,60,60,0,1
 
+Style: Lbl,Inter,40,&H00FFFFFF,&H00FFFFFF,&H00000000,&HB0000000,-1,0,0,0,100,100,2,0,3,14,0,5,0,0,0,1
+Style: Val,Inter,96,&H0050E650,&H0050E650,&H00000000,&HB0000000,-1,0,0,0,100,100,0,0,1,6,2,5,0,0,0,1
+Style: ValY,Inter,96,&H0000D7FF,&H0000D7FF,&H00000000,&HB0000000,-1,0,0,0,100,100,0,0,1,6,2,5,0,0,0,1
+Style: Pill,Inter,46,&H00FFFFFF,&H00FFFFFF,&H002D2DE6,&H002D2DE6,-1,0,0,0,100,100,1,0,3,14,0,5,0,0,0,1
+
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
 Y='{\\c&H00D7FF&}'
 L=[f"Dialogue: 0,{ts(s)},{ts(e)},Sub,,0,0,0,,{t}" for s,e,t in ev]
-L.append(f"Dialogue: 1,{ts(0)},{ts(T)},Tag,,0,0,0,,VAI A LEILÃO")
+L.append(f"Dialogue: 1,{ts(C.get('tag_from',0))},{ts(T)},Tag,,0,0,0,,VAI A LEILÃO")
 if C.get("counter",True): L.append(f"Dialogue: 1,{ts(0)},{ts(T)},Cnt,,0,0,0,,CASA {n}/14")
 h_end=starts[C['hook_until']] if C['hook_until']<len(starts) else T
 if C.get('hook'): L.append(f"Dialogue: 2,{ts(0)},{ts(h_end)},Top,,0,0,0,,{{\\fad(0,150)}}{C['hook']}")
@@ -63,7 +68,9 @@ for (si,txt,du) in C.get('cards',[]):
 px,py=C.get('stamp_pos',[300,1150])
 stamps=C['stamps'] if 'stamps' in C else [[C['stamp_at'][0],C['stamp_at'][1],None]]
 sts=[]
-for (si,dt,du) in stamps:
+for sp in stamps:
+    si,dt,du=sp[0],sp[1],sp[2]
+    px,py=(sp[3],sp[4]) if len(sp)>4 else C.get('stamp_pos',[300,1150])
     st=starts[si]+dt; en=T if du is None else st+du; sts.append(st)
     anim="\\fscx320\\fscy320\\alpha&HFF&\\t(0,140,\\fscx100\\fscy100\\alpha&H00&)\\t(140,200,\\frz-14)\\t(200,260,\\frz-6)\\t(260,320,\\frz-10)"
     L.append(f"Dialogue: 7,{ts(st)},{ts(en)},Stamp,,0,0,0,,{{\\pos({px},{py})\\frz-10{anim}\\fad(0,150)}}{C['stamp']}")
@@ -73,6 +80,24 @@ for (si,dt,du) in stamps:
         for (w,h,bd) in [(bw,bh,12),(bw-36,bh-36,5)]:
             path=f"m 0 0 l {w} 0 l {w} {h} l 0 {h} l 0 0"
             L.append(f"Dialogue: 7,{ts(st)},{ts(en)},Stamp,,0,0,0,,{{\\an5\\pos({px},{py})\\1a&HFF&\\3c{col}\\bord{bd}\\shad0\\frz-10{animb}\\fad(0,150)\\p1}}{path}{{\\p0}}")
+if C.get('values'):
+    mv,bid,t0,t1=C['values']
+    def fmt(v): return f"{int(round(v)):,}".replace(',','.')
+    L.append(f"Dialogue: 4,{ts(t0)},{ts(t1)},Lbl,,0,0,0,,{{\\an7\\pos(170,195)\\bord0\\shad0\\1c&H000000&\\1a&H60&\\fad(150,150)\\p1}}m 30 0 l 710 0 b 727 0 740 13 740 30 l 740 390 b 740 407 727 420 710 420 l 30 420 b 13 420 0 407 0 390 l 0 30 b 0 13 13 0 30 0{{\\p0}}")
+    L.append(f"Dialogue: 5,{ts(t0)},{ts(t1)},Lbl,,0,0,0,,{{\\pos(540,240)\\fad(120,150)\\fscx70\\fscy70\\t(0,180,\\fscx100\\fscy100)}}VALOR DE MERCADO")
+    dur=0.9;stp=27
+    for i in range(stp):
+        a=t0+0.15+i*dur/stp;b=a+dur/stp;p=1-(1-(i+1)/stp)**3
+        L.append(f"Dialogue: 5,{ts(a)},{ts(b)},Val,,0,0,0,,{{\\pos(540,335)}}US$ {fmt(mv*p)}")
+    L.append(f"Dialogue: 5,{ts(t0+0.15+dur)},{ts(t1)},Val,,0,0,0,,{{\\pos(540,335)\\fad(0,150)\\t(0,120,\\fscx112\\fscy112)\\t(120,260,\\fscx100\\fscy100)}}US$ {fmt(mv)}")
+    t2=t0+1.5
+    L.append(f"Dialogue: 5,{ts(t2)},{ts(t1)},Lbl,,0,0,0,,{{\\pos(540,450)\\fad(120,150)\\fscx70\\fscy70\\t(0,180,\\fscx100\\fscy100)}}LANCE INICIAL NO LEILÃO")
+    d2=0.7;s2=21
+    for i in range(s2):
+        a=t2+0.15+i*d2/s2;b=a+d2/s2;p=1-(1-(i+1)/s2)**3
+        L.append(f"Dialogue: 5,{ts(a)},{ts(b)},ValY,,0,0,0,,{{\\pos(540,545)}}US$ {fmt(bid*p)}")
+    L.append(f"Dialogue: 5,{ts(t2+0.15+d2)},{ts(t1)},ValY,,0,0,0,,{{\\pos(540,545)\\fad(0,150)\\t(0,120,\\fscx115\\fscy115)\\t(120,260,\\fscx100\\fscy100)}}US$ {fmt(bid)}")
+    L.append(f"Dialogue: 6,{ts(t2+1.3)},{ts(t1)},Pill,,0,0,0,,{{\\pos(540,640)\\frz-4\\fad(0,150)\\fscx40\\fscy40\\t(0,160,\\fscx108\\fscy108)\\t(160,280,\\fscx100\\fscy100)}}SERÁ QUE VALE?")
 c=T+0.05
 L+=[f"Dialogue: 4,{ts(c)},{ts(T+END)},Big,,0,0,0,,{{\\pos(540,760)\\fad(150,0)}}E VOCÊ,\\NDARIA {Y}LANCE?",
     f"Dialogue: 4,{ts(c+0.4)},{ts(T+END)},Box,,0,0,0,,{{\\pos(540,1000)\\fad(150,0)}}COMENTE SIM OU NÃO",
