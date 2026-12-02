@@ -39,7 +39,9 @@ for i,s in enumerate(SEG):
     if vf_from is None:
         run(f"ffmpeg -v error -y -ss {a} -t {d} -i {SRC} -vf \"{vf}\" -af \"{af}\" -c:v libx264 -crf 17 -preset fast -pix_fmt yuv420p -c:a aac -b:a 192k -ar 48000 -ac 2 {pre}{i}.mp4")
     else:
-        run(f"ffmpeg -v error -y -ss {vf_from} -t {d} -i {SRC} -ss {a} -t {d} -i {SRC} -map 0:v -map 1:a -vf \"{vf}\" -af \"{af}\" -c:v libx264 -crf 17 -preset fast -pix_fmt yuv420p -c:a aac -b:a 192k -ar 48000 -ac 2 {pre}{i}.mp4")
+        sl=s[5] if len(s)>5 else 1
+        vff=(f"setpts=PTS/{sl},"+vf) if sl!=1 else vf
+        run(f"ffmpeg -v error -y -ss {vf_from} -t {d*sl+0.1} -i {SRC} -ss {a} -t {d} -i {SRC} -map 0:v -map 1:a -vf \"{vff}\" -af \"{af}\" -t {d} -c:v libx264 -crf 17 -preset fast -pix_fmt yuv420p -c:a aac -b:a 192k -ar 48000 -ac 2 {pre}{i}.mp4")
     ws=[x for x in W if a<=x[0]<b];grp=[];cur=[]
     for w in ws:
         cur.append(w)
