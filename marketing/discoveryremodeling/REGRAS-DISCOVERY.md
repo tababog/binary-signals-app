@@ -508,3 +508,8 @@ Regras: usar a descrição do produto (interior/exterior, uso). Se uma linha nã
 ## "Hoje" e "amanhã" = data de Connecticut (30/11)
 - Erro de 30/11: o Alessandro aprovou "postar amanhã" às 23h30 de Connecticut do dia 29 (já era dia 30 no horário UTC) e o Claude agendou para 01/12. Ele queria 30/11.
 - Regra: "hoje", "amanhã" e dias da semana sempre pela data e hora de CONNECTICUT (America/New_York) no momento em que ele escreveu. Na dúvida, confirmar a data no próprio aviso ("sai segunda 30/11, 12h CT").
+
+## Repositório GitHub continua PÚBLICO (02/12)
+- Decisão do Alessandro em 02/12: "Deixe a pasta de repositório aberta para você poder usar o quanto for necessário." O repositório tababog/binary-signals-app fica público sem data para fechar; os Reels continuam sendo publicados a partir das urls raw do GitHub.
+- Isso cancela o plano de deixar privado em 30/11. Não lembrar mais disso.
+- Continua valendo: nada de valores da Casa do Lago, dados pessoais de clientes, senhas ou recibos no repositório.
