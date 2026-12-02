@@ -4,6 +4,23 @@ SRC=C['src'];W=json.load(open(C['words']));SEG=C['segs'];n=C['n'];out=C['out']
 pre=C['tag']
 def run(c): subprocess.run(c,shell=True,check=True)
 ts=lambda t:"0:%02d:%05.2f"%(int(t//60),t%60)
+def _snap(SEG,W):
+    out=[]
+    for sg in SEG:
+        sg=list(sg);a,b=sg[0],sg[1]
+        a0,b0=a,b
+        for w in W:
+            if w[0]<a0<w[1]:
+                a = (w[0]-0.06) if (a0-w[0])<(w[1]-a0) else (w[1]+0.03)
+        for w in W:
+            if w[0]<b0<w[1]:
+                b = w[1]+0.08
+        nxt=[w[0] for w in W if w[0]>=b]
+        if nxt and nxt[0]-b>0.35: b=b+0.15
+        elif nxt: b=min(b, nxt[0]-0.02) if nxt[0]>b0 else b
+        sg[0],sg[1]=round(a,2),round(b,2);out.append(sg)
+    return out
+if C.get('snap',True): SEG=_snap(SEG,W)
 ev=[];off=0;starts=[]
 for i,s in enumerate(SEG):
     a,b,m=s[0],s[1],s[2]; vf_from=s[3] if len(s)>3 and s[3] is not None else None
