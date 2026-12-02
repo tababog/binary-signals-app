@@ -84,20 +84,20 @@ if C.get('values'):
     mv,bid,t0,t1=C['values']
     def fmt(v): return f"{int(round(v)):,}".replace(',','.')
     L.append(f"Dialogue: 4,{ts(t0)},{ts(t1)},Lbl,,0,0,0,,{{\\an7\\pos(170,195)\\bord0\\shad0\\1c&H000000&\\1a&H60&\\fad(150,150)\\p1}}m 30 0 l 710 0 b 727 0 740 13 740 30 l 740 390 b 740 407 727 420 710 420 l 30 420 b 13 420 0 407 0 390 l 0 30 b 0 13 13 0 30 0{{\\p0}}")
-    L.append(f"Dialogue: 5,{ts(t0)},{ts(t1)},Lbl,,0,0,0,,{{\\pos(540,240)\\fad(120,150)\\fscx70\\fscy70\\t(0,180,\\fscx100\\fscy100)}}VALOR DE MERCADO")
+    L.append(f"Dialogue: 5,{ts(t0)},{ts(t1)},Lbl,,0,0,0,,{{\\pos(540,240)\\fad(120,150)\\fscx70\\fscy70\\t(0,180,\\fscx100\\fscy100)}}{C.get('vlabels',['VALOR DE MERCADO','LANCE INICIAL NO LEILÃO'])[0]}")
     dur=0.9;stp=27
     for i in range(stp):
         a=t0+0.15+i*dur/stp;b=a+dur/stp;p=1-(1-(i+1)/stp)**3
         L.append(f"Dialogue: 5,{ts(a)},{ts(b)},Val,,0,0,0,,{{\\pos(540,335)}}US$ {fmt(mv*p)}")
     L.append(f"Dialogue: 5,{ts(t0+0.15+dur)},{ts(t1)},Val,,0,0,0,,{{\\pos(540,335)\\fad(0,150)\\t(0,120,\\fscx112\\fscy112)\\t(120,260,\\fscx100\\fscy100)}}US$ {fmt(mv)}")
     t2=t0+1.5
-    L.append(f"Dialogue: 5,{ts(t2)},{ts(t1)},Lbl,,0,0,0,,{{\\pos(540,450)\\fad(120,150)\\fscx70\\fscy70\\t(0,180,\\fscx100\\fscy100)}}LANCE INICIAL NO LEILÃO")
+    L.append(f"Dialogue: 5,{ts(t2)},{ts(t1)},Lbl,,0,0,0,,{{\\pos(540,450)\\fad(120,150)\\fscx70\\fscy70\\t(0,180,\\fscx100\\fscy100)}}{C.get('vlabels',['VALOR DE MERCADO','LANCE INICIAL NO LEILÃO'])[1]}")
     d2=0.7;s2=21
     for i in range(s2):
         a=t2+0.15+i*d2/s2;b=a+d2/s2;p=1-(1-(i+1)/s2)**3
         L.append(f"Dialogue: 5,{ts(a)},{ts(b)},ValY,,0,0,0,,{{\\pos(540,545)}}US$ {fmt(bid*p)}")
     L.append(f"Dialogue: 5,{ts(t2+0.15+d2)},{ts(t1)},ValY,,0,0,0,,{{\\pos(540,545)\\fad(0,150)\\t(0,120,\\fscx115\\fscy115)\\t(120,260,\\fscx100\\fscy100)}}US$ {fmt(bid)}")
-    L.append(f"Dialogue: 6,{ts(t2+1.3)},{ts(t1)},Pill,,0,0,0,,{{\\pos(540,640)\\frz-4\\fad(0,150)\\fscx40\\fscy40\\t(0,160,\\fscx108\\fscy108)\\t(160,280,\\fscx100\\fscy100)}}SERÁ QUE VALE?")
+    L.append(f"Dialogue: 6,{ts(t2+1.3)},{ts(t1)},Pill,,0,0,0,,{{\\pos(540,640)\\frz-4\\fad(0,150)\\fscx40\\fscy40\\t(0,160,\\fscx108\\fscy108)\\t(160,280,\\fscx100\\fscy100)}}{C.get('pill','SERÁ QUE VALE?')}")
 c=T+0.05
 L+=[f"Dialogue: 4,{ts(c)},{ts(T+END)},Big,,0,0,0,,{{\\pos(540,760)\\fad(150,0)}}E VOCÊ,\\NDARIA {Y}LANCE?",
     f"Dialogue: 4,{ts(c+0.4)},{ts(T+END)},Box,,0,0,0,,{{\\pos(540,1000)\\fad(150,0)}}COMENTE SIM OU NÃO",
@@ -108,7 +108,8 @@ run(f'ffmpeg -v error -y -sseof -0.05 -i {pre}{last}.mp4 -frames:v 1 {pre}last.p
 run(f'ffmpeg -v error -y -loop 1 -t {END} -i {pre}last.png -f lavfi -t {END} -i anullsrc=r=48000:cl=stereo -vf "fps=30,gblur=sigma=18,eq=brightness=-0.35:saturation=0.5,setsar=1" -c:v libx264 -crf 17 -preset fast -pix_fmt yuv420p -c:a aac -b:a 192k -shortest {pre}e.mp4')
 open(pre+'l.txt','w').write(''.join(f"file '{pre}{i}.mp4'\n" for i in range(len(SEG)))+f"file '{pre}e.mp4'\n")
 run(f'ffmpeg -v error -y -f concat -safe 0 -i {pre}l.txt -c copy {pre}cat.mp4')
-ins=' '.join(['-i thump.wav -i buzz.wav']*len(sts))
+snd=C.get('stampsound','buzz.wav')
+ins=' '.join([f'-i thump.wav -i {snd}']*len(sts))
 fl=';'.join(f'[{2*i+1}:a]adelay={int(t*1000)}|{int(t*1000)},volume=0.8[t{i}];[{2*i+2}:a]adelay={int(t*1000)+120}|{int(t*1000)+120}[z{i}]' for i,t in enumerate(sts))
 mix='[0:a]'+''.join(f'[t{i}][z{i}]' for i in range(len(sts)))
 fl+=f';{mix}amix=inputs={1+2*len(sts)}:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]'
