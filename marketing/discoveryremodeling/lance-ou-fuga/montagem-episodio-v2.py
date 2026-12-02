@@ -6,10 +6,17 @@ def run(c): subprocess.run(c,shell=True,check=True)
 ts=lambda t:"0:%02d:%05.2f"%(int(t//60),t%60)
 ev=[];off=0;starts=[]
 for i,s in enumerate(SEG):
-    a,b,m=s[0],s[1],s[2]; vf_from=s[3] if len(s)>3 else None
+    a,b,m=s[0],s[1],s[2]; vf_from=s[3] if len(s)>3 and s[3] is not None else None
     d=b-a;starts.append(off)
     z={'push':f"1+0.06*t/{d}",'reveal':f"1+0.25*t/{d}",'still':"1.02"}[m]
-    vf=(f"scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,"
+    zt=s[4] if len(s)>4 else None
+    if zt:
+        Z=f"(1+{zt['z']-1}*min(max((t-{zt['ts']})/0.7,0),1))"
+        vf=(f"scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,"
+            f"scale=w='2*trunc(540*{Z})':h=-2:eval=frame,"
+            f"crop=1080:1920:x='min(max({zt['tx']}*{Z}-540,0),1080*{Z}-1080)':y='min(max({zt['ty']}*{Z}-960,0),1920*{Z}-1920)',eq=contrast=1.05:saturation=1.1,fps=30,setsar=1")
+    else:
+        vf=(f"scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,"
         f"scale=w='2*trunc(540*({z}))':h=-2:eval=frame,crop=1080:1920,eq=contrast=1.05:saturation=1.1,fps=30,setsar=1")
     af=f"afade=t=in:d=0.03,afade=t=out:st={d-0.05}:d=0.05"
     if vf_from is None:
@@ -98,6 +105,18 @@ if C.get('values'):
         L.append(f"Dialogue: 5,{ts(a)},{ts(b)},ValY,,0,0,0,,{{\\pos(540,545)}}US$ {fmt(bid*p)}")
     L.append(f"Dialogue: 5,{ts(t2+0.15+d2)},{ts(t1)},ValY,,0,0,0,,{{\\pos(540,545)\\fad(0,150)\\t(0,120,\\fscx115\\fscy115)\\t(120,260,\\fscx100\\fscy100)}}US$ {fmt(bid)}")
     L.append(f"Dialogue: 6,{ts(t2+1.3)},{ts(t1)},Pill,,0,0,0,,{{\\pos(540,640)\\frz-4\\fad(0,150)\\fscx40\\fscy40\\t(0,160,\\fscx108\\fscy108)\\t(160,280,\\fscx100\\fscy100)}}{C.get('pill','SERÁ QUE VALE?')}")
+sts_arrow=[]
+for ar in C.get('arrows',[]):
+    si=ar['seg'];pts=ar['pts']
+    base=starts[si]
+    path="m -60 0 l 60 0 l 60 90 l 120 90 l 0 200 l -120 90 l -60 90 l -60 0"
+    for k in range(len(pts)-1):
+        (t1,x1,y1),(t2,x2,y2)=pts[k],pts[k+1]
+        pop="\\fscx0\\fscy0\\t(0,150,\\fscx120\\fscy120)\\t(150,250,\\fscx100\\fscy100)" if k==0 else ""
+        dur=int((t2-t1)*1000)
+        L.append(f"Dialogue: 8,{ts(base+t1)},{ts(base+t2)},Box,,0,0,0,,{{\\an2\\move({x1},{y1-25},{x2},{y2-25},0,{dur})\\bord0\\shad0\\1c&H2D2DE6&{pop}\\p1}}{path}{{\\p0}}")
+        L.append(f"Dialogue: 8,{ts(base+t1)},{ts(base+t2)},Box,,0,0,0,,{{\\an2\\move({x1},{y1-240},{x2},{y2-240},0,{dur})}}O CARRO")
+    sts_arrow.append(base+pts[0][0])
 c=T+0.05
 L+=[f"Dialogue: 4,{ts(c)},{ts(T+END)},Big,,0,0,0,,{{\\pos(540,760)\\fad(150,0)}}E VOCÊ,\\NDARIA {Y}LANCE?",
     f"Dialogue: 4,{ts(c+0.4)},{ts(T+END)},Box,,0,0,0,,{{\\pos(540,1000)\\fad(150,0)}}COMENTE SIM OU NÃO",
@@ -111,7 +130,10 @@ run(f'ffmpeg -v error -y -f concat -safe 0 -i {pre}l.txt -c copy {pre}cat.mp4')
 snd=C.get('stampsound','buzz.wav')
 ins=' '.join([f'-i thump.wav -i {snd}']*len(sts))
 fl=';'.join(f'[{2*i+1}:a]adelay={int(t*1000)}|{int(t*1000)},volume=0.8[t{i}];[{2*i+2}:a]adelay={int(t*1000)+120}|{int(t*1000)+120}[z{i}]' for i,t in enumerate(sts))
-mix='[0:a]'+''.join(f'[t{i}][z{i}]' for i in range(len(sts)))
-fl+=f';{mix}amix=inputs={1+2*len(sts)}:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]'
+na=len(sts_arrow)
+ins+=''.join(' -i pop2.wav' for _ in range(na))
+fl+=''.join(f';[{1+2*len(sts)+j}:a]adelay={int(t*1000)}|{int(t*1000)}[w{j}]' for j,t in enumerate(sts_arrow))
+mix='[0:a]'+''.join(f'[t{i}][z{i}]' for i in range(len(sts)))+''.join(f'[w{j}]' for j in range(na))
+fl+=f';{mix}amix=inputs={1+2*len(sts)+na}:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]'
 run(f'ffmpeg -v error -y -i {pre}cat.mp4 {ins} -filter_complex "{fl}" -map 0:v -map "[a]" -vf "ass={pre}s.ass" -c:v libx264 -profile:v high -level 4.1 -pix_fmt yuv420p -crf 20 -maxrate 6M -bufsize 12M -preset medium -c:a aac -b:a 192k -ar 48000 -movflags +faststart {out}')
 print(out,'T',round(T+END,1),[round(s,1) for s in starts])
