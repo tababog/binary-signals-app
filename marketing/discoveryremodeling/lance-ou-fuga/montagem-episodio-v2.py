@@ -132,7 +132,7 @@ for ar in C.get('arrows',[]):
         pop="\\fscx0\\fscy0\\t(0,150,\\fscx120\\fscy120)\\t(150,250,\\fscx100\\fscy100)" if k==0 else ""
         dur=int((t2-t1)*1000)
         L.append(f"Dialogue: 8,{ts(base+t1)},{ts(base+t2)},Box,,0,0,0,,{{\\an2\\move({x1},{y1-25},{x2},{y2-25},0,{dur})\\bord0\\shad0\\1c&H2D2DE6&{pop}\\p1}}{path}{{\\p0}}")
-        L.append(f"Dialogue: 8,{ts(base+t1)},{ts(base+t2)},Box,,0,0,0,,{{\\an2\\move({x1},{y1-240},{x2},{y2-240},0,{dur})}}O CARRO")
+        L.append(f"Dialogue: 8,{ts(base+t1)},{ts(base+t2)},Box,,0,0,0,,{{\\an2\\move({x1},{y1-240},{x2},{y2-240},0,{dur})}}{ar.get('label','O CARRO')}")
     sts_arrow.append(base+pts[0][0])
 c=T+0.05
 L+=[f"Dialogue: 4,{ts(c)},{ts(T+END)},Big,,0,0,0,,{{\\pos(540,760)\\fad(150,0)}}E VOCÊ,\\NDARIA {Y}LANCE?",
