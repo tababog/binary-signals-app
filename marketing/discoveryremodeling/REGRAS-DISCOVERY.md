@@ -513,3 +513,7 @@ Regras: usar a descrição do produto (interior/exterior, uso). Se uma linha nã
 - Decisão do Alessandro em 02/12: "Deixe a pasta de repositório aberta para você poder usar o quanto for necessário." O repositório tababog/binary-signals-app fica público sem data para fechar; os Reels continuam sendo publicados a partir das urls raw do GitHub.
 - Isso cancela o plano de deixar privado em 30/11. Não lembrar mais disso.
 - Continua valendo: nada de valores da Casa do Lago, dados pessoais de clientes, senhas ou recibos no repositório.
+
+## Timeout na publicação: nunca republicar sem confirmação clara (03/12)
+- Erro de 03/12: o Reel da casa do carro deu timeout às 12h CT e saiu mesmo assim. O Alessandro escreveu "o carrossel não foi postado" e o Claude interpretou como o Reel do carro e publicou de novo, gerando DUPLICADO.
+- Regra: depois de um timeout, o Claude só publica de novo se o Alessandro disser claramente qual vídeo não saiu (nome do vídeo + "não saiu"). Mensagem ambígua = perguntar antes. O timeout da Windsor quase sempre publica.
