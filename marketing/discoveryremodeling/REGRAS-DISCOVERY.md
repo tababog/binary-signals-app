@@ -522,3 +522,7 @@ Regras: usar a descrição do produto (interior/exterior, uso). Se uma linha nã
 - O Alessandro em 06/12: na visita, o mais importante é avaliar bem a casa para comprar, não o vídeo. Ele pode filmar SÓ a casa (câmera traseira), narrando, sem aparecer.
 - O Claude edita assim: abre com a imagem mais forte + pergunta na tela, valores animados, carimbo e final com pergunta (como Albany e "vale tentar"). Rosto só se ele gravar 1 abertura e 1 fechamento no carro, no fim do dia.
 - Não pedir mais gravação na hora da visita do que: câmera na casa, falar o que vê, dizer a decisão (lance/negado/talvez).
+
+## Valores nos vídeos = o que o Alessandro FALA no áudio (06/12)
+- Valor de mercado, lance e dívida mostrados na tela vêm só do que ele fala no vídeo. Não puxar número da planilha.
+- Se ele não falou o valor de mercado, o painel não mostra valor de mercado (usar só lance/dívida que ele falou).
