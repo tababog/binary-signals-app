@@ -99,7 +99,11 @@ Conversa com o usuário em português; telas internas em português.
        `CustoFixo` para quando o Drive falhar).
 - [x] 11. Idiomas (regra 8): telas em PT/EN/ES com seletor + tradução automática do conteúdo pela API da Anthropic
        (chave em `ANTHROPIC_API_KEY` na Vercel).
-- [~] 12. App para outras empresas (venda com instalação + mensalidade): cada empresa tem a sua instalação (Vercel +
+- [x] 12. Trabalhos extras (change orders) na aba *Extras* da obra (`ExtraObra`, `src/lib/extras.ts`): o que o cliente
+       pediu depois de fechar, com valor a cobrar, custo estimado e multiplicador (alerta abaixo de 2x); situação a cobrar →
+       cobrado → pago (o pagamento entra no caixa da obra como recebimento); mensagem de cobrança em inglês pelo
+       WhatsApp/SMS/e-mail; total de extras no Painel; valor da obra = contrato + extras no resumo e no banco de preços.
+- [~] 13. App para outras empresas (venda com instalação + mensalidade): cada empresa tem a sua instalação (Vercel +
        Supabase próprios, mesmo código). Nome, endereço, telefone, licença, sócios, estado e logo vêm de
        `src/lib/empresa.ts` (variáveis `NEXT_PUBLIC_EMPRESA_*`; sem elas é a Tababog). Outra empresa não mostra o
        portfólio, só tem contrato em PDF se for de CT e cadastra os custos fixos à mão na página *Empresa*.
