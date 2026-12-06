@@ -3,17 +3,18 @@
 import { useState } from "react";
 import { useT } from "@/i18n/cliente";
 import type { Idioma } from "@/i18n/idiomas";
+import { EMPRESA } from "@/lib/empresa";
 
 function mensagemConvite(idioma: Idioma, nome: string, admin: boolean, link: string) {
   if (idioma === "en") {
-    const app = admin ? "Tababog management app (administrator access)" : "Tababog time clock app";
+    const app = admin ? `${EMPRESA.curto} management app (administrator access)` : `${EMPRESA.curto} time clock app`;
     return `Hi ${nome}! This is your access to the ${app}. Open the link, create your password and then add the app to your phone's home screen: ${link}`;
   }
   if (idioma === "es") {
-    const app = admin ? "app de gestión de Tababog (acceso de administrador)" : "app de registro de horas de Tababog";
+    const app = admin ? `app de gestión de ${EMPRESA.curto} (acceso de administrador)` : `app de registro de horas de ${EMPRESA.curto}`;
     return `¡Hola ${nome}! Este es tu acceso a la ${app}. Abre el enlace, crea tu contraseña y luego agrega la app a la pantalla de inicio del celular: ${link}`;
   }
-  const app = admin ? "app de gestão da Tababog (acesso de administrador)" : "app de ponto da Tababog";
+  const app = admin ? `app de gestão da ${EMPRESA.curto} (acesso de administrador)` : `app de ponto da ${EMPRESA.curto}`;
   return `Olá, ${nome}! Este é o seu acesso ao ${app}. Abra o link, crie a sua senha e depois adicione o app à tela inicial do celular: ${link}`;
 }
 

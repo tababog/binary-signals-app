@@ -3,6 +3,7 @@ import { z } from "zod";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import { CATEGORIAS_DESPESA, UNIDADES } from "./constantes";
 import type { Mercado } from "./orcamento";
+import { EMPRESA } from "@/lib/empresa";
 
 /**
  * Precificação com a API da Anthropic (etapa 6, regras 2, 3 e 5):
@@ -92,7 +93,7 @@ function descreverTrabalho(d: DadosPrecificacao) {
   return [
     `Service: ${d.servico}${d.detalhes ? ` (${d.detalhes})` : ""}`,
     d.descricao && `What the client wants: ${d.descricao}`,
-    `Location: ${d.cidade || "Connecticut"}, CT${d.condado ? ` (${d.condado} County)` : ""}`,
+    `Location: ${d.cidade || EMPRESA.estado}, ${EMPRESA.uf}${d.condado ? ` (${d.condado} County)` : ""}`,
     d.quantidade > 0 && `Size: ${d.quantidade} ${unidade}`,
     d.respostas.length > 0 && `Details answered by the contractor:\n${d.respostas.map((r) => `- ${r.pergunta} ${r.resposta}`).join("\n")}`,
   ]
@@ -119,7 +120,7 @@ export async function gerarPerguntas(d: DadosPrecificacao, idioma: keyof typeof 
       betas: ["server-side-fallback-2026-07-01"],
       fallbacks: "default",
       output_config: { effort: "medium", format: betaZodOutputFormat(Perguntas) },
-      system: `You help a Connecticut remodeling contractor price a job. Before any price, make sure you know EXACTLY what
+      system: `You help a ${EMPRESA.estado} remodeling contractor price a job. Before any price, make sure you know EXACTLY what
 is being quoted: ask as many questions as needed to pin down the full scope, between 10 and 20 short questions.
 Think like an experienced estimator walking the job and cover, for this specific trade:
 - what exactly is included and what is not (every surface, part or element of the job);
@@ -163,8 +164,8 @@ export async function gerarEscopo(d: DadosPrecificacao, opcao: { nome: string; d
       betas: ["server-side-fallback-2026-07-01"],
       fallbacks: "default",
       output_config: { effort: "medium", format: betaZodOutputFormat(Escopo) },
-      system: `You write the scope of work for a client proposal of Tababog Construction LLC, a remodeling contractor in
-Connecticut. The client reads it before seeing the price, so it must say clearly what will be done and what is
+      system: `You write the scope of work for a client proposal of ${EMPRESA.nomeCompleto}, a remodeling contractor in
+${EMPRESA.estado}. The client reads it before seeing the price, so it must say clearly what will be done and what is
 included in this option. Write 6 to 15 short lines in plain American English, one task or deliverable per line, in the
 order the work happens (protection and demolition, preparation, construction/installation, finishing, cleanup).
 Use the job data and the option's items (materials, labor, permits, dumpster) to be specific: sizes, quantities,
@@ -194,7 +195,7 @@ export function limparLinhasEscopo(texto: string) {
     .slice(0, 30);
 }
 
-const LOCAL_CT = { type: "approximate" as const, region: "Connecticut", country: "US", timezone: "America/New_York" };
+const LOCAL_CT = { type: "approximate" as const, region: EMPRESA.estado, country: "US", timezone: "America/New_York" };
 
 /** Pergunta com busca na web. Devolve o texto da resposta e as páginas que a busca abriu (url → título). */
 async function buscarNaWeb(c: Anthropic, pergunta: string, buscas: number) {
@@ -233,13 +234,13 @@ async function buscarNaWeb(c: Anthropic, pergunta: string, buscas: number) {
 function pesquisar(c: Anthropic, d: DadosPrecificacao, hoje: string) {
   return buscarNaWeb(
     c,
-    `You are helping Tababog Construction LLC, a remodeling contractor in Connecticut, price a job. Today is ${hoje}.
+    `You are helping ${EMPRESA.nomeCompleto}, a remodeling contractor in ${EMPRESA.estado}, price a job. Today is ${hoje}.
 
 ${descreverTrabalho(d)}
 
 Research the current market price for this job in this town/county using US cost guides (Thumbtack, Angi/HomeAdvisor,
 HomeGuide, Homewyse) and current material prices at Home Depot and Lowe's. Prices in Fairfield County are usually
-higher than in the rest of Connecticut, so prefer data for this area or adjust national figures and say how.
+higher than in the rest of ${EMPRESA.estado}, so prefer data for this area or adjust national figures and say how.
 Report: what contractors in this area CHARGE the client for this job and size (the selling price, for a budget version
 and for an upgraded version), the price per unit when it applies, the main materials with
 unit prices (budget and premium grades), typical labor cost and crew days, and permits/dumpster/delivery if usual.
@@ -257,27 +258,27 @@ async function organizar(c: Anthropic, d: DadosPrecificacao, pesquisa: string, p
     fallbacks: "default",
     thinking: { type: "adaptive" },
     output_config: { effort: "medium", format: betaZodOutputFormat(Sugestao) },
-    system: `You build job estimates for Tababog Construction LLC (Connecticut). Every estimate has exactly two options
+    system: `You build job estimates for ${EMPRESA.nomeCompleto} (${EMPRESA.estado}). Every estimate has exactly two options
 for the client: first "Essential" (good quality, budget-conscious materials) and then "Premium" (upgraded materials and
-finishes). For each option list the MATERIAL cost Tababog will pay (not the selling price): every material with
+finishes). For each option list the MATERIAL cost ${EMPRESA.curto} will pay (not the selling price): every material with
 realistic quantities and current Home Depot/Lowe's unit prices, plus material delivery, equipment rental,
 permits/inspections and dumpster/disposal when the job needs them. Do NOT include any labor, installation or
 subcontractor cost: the contractor adds labor himself. Do not add overhead or profit to the cost items.
 Estimate the working days for each option.
 For each option also give the SELLING PRICE a contractor can charge for it in this town/county, based only on the
-market research (what contractors charge clients here), never on Tababog's cost: preco_recomendado_usd = one exact
+market research (what contractors charge clients here), never on ${EMPRESA.curto}'s cost: preco_recomendado_usd = one exact
 suggested price, and preco_minimo_usd / preco_maximo_usd = a NARROW range around it (the maximum at most about 10%
 above the minimum, e.g. $14,500 to $15,900, never something wide like $10,000 to $20,000). Round to the nearest $50. Write option descriptions and item descriptions in clear American English
 for a client proposal. Use only facts from the research and the job data; when you estimate, keep it realistic for
-Connecticut. In "mercado", give the market price range for the whole job (what contractors charge, as narrow as the data allows),
+${EMPRESA.estado}. In "mercado", give the market price range for the whole job (what contractors charge, as narrow as the data allows),
 the per-unit range when it applies, a short summary in English and only sources whose URL appears in the research.`,
     messages: [
       {
         role: "user",
         content: `Job:\n${descreverTrabalho(d)}
 
-Tababog's own history for this kind of job: ${d.historico ?? "none yet"}
-Tababog's overhead per working day: $${(d.custoFixoPorDia / 100).toFixed(2)}
+${EMPRESA.curto}'s own history for this kind of job: ${d.historico ?? "none yet"}
+${EMPRESA.curto}'s overhead per working day: $${(d.custoFixoPorDia / 100).toFixed(2)}
 
 Market research:
 ${pesquisa}
@@ -401,9 +402,9 @@ export async function precosDeMaterial(lista: string, cidade: string): Promise<P
   try {
     const { texto, paginas } = await buscarNaWeb(
       c,
-      `Today is ${hoje}. A remodeling contractor in ${cidade || "Connecticut"}, CT will buy the materials below.
+      `Today is ${hoje}. A remodeling contractor in ${cidade || EMPRESA.estado}, ${EMPRESA.uf} will buy the materials below.
 For EACH line, find the current unit price at Home Depot (homedepot.com) and at Lowe's (lowes.com) for the closest
-matching product, for a store near ${cidade || "Bridgeport"}, CT. Give the product name, the unit it is sold by, the
+matching product, for a store near ${cidade || EMPRESA.cidade}, ${EMPRESA.uf}. Give the product name, the unit it is sold by, the
 price at each store and the product page URL. If a store does not carry it, say so. Be concise.
 
 Material list (quantity and description; the contractor may write in Portuguese, English or Spanish):

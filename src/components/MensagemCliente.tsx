@@ -3,6 +3,7 @@
 import { useState, useTransition } from "react";
 import { traduzirParaCliente } from "@/app/(app)/visitas/mensagem";
 import { useT } from "@/i18n/cliente";
+import { EMPRESA } from "@/lib/empresa";
 
 /**
  * Mensagem para o cliente: escreve em qualquer idioma, o app traduz para inglês (o cliente sempre recebe em inglês)
@@ -69,7 +70,7 @@ export function MensagemCliente({ nome, telefone, email }: { nome: string; telef
                       <a href={`sms:+${internacional}?&body=${corpo}`} className="botao-secundario">SMS</a>
                     </>
                   )}
-                  {email && <a href={`mailto:${email}?subject=${encodeURIComponent("Tababog Construction")}&body=${corpo}`} className="botao-secundario">{t("E-mail")}</a>}
+                  {email && <a href={`mailto:${email}?subject=${encodeURIComponent(EMPRESA.marca)}&body=${corpo}`} className="botao-secundario">{t("E-mail")}</a>}
                 </div>
                 {!internacional && !email && <p className="mt-2 text-sm text-stone-500">{t("O cliente não tem telefone nem e-mail cadastrado.")}</p>}
               </div>

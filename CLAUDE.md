@@ -103,3 +103,9 @@ Conversa com o usuário em português; telas internas em português.
        pediu depois de fechar, com valor a cobrar, custo estimado e multiplicador (alerta abaixo de 2x); situação a cobrar →
        cobrado → pago (o pagamento entra no caixa da obra como recebimento); mensagem de cobrança em inglês pelo
        WhatsApp/SMS/e-mail; total de extras no Painel; valor da obra = contrato + extras no resumo e no banco de preços.
+- [~] 13. App para outras empresas (venda com instalação + mensalidade): cada empresa tem a sua instalação (Vercel +
+       Supabase próprios, mesmo código). Nome, endereço, telefone, licença, sócios, estado e logo vêm de
+       `src/lib/empresa.ts` (variáveis `NEXT_PUBLIC_EMPRESA_*`; sem elas é a Tababog). Outra empresa não mostra o
+       portfólio, só tem contrato em PDF se for de CT e cadastra os custos fixos à mão na página *Empresa*.
+       Passo a passo e o que falta em `docs/outra-empresa.md`. Nunca escrever "Tababog" direto em tela ou mensagem:
+       usar `EMPRESA`.

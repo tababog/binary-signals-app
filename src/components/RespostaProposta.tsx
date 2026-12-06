@@ -5,13 +5,14 @@ import { useFormState, useFormStatus } from "react-dom";
 import { responderProposta, type EstadoResposta } from "@/app/p/[token]/actions";
 import { ACEITE_TRABALHO_EXTRA, FORMAS_PAGAMENTO_PROPOSTA } from "@/lib/pagamento-proposta";
 import type { OpcaoProposta } from "@/lib/proposta";
+import { EMPRESA } from "@/lib/empresa";
 
 const dolar = (c: number) => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: c % 100 ? 2 : 0 }).format(c / 100);
 
 const OBRIGADO: Record<string, string> = {
   APROVADA: "Thank you! Your approval and signature were received. We will contact you shortly with the contract and the start date.",
   RECUSADA: "Thank you for letting us know. If anything changes, we would be glad to help with your project.",
-  FALAR: "Thank you! Alessandro or Emmanuel will contact you soon.",
+  FALAR: `Thank you! ${EMPRESA.sociosOu} will contact you soon.`,
 };
 
 function Botoes({ escolher }: { escolher: (acao: string) => void }) {
@@ -77,7 +78,7 @@ export function RespostaProposta({ token, opcoes, hoje, previa }: { token: strin
         setErro(null);
         if (previa) {
           e.preventDefault();
-          setErro("Preview only: answers are disabled while you are logged in to the Tababog app.");
+          setErro(`Preview only: answers are disabled while you are logged in to the ${EMPRESA.curto} app.`);
           return;
         }
         if (acao.current?.value !== "APROVAR") return;

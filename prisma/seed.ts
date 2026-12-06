@@ -39,6 +39,8 @@ const CUSTOS_FIXOS_INICIAIS = [
 ];
 
 async function criarCustosFixos() {
+  // São os custos da Tababog: outra empresa (NEXT_PUBLIC_EMPRESA_MARCA definida) começa sem custos fixos
+  if (process.env.NEXT_PUBLIC_EMPRESA_MARCA) return;
   if ((await prisma.custoFixo.count()) > 0) return;
   await prisma.custoFixo.createMany({ data: CUSTOS_FIXOS_INICIAIS });
   console.log(`Custos fixos iniciais criados: ${CUSTOS_FIXOS_INICIAIS.length}`);

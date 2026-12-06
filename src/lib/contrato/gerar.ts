@@ -123,9 +123,9 @@ class Escritor {
   }
 }
 
-function cabecalho(e: Escritor, logo: Awaited<ReturnType<PDFDocument["embedPng"]>>, negrito: PDFFont, fonte: PDFFont, titulo: string) {
+function cabecalho(e: Escritor, logo: Awaited<ReturnType<PDFDocument["embedPng"]>> | null, negrito: PDFFont, fonte: PDFFont, titulo: string) {
   const p = e.pagina;
-  p.drawImage(logo, { x: MARGEM, y: ALTURA - MARGEM - 64, width: 64, height: 64 });
+  if (logo) p.drawImage(logo, { x: MARGEM, y: ALTURA - MARGEM - 64, width: 64, height: 64 });
   p.drawText(titulo, { x: MARGEM + 78, y: ALTURA - MARGEM - 22, size: 17, font: negrito, color: AZUL });
   const info = [EMPRESA.nome, EMPRESA.endereco, `${EMPRESA.telefone}  ·  CT Home Improvement Contractor Reg. ${EMPRESA.hic}`];
   info.forEach((l, i) => p.drawText(l, { x: MARGEM + 78, y: ALTURA - MARGEM - 38 - i * 11, size: 8.5, font: i ? fonte : negrito, color: CINZA }));
@@ -155,7 +155,8 @@ export async function gerarContratoPDF(d: DadosContrato) {
   doc.setAuthor(EMPRESA.nome);
   const fonte = await doc.embedFont(StandardFonts.Helvetica);
   const negrito = await doc.embedFont(StandardFonts.HelveticaBold);
-  const logo = await doc.embedPng(Buffer.from(LOGO_PNG_BASE64, "base64"));
+  // A logo embutida é a da Tababog; outra empresa sai sem logo no contrato
+  const logo = EMPRESA.logoPadrao ? await doc.embedPng(Buffer.from(LOGO_PNG_BASE64, "base64")) : null;
   const e = new Escritor(doc, fonte, negrito);
 
   cabecalho(e, logo, negrito, fonte, "HOME IMPROVEMENT CONTRACT");

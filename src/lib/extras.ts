@@ -1,4 +1,5 @@
 import type { ExtraObra } from "@prisma/client";
+import { EMPRESA } from "./empresa";
 
 /** Situação do trabalho extra: pago (recebimento lançado no caixa), cobrado (mensagem enviada) ou a cobrar. */
 export type SituacaoExtra = "A_COBRAR" | "COBRADO" | "PAGO";
@@ -37,7 +38,7 @@ export function mensagemExtras(nomeCliente: string, obra: string, itens: { descr
     "Payment can be made by Zelle, Venmo, wire transfer, check or cash. Please let us know if you have any questions.",
     "",
     "Thank you,",
-    "Alessandro and Emmanuel",
-    "Tababog Construction LLC",
+    EMPRESA.sociosE,
+    EMPRESA.nomeCompleto,
   ].join("\n");
 }

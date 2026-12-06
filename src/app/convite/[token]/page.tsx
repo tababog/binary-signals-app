@@ -5,8 +5,9 @@ import { BotaoEnviar } from "@/components/BotaoEnviar";
 import { criarSenhaPeloConvite } from "./actions";
 import { getT } from "@/i18n/servidor";
 import { SeletorIdioma } from "@/components/SeletorIdioma";
+import { EMPRESA } from "@/lib/empresa";
 
-export const metadata = { title: "Criar senha — Tababog Obras" };
+export const metadata = { title: `Criar senha — ${EMPRESA.app}` };
 
 export default async function Convite({ params }: { params: { token: string } }) {
   const usuario = await usuarioDoConvite(params.token);
@@ -19,8 +20,8 @@ export default async function Convite({ params }: { params: { token: string } })
           <SeletorIdioma />
         </div>
         <div className="text-center">
-          <img src="/logo.svg" alt="Tababog Construction LLC" className="mx-auto mb-3 h-32 w-32" />
-          <h1>Tababog Obras</h1>
+          <img src={EMPRESA.logo} alt={EMPRESA.nomeCompleto} className="mx-auto mb-3 h-32 w-32" />
+          <h1>{EMPRESA.app}</h1>
         </div>
         {!usuario ? (
           <div className="space-y-3 text-center text-sm">

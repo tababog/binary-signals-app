@@ -3,20 +3,21 @@ import "./globals.css";
 import { BANDEIRAS } from "@/i18n/idiomas";
 import { DICIONARIOS, idiomaAtual } from "@/i18n/servidor";
 import { IdiomaProvider } from "@/i18n/cliente";
+import { EMPRESA } from "@/lib/empresa";
 
 export const metadata: Metadata = {
-  title: "Tababog Obras",
+  title: EMPRESA.app,
   description: "Gestão de obras, equipe, orçamento e fluxo de caixa",
   manifest: "/manifest.webmanifest",
   icons: {
     icon: [
-      { url: "/logo.svg", type: "image/svg+xml" },
-      { url: "/favicon-48.png", sizes: "48x48", type: "image/png" },
+      { url: EMPRESA.logo, type: "image/svg+xml" },
+      { url: `${EMPRESA.pastaMarca}/favicon-48.png`, sizes: "48x48", type: "image/png" },
     ],
-    apple: "/apple-touch-icon.png",
+    apple: `${EMPRESA.pastaMarca}/apple-touch-icon.png`,
   },
   // iPhone: abre em tela cheia quando adicionado à tela inicial
-  appleWebApp: { capable: true, title: "Tababog", statusBarStyle: "default" },
+  appleWebApp: { capable: true, title: EMPRESA.curto, statusBarStyle: "default" },
   formatDetection: { telephone: false },
 };
 
