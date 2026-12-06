@@ -87,3 +87,10 @@ Formato fixo de cada Reel (25 a 35 s), decidido pelo Claude em 29/11:
 5. Final: "E você? SIM ou NÃO 👇 · Me segue para a próxima casa".
 Extra: um Reel-resumo "14 casas em 1 dia: só X passaram" (placar com todos os carimbos), para fechar a série.
 Sem número da casa, placa ou rua (borrar); casa com morador: só de passagem, sem pessoas.
+
+## Agenda aprovada em 06/12 (12h CT)
+- Dom 06/12: casa 9 Albany (PUBLICADO)
+- Seg 07/12: casa 11 dívida escondida (Beaver, NEGADO), trig_01MdnXRhYcFMF2QatjTncFf5
+- Ter 08/12: casa 3 trailers, trig_01V6aNT1zE122Netp4vnhnDM
+- Qua 09/12: casa 4 duas casas NEGADO, trig_01PSjEPgTWp4rZ8ij8UK5var
+- Qui 10/12: casa 10 vale tentar, trig_012jBYEDHKaLNrgFyU1w2kL4
