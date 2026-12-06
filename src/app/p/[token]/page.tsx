@@ -7,9 +7,10 @@ import { getT } from "@/i18n/servidor";
 import { Portfolio, RodapeEmpresa } from "@/components/Portfolio";
 import { RespostaProposta } from "@/components/RespostaProposta";
 import { CLAUSULA_TRABALHO_EXTRA, FORMAS_PAGAMENTO_PROPOSTA, completarEscopo, VALIDADE_DIAS, lerConteudo, substituida, vencida, type FormaPagamentoProposta } from "@/lib/proposta";
+import { EMPRESA } from "@/lib/empresa";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Your proposal · Tababog Construction", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: `Your proposal · ${EMPRESA.marca}`, robots: { index: false, follow: false } };
 
 const dataLonga = (d: Date) => d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "America/New_York" });
 const dolar = (c: number) => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: c % 100 ? 2 : 0 }).format(c / 100);
@@ -73,7 +74,7 @@ export default async function PaginaProposta({ params }: { params: { token: stri
                 <b className="text-stone-800">Extra work:</b> {CLAUSULA_TRABALHO_EXTRA}
               </li>
               <li>This estimate is valid for {VALIDADE_DIAS} days.</li>
-              <li>After you approve, you will receive the home improvement contract to sign. Under Connecticut law you may cancel within three business days.</li>
+              <li>{EMPRESA.temContrato ? "After you approve, you will receive the home improvement contract to sign. Under Connecticut law you may cancel within three business days." : "After you approve, we will contact you with the contract and the start date."}</li>
             </ul>
             {trocada ? (
               <div className="rounded-2xl bg-amber-50 p-4 font-semibold text-amber-900">This proposal was replaced by a newer one. Please use the latest link we sent you.</div>

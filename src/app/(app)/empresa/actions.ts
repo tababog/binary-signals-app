@@ -13,6 +13,27 @@ function atualizar() {
   revalidatePath("/", "layout");
 }
 
+/** Custo fixo cadastrado à mão: só é usado por empresa sem a planilha de fluxo de caixa ligada. */
+export async function cadastrarCustoFixo(_e: EstadoForm, form: FormData): Promise<EstadoForm> {
+  await exigirAdmin();
+  const nome = String(form.get("nome") ?? "").trim();
+  const valorCent = paraCentavos(form.get("valor"));
+  const periodicidade = String(form.get("periodicidade") ?? "MENSAL");
+  if (!nome) return { erro: getT()("Dê um nome ao custo fixo (ex.: aluguel do galpão).") };
+  if (valorCent <= 0) return { erro: getT()("Informe o valor.") };
+  if (!["SEMANAL", "MENSAL", "ANUAL"].includes(periodicidade)) return { erro: getT()("Escolha a periodicidade.") };
+  await db.custoFixo.create({ data: { nome, valorCent, periodicidade } });
+  atualizar();
+  return {};
+}
+
+export async function excluirCustoFixo(id: string) {
+  await exigirAdmin();
+  // Nunca apaga a cópia que veio da planilha
+  await db.custoFixo.deleteMany({ where: { id, origem: null } });
+  atualizar();
+}
+
 export async function lancarGastoEmpresa(_e: EstadoForm, form: FormData): Promise<EstadoForm> {
   await exigirAdmin();
   const descricao = String(form.get("descricao") ?? "").trim();

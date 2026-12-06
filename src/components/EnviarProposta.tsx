@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useT } from "@/i18n/cliente";
+import { EMPRESA } from "@/lib/empresa";
 
 /**
  * Botões para mandar o link da proposta ao cliente pelo e-mail, WhatsApp ou SMS do celular, com a mensagem em inglês
@@ -13,7 +14,7 @@ export function EnviarProposta({ link, mensagem, telefone, email }: { link: stri
   const numero = (telefone ?? "").replace(/\D/g, "");
   const internacional = numero.length === 10 ? `1${numero}` : numero;
   const corpo = encodeURIComponent(mensagem);
-  const assunto = encodeURIComponent("Your proposal from Tababog Construction");
+  const assunto = encodeURIComponent(`Your proposal from ${EMPRESA.marca}`);
 
   async function copiar() {
     try {

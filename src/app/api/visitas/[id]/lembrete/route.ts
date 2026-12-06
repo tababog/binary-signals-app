@@ -13,7 +13,7 @@ export async function GET(req: Request, { params }: { params: { id: string } }) 
   return new Response(icsVisita(visita, linkApp), {
     headers: {
       "Content-Type": "text/calendar; charset=utf-8",
-      "Content-Disposition": `attachment; filename="visita-tababog.ics"`,
+      "Content-Disposition": `attachment; filename="visita.ics"`,
     },
   });
 }

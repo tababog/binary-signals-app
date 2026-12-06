@@ -6,6 +6,7 @@ import { traduzirTextos } from "./traducao";
 import { limparLinhasEscopo } from "./precificacao-ia";
 import { db } from "./db";
 import { formasDaOpcao, type FormaPagamentoProposta } from "./pagamento-proposta";
+import { EMPRESA } from "@/lib/empresa";
 
 export * from "./pagamento-proposta";
 
@@ -75,7 +76,7 @@ export async function montarConteudo(
   const en = getT("en");
   const servico = orc.tipoServico ? nomesServicos(orc, en) : "Home improvement";
   const detalhes = todosServicos(orc).length > 1 ? descreverServicos(orc, en) : descreverSubservicos(orc.tipoServico, orc.subServicos, en);
-  const projeto = `${servico}${detalhes ? ` (${detalhes})` : ""}${orc.cidade ? ` - ${orc.cidade}, CT` : ""}`;
+  const projeto = `${servico}${detalhes ? ` (${detalhes})` : ""}${orc.cidade ? ` - ${orc.cidade}, ${EMPRESA.uf}` : ""}`;
 
   const opcoes = orc.opcoes.map((o) => ({
     ordem: o.ordem,
@@ -113,14 +114,14 @@ export function mensagemProposta(nomeCliente: string, link: string) {
   return [
     `Hi ${primeiro},`,
     "",
-    "Thank you for the opportunity to quote your project. Here is your proposal from Tababog Construction, with our portfolio and two options for you to choose from:",
+    `Thank you for the opportunity to quote your project. Here is your proposal from ${EMPRESA.marca}, with ${EMPRESA.temPortfolio ? "our portfolio and " : ""}two options for you to choose from:`,
     link,
     "",
     "You can approve the option you prefer and sign right on the page, or let us know if you would like to talk.",
     "",
     "Best regards,",
-    "Alessandro and Emmanuel",
-    "Tababog Construction LLC",
+    EMPRESA.sociosE,
+    EMPRESA.nomeCompleto,
   ].join("\n");
 }
 

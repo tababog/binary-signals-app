@@ -369,7 +369,7 @@ const es: Record<string, string> = {
   "Patch": "Patch",
   "Pausada": "Pausada",
   "Periodicidade": "Frecuencia",
-  "Peça sempre o certificado de seguro (COI) e o W-9. Subcontratado sem seguro pode virar responsabilidade da Tababog em caso de acidente.": "Pide siempre el certificado de seguro (COI) y el W-9. Un subcontratista sin seguro puede volverse responsabilidad de Tababog en caso de accidente.",
+  "Peça sempre o certificado de seguro (COI) e o W-9. Subcontratado sem seguro pode virar responsabilidade da empresa em caso de acidente.": "Pide siempre el certificado de seguro (COI) y el W-9. Un subcontratista sin seguro puede volverse responsabilidad de la empresa en caso de accidente.",
   "Peça um novo link ao administrador.": "Pide un enlace nuevo al administrador.",
   "Pintura": "Pintura",
   "Planejada": "Planificada",
@@ -657,7 +657,7 @@ const es: Record<string, string> = {
   "Pesquisar de novo": "Investigar de nuevo",
   "Pesquisar e sugerir": "Investigar y sugerir",
   "Referências de preço": "Referencias de precio",
-  "Histórico da Tababog": "Historial de Tababog",
+  "Histórico da empresa": "Historial de la empresa",
   "{n} trabalho(s) · {regiao}": "{n} trabajo(s) · {regiao}",
   "Cobrado: {valor} por {unidade}": "Cobrado: {valor} por {unidade}",
   "Custo: {valor} por {unidade}": "Costo: {valor} por {unidade}",
@@ -914,5 +914,9 @@ const es: Record<string, string> = {
   "Excluir lançamento": "Eliminar registro",
   "Use quando o lançamento foi feito por engano ou em duplicidade. O valor sai do caixa da obra.": "Úselo cuando el registro se hizo por error o duplicado. El valor sale de la caja de la obra.",
   "Ver recibo": "Ver recibo",
+  "Cadastre aqui os custos fixos da empresa (aluguel, seguro, pró-labore...). Esses valores são divididos entre as obras pelos dias trabalhados.": "Registra aquí los costos fijos de la empresa (alquiler, seguro, sueldo de los socios...). Estos valores se reparten entre las obras según los días trabajados.",
+  "Ex.: Aluguel do galpão": "Ej.: Alquiler del taller",
+  "Excluir este custo fixo?": "¿Eliminar este costo fijo?",
+  "Dê um nome ao custo fixo (ex.: aluguel do galpão).": "Ponle un nombre al costo fijo (ej.: alquiler del taller).",
 };
 export default es;

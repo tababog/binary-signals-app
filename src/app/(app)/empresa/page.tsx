@@ -3,7 +3,7 @@ import { db } from "@/lib/db";
 import { exigirAdmin } from "@/lib/auth";
 import { campoData, centavosParaCampo, data, dinheiro, lerDataHora } from "@/lib/format";
 import { custoPonto } from "@/lib/financeiro";
-import { diasUteis, rateioCustosFixos } from "@/lib/custos-fixos";
+import { PERIODICIDADES, diasUteis, rateioCustosFixos } from "@/lib/custos-fixos";
 import { Cabecalho, Campo, Indicador, Vazio } from "@/components/ui";
 import { Formulario } from "@/components/Formulario";
 import { BotaoEnviar } from "@/components/BotaoEnviar";
@@ -13,7 +13,7 @@ import { getT, idiomaAtual } from "@/i18n/servidor";
 import { BANDEIRAS } from "@/i18n/idiomas";
 import { FluxoCaixaEmpresa } from "@/components/FluxoCaixaEmpresa";
 import { emailContaServico, lerFluxoCaixa } from "@/lib/planilha-fluxo";
-import { excluirGastoEmpresa, lancarGastoEmpresa } from "./actions";
+import { cadastrarCustoFixo, excluirCustoFixo, excluirGastoEmpresa, lancarGastoEmpresa } from "./actions";
 
 const HORAS_DIARIA = 8;
 
@@ -68,6 +68,7 @@ export default async function Empresa({ searchParams }: { searchParams: { mes?: 
     .sort((a, b) => b.fixo - a.fixo);
 
   const fixos = rateio.custos;
+  const manuais = fixos.fonte === "CADASTRO" ? await db.custoFixo.findMany({ where: { ativo: true, origem: null }, orderBy: { valorCent: "desc" } }) : [];
 
   return (
     <>
@@ -170,8 +171,36 @@ export default async function Empresa({ searchParams }: { searchParams: { mes?: 
               ? t("Média por mês dos últimos {n} meses da planilha de fluxo de caixa. Atualiza sozinho quando a planilha muda. Esses valores são divididos entre as obras pelos dias trabalhados.", { n: fixos.meses })
               : fixos.fonte === "COPIA"
                 ? t("Não consegui ler a planilha agora: usando a última média guardada.")
-                : t("A planilha de fluxo de caixa ainda não está ligada: os custos fixos virão dela.")}
+                : t("Cadastre aqui os custos fixos da empresa (aluguel, seguro, pró-labore...). Esses valores são divididos entre as obras pelos dias trabalhados.")}
           </p>
+          {fixos.fonte === "CADASTRO" && (
+            <>
+              <Formulario acao={cadastrarCustoFixo} className="mb-4 space-y-3">
+                <div className="grid gap-2 sm:grid-cols-[1fr_7rem_9rem]">
+                  <Campo rotulo={t("Nome")}><input className="campo" name="nome" placeholder={t("Ex.: Aluguel do galpão")} required /></Campo>
+                  <Campo rotulo={t("Valor")}><input className="campo" name="valor" inputMode="decimal" placeholder="0.00" required /></Campo>
+                  <Campo rotulo={t("Periodicidade")}>
+                    <select className="campo" name="periodicidade" defaultValue="MENSAL">
+                      {Object.entries(PERIODICIDADES).map(([chave, rotulo]) => <option key={chave} value={chave}>{t(rotulo)}</option>)}
+                    </select>
+                  </Campo>
+                </div>
+                <BotaoEnviar>{t("Adicionar custo fixo")}</BotaoEnviar>
+              </Formulario>
+              {manuais.length > 0 && (
+                <ul className="mb-4 divide-y divide-stone-100 text-sm">
+                  {manuais.map((c) => (
+                    <li key={c.id} className="flex items-center justify-between gap-2 py-1.5">
+                      <span>{c.nome} · {dinheiro(c.valorCent)} {t(PERIODICIDADES[c.periodicidade as keyof typeof PERIODICIDADES] ?? "por mês")}</span>
+                      <form action={excluirCustoFixo.bind(null, c.id)}>
+                        <BotaoEnviar className="text-xs text-red-700 hover:underline" confirmar={t("Excluir este custo fixo?")}>{t("Excluir")}</BotaoEnviar>
+                      </form>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </>
+          )}
           {fixos.itens.length === 0 ? (
             <Vazio>{t("Nenhum custo fixo.")}</Vazio>
           ) : (

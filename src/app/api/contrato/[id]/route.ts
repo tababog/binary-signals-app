@@ -7,6 +7,7 @@ import { calcularOpcao } from "@/lib/orcamento";
 import { dolaresPorExtenso } from "@/lib/contrato/extenso";
 import { CATEGORIAS_ESCOPO, FORMAS_PAGAMENTO_PROPOSTA, PAGAMENTO_PADRAO, itemEscopo, type FormaPagamentoProposta } from "@/lib/proposta";
 import { dataEUA, gerarContratoPDF, maisDiasUteis } from "@/lib/contrato/gerar";
+import { EMPRESA } from "@/lib/empresa";
 
 /**
  * Contrato em PDF (campos editáveis) para a opção escolhida do orçamento: cliente, endereço, escopo, preço,
@@ -15,6 +16,8 @@ import { dataEUA, gerarContratoPDF, maisDiasUteis } from "@/lib/contrato/gerar";
 export async function GET(req: Request, { params }: { params: { id: string } }) {
   const usuario = await usuarioAtual();
   if (!usuario || usuario.papel !== "ADMIN") return new Response("Não autorizado", { status: 403 });
+
+  if (!EMPRESA.temContrato) return new Response("Contrato disponível só para empresas de Connecticut", { status: 404 });
 
   const opcaoId = new URL(req.url).searchParams.get("opcao");
   const orc = await db.orcamento.findUnique({
@@ -48,7 +51,7 @@ export async function GET(req: Request, { params }: { params: { id: string } }) 
       endereco: orc.endereco ?? orc.cliente.endereco ?? "",
       contato: [orc.cliente.telefone, orc.cliente.email].filter(Boolean).join("  ·  "),
     },
-    projeto: `${servico}${detalhes ? ` (${detalhes})` : ""}${orc.cidade ? ` - ${orc.cidade}, CT` : ""}`,
+    projeto: `${servico}${detalhes ? ` (${detalhes})` : ""}${orc.cidade ? ` - ${orc.cidade}, ${EMPRESA.uf}` : ""}`,
     escopo,
     naoIncluso: "",
     precoCent: preco,

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { EMPRESA } from "@/lib/empresa";
 import { notFound } from "next/navigation";
 import type { ItemOpcao, OpcaoOrcamento } from "@prisma/client";
 import { db } from "@/lib/db";
@@ -221,7 +222,7 @@ function Referencias({
   return (
     <div className="cartao">
       <h2 className="mb-3">{t("Referências de preço")}</h2>
-      <h3 className="text-sm font-semibold">{t("Histórico da Tababog")}</h3>
+      <h3 className="text-sm font-semibold">{t("Histórico da empresa")}</h3>
       {historico ? (
         <div className="mb-4 text-sm">
           <p className="text-xs text-stone-500">{t("{n} trabalho(s) · {regiao}", { n: historico.grupo.trabalhos, regiao: t(historico.regiao) })}</p>
@@ -419,7 +420,7 @@ function OpcaoCard({ t, opcao, calc, numero, outra, custoDia, ia }: { t: T; opca
           </tr>
         </tbody>
       </table>
-      {calc.preco > 0 ? (
+      {!EMPRESA.temContrato ? null : calc.preco > 0 ? (
         <a href={`/api/contrato/${opcao.orcamentoId}?opcao=${opcao.id}`} target="_blank" rel="noreferrer" className="botao-secundario mt-3 w-full">
           {t("📄 Contrato desta opção (PDF)")}
         </a>

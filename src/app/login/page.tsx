@@ -4,6 +4,7 @@ import { useFormState, useFormStatus } from "react-dom";
 import { entrar } from "./actions";
 import { useT } from "@/i18n/cliente";
 import { SeletorIdioma } from "@/components/SeletorIdioma";
+import { EMPRESA } from "@/lib/empresa";
 
 function BotaoEntrar() {
   const { pending } = useFormStatus();
@@ -25,8 +26,8 @@ export default function PaginaLogin() {
           <SeletorIdioma />
         </div>
         <div className="text-center">
-          <img src="/logo.svg" alt="Tababog Construction LLC" className="mx-auto mb-3 h-32 w-32" />
-          <h1>Tababog Obras</h1>
+          <img src={EMPRESA.logo} alt={EMPRESA.nomeCompleto} className="mx-auto mb-3 h-32 w-32" />
+          <h1>{EMPRESA.app}</h1>
           <p className="text-sm text-stone-500">{t("Entre com seu e-mail ou telefone e a senha")}</p>
         </div>
         <div>

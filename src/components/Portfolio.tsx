@@ -9,14 +9,23 @@ export function Portfolio() {
     <div className="bg-white text-stone-900">
       <header className="bg-logo text-white">
         <div className="mx-auto flex max-w-4xl items-center gap-3 px-4 py-3">
-          <img src="/logo.svg" alt="" className="h-11 w-11" />
+          <img src={EMPRESA.logo} alt="" className="h-11 w-11" />
           <div>
-            <div className="font-bold tracking-wide">TABABOG CONSTRUCTION LLC</div>
-            <div className="text-xs opacity-80">Bridgeport · Serving all of Connecticut</div>
+            <div className="font-bold tracking-wide">{EMPRESA.nomeCompleto.toUpperCase()}</div>
+            <div className="text-xs opacity-80">{EMPRESA.cidade} · Serving all of {EMPRESA.estado}</div>
           </div>
         </div>
       </header>
+      {EMPRESA.temPortfolio && <ConteudoPortfolio />}
+    </div>
+  );
+}
 
+/** Fotos, sócios e avaliações: conteúdo da Tababog (outra empresa mostra só o cabeçalho acima). */
+function ConteudoPortfolio() {
+  const p = PORTFOLIO;
+  return (
+    <>
       <div className="relative h-[340px] bg-stone-800 bg-cover sm:h-[420px]" style={{ backgroundImage: `url(${p.capa})`, backgroundPosition: "center 65%" }}>
         <div className="absolute inset-0 bg-gradient-to-b from-black/5 to-[#0a1937]/85" />
         <div className="absolute inset-x-0 bottom-7 mx-auto max-w-4xl px-4 text-white">
@@ -93,7 +102,7 @@ export function Portfolio() {
           ))}
         </div>
       </div>
-    </div>
+    </>
   );
 }
 
@@ -102,7 +111,7 @@ export function RodapeEmpresa() {
     <footer className="mt-10 bg-logo px-4 py-7 text-center text-white">
       <div className="text-xl font-bold">Let&apos;s build something great</div>
       <p className="mt-1 text-sm opacity-85">
-        {EMPRESA.nome} · {EMPRESA.endereco} · {EMPRESA.telefone} · {EMPRESA.hic} · {PORTFOLIO.instagram}
+        {EMPRESA.nome} · {EMPRESA.endereco} · {EMPRESA.telefone} · {EMPRESA.hic}{EMPRESA.temPortfolio && ` · ${PORTFOLIO.instagram}`}
       </p>
     </footer>
   );

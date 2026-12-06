@@ -1,6 +1,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { z } from "zod";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
+import { EMPRESA } from "@/lib/empresa";
 
 /**
  * Lê prints da conversa com o cliente (WhatsApp, SMS, Thumbtack, e-mail...) e escreve o que ele pediu: o serviço,
@@ -34,7 +35,7 @@ export async function lerPedidoIA(imagens: File[], idioma: keyof typeof IDIOMA):
     betas: ["server-side-fallback-2026-07-01"],
     fallbacks: "default",
     output_config: { effort: "low", format: betaZodOutputFormat(Pedido) },
-    system: `You help a Connecticut remodeling contractor. The images are screenshots of a conversation with a client
+    system: `You help a ${EMPRESA.estado} remodeling contractor. The images are screenshots of a conversation with a client
 (WhatsApp, SMS, Thumbtack, e-mail...). Write what the CLIENT is asking for, as a short job description the contractor
 will use to price the job: the service, every part of the work mentioned (what is included, what to remove or
 repair), measurements and quantities, materials, colors or brands, city or address if written, deadlines, and what

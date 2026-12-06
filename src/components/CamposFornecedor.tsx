@@ -48,7 +48,7 @@ export function CamposFornecedor({ valor, tipoInicial }: { valor?: Fornecedor; t
           <input className="campo" name="seguroValidade" type="date" defaultValue={campoData(valor?.seguroValidade)} />
         </Campo>
         <p className="text-xs text-stone-500 sm:col-span-2">
-          {t("Peça sempre o certificado de seguro (COI) e o W-9. Subcontratado sem seguro pode virar responsabilidade da Tababog em caso de acidente.")}
+          {t("Peça sempre o certificado de seguro (COI) e o W-9. Subcontratado sem seguro pode virar responsabilidade da empresa em caso de acidente.")}
         </p>
       </fieldset>
     </div>

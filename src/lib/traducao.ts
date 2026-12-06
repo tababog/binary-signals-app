@@ -4,13 +4,14 @@ import { z } from "zod";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import { db } from "./db";
 import type { Idioma } from "@/i18n/idiomas";
+import { EMPRESA } from "@/lib/empresa";
 
 const NOME_IDIOMA: Record<Idioma, string> = { pt: "Brazilian Portuguese", en: "American English", es: "Latin American Spanish" };
 
 const Resposta = z.object({ traducoes: z.array(z.string()) });
 
-const SISTEMA = `You translate short texts written inside the management app of Tababog Construction, a home remodeling
-company in Connecticut (USA) run by Brazilians. Texts are expense descriptions, budget items, notes about jobs and
+const SISTEMA = `You translate short texts written inside the management app of ${EMPRESA.marca}, a home remodeling
+company in ${EMPRESA.estado} (USA) run by Brazilians. Texts are expense descriptions, budget items, notes about jobs and
 client requests (decks, custom cabinets, drywall, painting, insulation...). Translate each text into the requested
 language using the natural construction vocabulary a contractor in the USA would use. Keep numbers, measurements
 (sq ft, LF, 2x4...), prices, brand names, product names and people's names exactly as written. If a text is already in

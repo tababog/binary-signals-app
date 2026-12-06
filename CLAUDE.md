@@ -99,3 +99,9 @@ Conversa com o usuário em português; telas internas em português.
        `CustoFixo` para quando o Drive falhar).
 - [x] 11. Idiomas (regra 8): telas em PT/EN/ES com seletor + tradução automática do conteúdo pela API da Anthropic
        (chave em `ANTHROPIC_API_KEY` na Vercel).
+- [~] 12. App para outras empresas (venda com instalação + mensalidade): cada empresa tem a sua instalação (Vercel +
+       Supabase próprios, mesmo código). Nome, endereço, telefone, licença, sócios, estado e logo vêm de
+       `src/lib/empresa.ts` (variáveis `NEXT_PUBLIC_EMPRESA_*`; sem elas é a Tababog). Outra empresa não mostra o
+       portfólio, só tem contrato em PDF se for de CT e cadastra os custos fixos à mão na página *Empresa*.
+       Passo a passo e o que falta em `docs/outra-empresa.md`. Nunca escrever "Tababog" direto em tela ou mensagem:
+       usar `EMPRESA`.

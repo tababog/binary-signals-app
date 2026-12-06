@@ -5,6 +5,7 @@ import { Menu } from "@/components/Menu";
 import { BarraInferior } from "@/components/BarraInferior";
 import { SeletorIdioma } from "@/components/SeletorIdioma";
 import { getT } from "@/i18n/servidor";
+import { EMPRESA } from "@/lib/empresa";
 
 export default async function LayoutApp({ children }: { children: React.ReactNode }) {
   const usuario = await exigirUsuario();
@@ -33,8 +34,8 @@ export default async function LayoutApp({ children }: { children: React.ReactNod
       <header className="sticky top-0 z-10 border-b border-stone-200 bg-white">
         <div className="mx-auto flex max-w-6xl items-center gap-4 px-4 py-3">
           <Link href={admin ? "/" : "/ponto"} className="flex items-center gap-2 font-bold">
-            <img src="/logo.svg" alt="Tababog Construction LLC" className="h-10 w-10" />
-            <span className="hidden min-[400px]:inline">Tababog</span>
+            <img src={EMPRESA.logo} alt={EMPRESA.nomeCompleto} className="h-10 w-10" />
+            <span className="hidden min-[400px]:inline">{EMPRESA.curto}</span>
           </Link>
           <Menu itens={itens} />
           <div className="ml-auto flex items-center gap-3 text-sm">

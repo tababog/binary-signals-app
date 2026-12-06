@@ -2,6 +2,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { z } from "zod";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import { FORMAS_PAGAMENTO } from "./constantes";
+import { EMPRESA } from "@/lib/empresa";
 
 /**
  * Lê a foto ou o PDF de um comprovante (cheque, recibo de Zelle/Venmo, nota de loja...) com a API da Anthropic
@@ -56,7 +57,7 @@ export async function lerComprovanteIA(arquivo: File, tipo: "RECEBIMENTO" | "DES
     betas: ["server-side-fallback-2026-07-01"],
     fallbacks: "default",
     output_config: { effort: "low", format: betaZodOutputFormat(Leitura) },
-    system: `You read payment documents for a construction company in Connecticut, USA. Today is ${hoje}.
+    system: `You read payment documents for a construction company in ${EMPRESA.estado}, USA. Today is ${hoje}.
 ${tipo === "RECEBIMENTO"
   ? "The document proves a payment RECEIVED from a client (a check, a Zelle/Venmo/PayPal/bank transfer confirmation, a deposit receipt...)."
   : "The document is a receipt or invoice for an expense PAID by the company (store receipt, supplier invoice, payment confirmation...)."}

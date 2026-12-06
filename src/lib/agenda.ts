@@ -1,4 +1,5 @@
 import { nomesServicos } from "./constantes";
+import { EMPRESA } from "@/lib/empresa";
 
 type Visita = {
   id: string;
@@ -14,7 +15,7 @@ type Visita = {
 const DURACAO_MS = 60 * 60 * 1000;
 
 function titulo(v: Visita) {
-  return `Visita Tababog: ${v.cliente.nome}${v.tipoServico ? ` (${nomesServicos(v)})` : ""}`;
+  return `Visita ${EMPRESA.curto}: ${v.cliente.nome}${v.tipoServico ? ` (${nomesServicos(v)})` : ""}`;
 }
 
 function detalhes(v: Visita) {
@@ -63,7 +64,7 @@ export function icsVisita(v: Visita, linkApp: string) {
   const linhas = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Tababog Construction//Tababog Obras//PT",
+    `PRODID:-//${EMPRESA.marca}//${EMPRESA.app}//PT`,
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
     "BEGIN:VEVENT",

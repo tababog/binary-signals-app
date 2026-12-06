@@ -369,7 +369,7 @@ const en: Record<string, string> = {
   "Patch": "Patch",
   "Pausada": "On hold",
   "Periodicidade": "Frequency",
-  "Peça sempre o certificado de seguro (COI) e o W-9. Subcontratado sem seguro pode virar responsabilidade da Tababog em caso de acidente.": "Always ask for the certificate of insurance (COI) and W-9. An uninsured subcontractor can become Tababog's liability if there's an accident.",
+  "Peça sempre o certificado de seguro (COI) e o W-9. Subcontratado sem seguro pode virar responsabilidade da empresa em caso de acidente.": "Always ask for the certificate of insurance (COI) and W-9. An uninsured subcontractor can become the company's liability if there's an accident.",
   "Peça um novo link ao administrador.": "Ask the administrator for a new link.",
   "Pintura": "Painting",
   "Planejada": "Planned",
@@ -657,7 +657,7 @@ const en: Record<string, string> = {
   "Pesquisar de novo": "Research again",
   "Pesquisar e sugerir": "Research and suggest",
   "Referências de preço": "Price references",
-  "Histórico da Tababog": "Tababog history",
+  "Histórico da empresa": "Company history",
   "{n} trabalho(s) · {regiao}": "{n} job(s) · {regiao}",
   "Cobrado: {valor} por {unidade}": "Charged: {valor} per {unidade}",
   "Custo: {valor} por {unidade}": "Cost: {valor} per {unidade}",
@@ -914,5 +914,9 @@ const en: Record<string, string> = {
   "Excluir lançamento": "Delete entry",
   "Use quando o lançamento foi feito por engano ou em duplicidade. O valor sai do caixa da obra.": "Use it when the entry was made by mistake or twice. The amount leaves the job's cash flow.",
   "Ver recibo": "View receipt",
+  "Cadastre aqui os custos fixos da empresa (aluguel, seguro, pró-labore...). Esses valores são divididos entre as obras pelos dias trabalhados.": "Register the company's fixed costs here (rent, insurance, owners' pay...). These amounts are split among the jobs by days worked.",
+  "Ex.: Aluguel do galpão": "E.g.: Shop rent",
+  "Excluir este custo fixo?": "Delete this fixed cost?",
+  "Dê um nome ao custo fixo (ex.: aluguel do galpão).": "Give the fixed cost a name (e.g.: shop rent).",
 };
 export default en;
