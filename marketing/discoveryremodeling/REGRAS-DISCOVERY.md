@@ -517,3 +517,8 @@ Regras: usar a descrição do produto (interior/exterior, uso). Se uma linha nã
 ## Timeout na publicação: nunca republicar sem confirmação clara (03/12)
 - Erro de 03/12: o Reel da casa do carro deu timeout às 12h CT e saiu mesmo assim. O Alessandro escreveu "o carrossel não foi postado" e o Claude interpretou como o Reel do carro e publicou de novo, gerando DUPLICADO.
 - Regra: depois de um timeout, o Claude só publica de novo se o Alessandro disser claramente qual vídeo não saiu (nome do vídeo + "não saiu"). Mensagem ambígua = perguntar antes. O timeout da Windsor quase sempre publica.
+
+## Visitas de campo: a compra vem primeiro (06/12)
+- O Alessandro em 06/12: na visita, o mais importante é avaliar bem a casa para comprar, não o vídeo. Ele pode filmar SÓ a casa (câmera traseira), narrando, sem aparecer.
+- O Claude edita assim: abre com a imagem mais forte + pergunta na tela, valores animados, carimbo e final com pergunta (como Albany e "vale tentar"). Rosto só se ele gravar 1 abertura e 1 fechamento no carro, no fim do dia.
+- Não pedir mais gravação na hora da visita do que: câmera na casa, falar o que vê, dizer a decisão (lance/negado/talvez).
