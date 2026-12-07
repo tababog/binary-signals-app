@@ -96,3 +96,5 @@ Sem número da casa, placa ou rua (borrar); casa com morador: só de passagem, s
 - Qui 10/12: casa 10 vale tentar, trig_012jBYEDHKaLNrgFyU1w2kL4
 - Sex 11/12: casa 12 APROVADO vou com força (Beaver), agendado
 - Sáb 12/12: casa 13 cemitério no quintal (Beaver), agendado
+- **Dom 13/12 12h CT:** casa 14 tijolo, dívida de 20 mil (NEGADO, com giroflex nas surpresas). `casa-14-negado-tijolo-divida-20mil.mp4`. Agendamento trig_01DYo3zycWeV7F6Eeh8k6Aa1.
+- Reel de TESTE cemitério + zumbis (`casa-13-cemiterio-zumbis-teste.mp4`): pronto, aguardando aprovação e data.
