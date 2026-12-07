@@ -530,3 +530,8 @@ Regras: usar a descrição do produto (interior/exterior, uso). Se uma linha nã
 ## Repetições e pausas nas gravações são de propósito (07/12)
 - Quando o Alessandro erra uma frase, ele repete de propósito para o Claude escolher a melhor na edição. Pausas e trechos em silêncio também são deixados para a edição cortar.
 - Ao avaliar um vídeo bruto, NÃO apontar repetição nem pausa como defeito. Avaliar só o que a edição não resolve: áudio (usar lapela), enquadramento (celular perto, na altura do rosto) e falta de close do que ele explica.
+
+## Nota de 0 a 10 em todo vídeo bruto (07/12)
+- Todo vídeo que o Alessandro subir para avaliação recebe uma **nota de 0 a 10**, sempre, sem ele pedir.
+- Nota baixa: explicar de forma curta o que ele deve melhorar na próxima gravação (e se vale regravar).
+- A nota considera só o que a edição não resolve (áudio, enquadramento, close do que ele explica, força do gancho/fala). Repetição e pausa não tiram ponto.
