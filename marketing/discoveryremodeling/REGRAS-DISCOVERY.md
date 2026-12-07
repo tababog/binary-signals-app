@@ -526,3 +526,7 @@ Regras: usar a descrição do produto (interior/exterior, uso). Se uma linha nã
 ## Valores nos vídeos = o que o Alessandro FALA no áudio (06/12)
 - Valor de mercado, lance e dívida mostrados na tela vêm só do que ele fala no vídeo. Não puxar número da planilha.
 - Se ele não falou o valor de mercado, o painel não mostra valor de mercado (usar só lance/dívida que ele falou).
+
+## Repetições e pausas nas gravações são de propósito (07/12)
+- Quando o Alessandro erra uma frase, ele repete de propósito para o Claude escolher a melhor na edição. Pausas e trechos em silêncio também são deixados para a edição cortar.
+- Ao avaliar um vídeo bruto, NÃO apontar repetição nem pausa como defeito. Avaliar só o que a edição não resolve: áudio (usar lapela), enquadramento (celular perto, na altura do rosto) e falta de close do que ele explica.
