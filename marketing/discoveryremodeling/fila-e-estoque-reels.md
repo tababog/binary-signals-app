@@ -101,7 +101,7 @@ Sem número da casa, placa ou rua (borrar); casa com morador: só de passagem, s
 
 ### Editados em 07/12 (madrugada), aguardando correção/aprovação do Alessandro
 - Casa 15: rua com 10+ casas abandonadas (lance 1.400, pronta 60 mil), NEGADO. `casa-15-negado-rua-casas-abandonadas.mp4` (placa de reboque borrada).
-- Casa 16: casa amarela geminada, lance 4 mil, mercado 60 mil, "pra mim tá caro", NEGADO. `casa-16-negado-meia-casa-4mil.mp4` (junta os vídeos l + m).
+- **Seg 14/12 12h CT (APROVADA):** Casa 16: casa amarela geminada, lance 4 mil, mercado 60 mil, "pra mim tá caro", NEGADO. `casa-16-negado-meia-casa-4mil.mp4` (junta os vídeos l + m).
 - Casa 17: a casa que virou terreno, NEGADO. `casa-17-negado-casa-virou-terreno.mp4`.
 - Casa 18: analisada do carro, lance 1.400, NEGADO. `casa-18-negado-analisada-do-carro.mp4`.
 - Casa 19: casa ok, vizinhança ruim, NEGADO. `casa-19-negado-vizinhanca-ruim.mp4`.
