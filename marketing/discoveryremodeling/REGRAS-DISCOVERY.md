@@ -533,5 +533,5 @@ Regras: usar a descrição do produto (interior/exterior, uso). Se uma linha nã
 
 ## Nota de 0 a 10 em todo vídeo bruto (07/12)
 - Todo vídeo que o Alessandro subir para avaliação recebe uma **nota de 0 a 10**, sempre, sem ele pedir.
-- Nota baixa: explicar de forma curta o que ele deve melhorar na próxima gravação (e se vale regravar).
+- **Nota abaixo de 8:** explicar sempre, de forma curta, qual parte ele deve melhorar na próxima gravação (e se vale regravar). Nota 8 ou mais não precisa de explicação.
 - A nota considera só o que a edição não resolve (áudio, enquadramento, close do que ele explica, força do gancho/fala). Repetição e pausa não tiram ponto.
