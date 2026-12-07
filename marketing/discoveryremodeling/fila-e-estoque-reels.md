@@ -103,7 +103,7 @@ Sem número da casa, placa ou rua (borrar); casa com morador: só de passagem, s
 - Casa 15: rua com 10+ casas abandonadas (lance 1.400, pronta 60 mil), NEGADO. `casa-15-negado-rua-casas-abandonadas.mp4` (placa de reboque borrada).
 - **Seg 14/12 12h CT (APROVADA):** Casa 16: casa amarela geminada, lance 4 mil, mercado 60 mil, "pra mim tá caro", NEGADO. `casa-16-negado-meia-casa-4mil.mp4` (junta os vídeos l + m).
 - **Ter 15/12 12h CT (APROVADA):** Casa 17: a casa que virou terreno, NEGADO. `casa-17-negado-casa-virou-terreno.mp4`.
-- Casa 18: analisada do carro, lance 1.400, NEGADO. `casa-18-negado-analisada-do-carro.mp4`.
+- **Qua 16/12 12h CT (APROVADA):** Casa 18: analisada do carro, lance 1.400, NEGADO. `casa-18-negado-analisada-do-carro.mp4`.
 - Casa 19: casa ok, vizinhança ruim, NEGADO. `casa-19-negado-vizinhanca-ruim.mp4`.
 - Fechamento Beaver (19 visitas, 3 interessam, dívidas escondidas). `fechamento-beaver-19-visitas.mp4`. Último da série; cortada a fala "na próxima semana".
 - Não editados: vídeos g e p (casa habitada, filmada do carro) — decisão do Alessandro.
