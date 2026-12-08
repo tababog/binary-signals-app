@@ -107,3 +107,11 @@ Sem número da casa, placa ou rua (borrar); casa com morador: só de passagem, s
 - **Sex 18/12 12h CT (APROVADA):** Casa 19: casa ok, vizinhança ruim, NEGADO. `casa-19-negado-vizinhanca-ruim.mp4`.
 - Fechamento Beaver (19 visitas, 3 interessam, dívidas escondidas). `fechamento-beaver-19-visitas.mp4`. Último da série; cortada a fala "na próxima semana".
 - Não editados: vídeos g e p (casa habitada, filmada do carro) — decisão do Alessandro.
+
+## Reels 953 aguardando aprovação (08/12)
+Pasta `reels-953/`. Nenhum agendado ainda.
+- `pintura-antes-e-depois.mp4` (36 s)
+- `telhado-antes-e-depois.mp4` (39 s)
+- `escada-piso-nos-degraus.mp4` (51 s, vídeo bruto 18h53 de 07/12, nota 9)
+- `banheiro-segunda-parte-mais-importante.mp4` (37 s, vídeo bruto 17h13 de 07/12, áudio sem lapela)
+- `banheiro-e-cozinha-valorizam.mp4` (31 s, versão antiga; escolher entre esta e a de cima)
