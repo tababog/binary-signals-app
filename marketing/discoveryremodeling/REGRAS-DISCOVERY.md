@@ -541,9 +541,10 @@ Regras: usar a descrição do produto (interior/exterior, uso). Se uma linha nã
 - Pode **trocar a ordem do vídeo original**: puxar a frase mais forte para o 1º segundo, mesmo que ela esteja no meio ou no fim da gravação.
 - Continua valendo: corte só dentro de pausa (não comer fala), números só os falados no áudio, sem endereço/número da casa/placa.
 
-## Só Tax Deed, nunca Tax Lien (09/12)
-- A Discovery procura e divulga apenas leilões de **Tax Deed** (compra do imóvel). Leilões de **Tax Lien** (compra da dívida/certificado) ficam fora de pesquisas, listas de sites, Reels e legendas.
-- Ao sugerir estado, condado ou plataforma, conferir antes se a venda é de deed. Plataformas mistas (ex.: GovEase, Zeus Auction) só entram quando o leilão específico for de deed.
+## Tax Deed e Tax Lien: ele investe nos dois (corrigido em 09/12)
+- O Alessandro **investe nos dois** (disse em 09/12: "eu invisto nos dois"). Nunca escrever "eu só compro Tax Deed" nem tratar Tax Lien como coisa ruim (não usar vermelho para o lien; usar azul).
+- A **procura de leilões** (varredura de sexta, listas de sites, Reels de sites) continua focada em **Tax Deed**, como ele pediu no mesmo dia. Plataformas mistas (GovEase, Zeus Auction) só entram na lista quando o leilão for de deed.
+- Como ele explica a diferença final: no Tax Deed "você vira o dono"; no Tax Lien "o dono pode pagar e você recebe juros". Sem citar percentual de juros nem prometer ganho.
 
 ## Música padrão em todos os Reels novos (09/12)
 - O Alessandro cobrou em 09/12 que os vídeos estavam saindo sem "a nossa música". A partir de agora todo Reel novo sai com a faixa padrão ("Upbeat Corporate", `musica-padrao-discovery.mp3`, Drive id 1SM5XVAdD0O02yn70EzJpxZysh9xJWIhm): baixa por baixo da fala (volume ~0,16 com ducking) e mais alta (~0,55) em vídeo sem fala. Só fica sem música se ele pedir para aquele vídeo.
