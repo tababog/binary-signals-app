@@ -141,3 +141,4 @@ Pasta `reels-953/`. Nenhum agendado ainda.
 - **Dom 20/12 18h CT (APROVADO 09/12):** `reels-953/telhado-antes-e-depois.mp4` (39 s, última versão).
 - Pedido 09/12: versão de TESTE da lista dos 5 sites com fundo de outras casas visitadas (mais bonitas, diferentes do fundo já usado), para comparar "Alessandro no fundo" x "casas no fundo".
 - Novo 09/12, aguardando aprovação (para Reel de TESTE): `reels-953/lista-5-sites-fundo-casas.mp4` (15 s; mesma lista dos 5 sites, fundo com 6 casas visitadas diferentes, levemente desfocadas). Objetivo: comparar com a versão em que o Alessandro aparece trabalhando.
+- `lance-ou-fuga/fechamento-beaver-19-visitas.mp4` refeito em 09/12 (58 s, com música): "casa", "escondidas" e "final" inteiras; do segundo 39 em diante frases completas. Aguardando aprovação.
