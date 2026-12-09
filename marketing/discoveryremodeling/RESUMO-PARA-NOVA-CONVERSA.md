@@ -2,7 +2,7 @@
 
 Leia primeiro: `CLAUDE.md` (raiz) e `marketing/discoveryremodeling/REGRAS-DISCOVERY.md`. Este arquivo só traz o ESTADO ATUAL e as PENDÊNCIAS. Sem valores financeiros aqui.
 
-## ATENÇÃO: não arquivar a conversa antiga antes de 23/12
+## ATENÇÃO: não arquivar a conversa antiga antes de 25/12 (decisão do Alessandro em 09/12: deixar os agendamentos como estão até 25/12; os novos, depois disso, já em sessão nova)
 Todas as publicações agendadas (09/12 a 22/12) e a comparação do selo azul (23/12) disparam DENTRO da conversa antiga (session_01GEqWFq3NTXN543RqEimKHj). Se ela for arquivada ou apagada, nada é publicado. Ela pode ficar parada, sem uso. Para ver a lista: `list_triggers`. Agenda completa em `fila-e-estoque-reels.md` e no painel.
 
 ## Links e ferramentas
