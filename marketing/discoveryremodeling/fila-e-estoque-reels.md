@@ -144,3 +144,4 @@ Pasta `reels-953/`. Nenhum agendado ainda.
 - `lance-ou-fuga/fechamento-beaver-19-visitas.mp4` refeito em 09/12 (58 s, com música): "casa", "escondidas" e "final" inteiras; do segundo 39 em diante frases completas. Aguardando aprovação.
 - **Sáb 19/12 12h CT (APROVADO 09/12):** `lance-ou-fuga/fechamento-beaver-19-visitas.mp4` (58 s, última versão, com música). Fecha a série das casas de leilão.
 - **Dom 13/12 9h CT (APROVADO 09/12, Reel de TESTE):** `reels-953/lista-5-sites-fundo-casas.mp4` (15 s). Depois comparar as 3 versões dos 5 sites (Alessandro no fundo x espalhada x casas no fundo).
+- 09/12: música padrão adicionada (baixa, por baixo da fala) nos Reels agendados das casas 4, 10, 12, 13 (cemitério no quintal), 14, 15, 16, 17, 18 e 19. Mesmos nomes de arquivo; agendamentos não mudam. O teste dos zumbis não foi alterado.
