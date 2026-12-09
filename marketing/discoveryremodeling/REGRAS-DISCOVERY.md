@@ -555,3 +555,7 @@ Regras: usar a descrição do produto (interior/exterior, uso). Se uma linha nã
 
 ## "Aprovado" = sempre a última versão (09/12)
 - Quando o Alessandro diz que um vídeo está aprovado, ele se refere SEMPRE à última versão enviada. Não perguntar "qual versão?"; agendar/publicar a mais recente.
+
+## Pode discordar do Alessandro: o que vale é engajamento (09/12)
+- Ele disse: "Não aceite tudo o que eu falo. Podemos debater." Quando um pedido dele piorar o vídeo (gancho, retenção), dizer isso de forma curta, propor a alternativa e deixar ele decidir.
+- Vídeos de lista (sem fala): o mais importante é a informação. Fundo com casas visitadas ou com ele trabalhando são os dois válidos; testar os dois como Reel de teste e seguir o que render mais.
