@@ -31,10 +31,12 @@ Style: Site,Inter,60,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,100,10
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 Dialogue: 6,0:00:00.10,0:00:15.00,TagY,,0,0,0,,{\pos(540,330)\fs84\fscx40\fscy40\t(0,140,\fscx114\fscy114)\t(140,230,\fscx100\fscy100)}5 SITES ONDE\NEU PROCURO CASAS\NEM LEILÃO NOS EUA
-Dialogue: 6,0:00:02.00,0:00:15.00,Site,,0,0,0,,{\an5\pos(330,650)\frz-6\fs80\fscx40\fscy40\t(0,140,\fscx114\fscy114)\t(140,230,\fscx100\fscy100)}bid4assets.com
-Dialogue: 6,0:00:03.90,0:00:15.00,Site,,0,0,0,,{\an5\pos(740,790)\frz5\fs86\fscx40\fscy40\t(0,140,\fscx114\fscy114)\t(140,230,\fscx100\fscy100)}govease.com
-Dialogue: 6,0:00:05.80,0:00:15.00,Site,,0,0,0,,{\an5\pos(370,930)\frz4\fs76\fscx40\fscy40\t(0,140,\fscx114\fscy114)\t(140,230,\fscx100\fscy100)}nysauctions.com
-Dialogue: 6,0:00:07.70,0:00:15.00,Site,,0,0,0,,{\an5\pos(560,1075)\frz-4\fs68\fscx40\fscy40\t(0,140,\fscx114\fscy114)\t(140,230,\fscx100\fscy100)}auctionsinternational.com
-Dialogue: 6,0:00:09.60,0:00:15.00,Site,,0,0,0,,{\an5\pos(690,1220)\frz7\fs80\fscx40\fscy40\t(0,140,\fscx114\fscy114)\t(140,230,\fscx100\fscy100)}aarauctions.com
 Dialogue: 6,0:00:11.60,0:00:15.00,TagR,,0,0,0,,{\pos(540,1390)\fscx40\fscy40\t(0,140,\fscx114\fscy114)\t(140,230,\fscx100\fscy100)}SALVE ESTE VÍDEO
 Dialogue: 6,0:00:12.40,0:00:15.00,Cap,,0,0,0,,{\pos(540,1500)\fad(150,0)}Comente "LEILÃO" que eu te explico
+
+Dialogue: 6,0:00:02.00,0:00:15.00,Site,,0,0,0,,{\an5\frz-6\fs80\move(1700,650,330,650,0,520)\fscx25\fscy25\t(0,520,\fscx100\fscy100)}bid4assets.com
+Dialogue: 6,0:00:03.90,0:00:15.00,Site,,0,0,0,,{\an5\frz5\fs86\move(-650,790,740,790,0,520)\fscx230\fscy230\t(0,520,\fscx100\fscy100)}govease.com
+Dialogue: 6,0:00:05.80,0:00:15.00,Site,,0,0,0,,{\an5\frz4\fs76\move(370,2100,370,930,0,520)\fscx25\fscy25\t(0,520,\fscx100\fscy100)}nysauctions.com
+Dialogue: 6,0:00:07.70,0:00:15.00,Site,,0,0,0,,{\an5\frz-4\fs68\move(560,-200,560,1075,0,520)\fscx230\fscy230\t(0,520,\fscx100\fscy100)}auctionsinternational.com
+Dialogue: 6,0:00:09.60,0:00:15.00,Site,,0,0,0,,{\an5\frz7\fs80\pos(690,1220)\fscx10\fscy10\blur8\t(0,200,\fscx210\fscy210)\t(200,330,\fscx85\fscy85\blur0)\t(330,440,\fscx100\fscy100)}aarauctions.com
+Dialogue: 5,0:00:09.60,0:00:09.90,Site,,0,0,0,,{\an7\pos(0,0)\bord0\shad0\1c&HFFFFFF&\alpha&H70&\fad(0,250)\p1}m 0 0 l 1080 0 1080 1920 0 1920{\p0}
