@@ -37,4 +37,4 @@ Dialogue: 6,0:00:05.80,0:00:15.00,Site,,0,0,0,,{\an4\fs68\move(-900,840,70,840,0
 Dialogue: 6,0:00:07.70,0:00:15.00,Site,,0,0,0,,{\an4\fs68\move(-900,980,70,980,0,220)}{\c&H00D7FF&}4{\c&HFFFFFF&}  auctionsinternational.com
 Dialogue: 6,0:00:09.60,0:00:15.00,Site,,0,0,0,,{\an4\fs68\move(-900,1120,70,1120,0,220)}{\c&H00D7FF&}5{\c&HFFFFFF&}  aarauctions.com
 Dialogue: 6,0:00:11.60,0:00:15.00,TagR,,0,0,0,,{\pos(540,1270)\fscx40\fscy40\t(0,140,\fscx112\fscy112)\t(140,230,\fscx100\fscy100)}SALVE ESTE VÍDEO
-Dialogue: 6,0:00:12.40,0:00:15.00,Cap,,0,0,0,,{\pos(540,1390)\fad(150,0)}Comente "LEILÃO" que eu te explico
+Dialogue: 6,0:00:12.40,0:00:15.00,Cap,,0,0,0,,{\pos(540,1390)\fad(150,0)}Nos siga para mais dicas
