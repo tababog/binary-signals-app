@@ -121,3 +121,4 @@ Pasta `reels-953/`. Nenhum agendado ainda.
 - Refeitos com gancho novo + animações (aguardando aprovação): `escada-piso-nos-degraus.mp4`, `banheiro-segunda-parte-mais-importante.mp4`.
 - Imagens de apoio sem fala (time-lapse) em `reels-953/apoio/`: soprador 18h59, bancada 12h50, piso da escada 15h34.
 - Brutos sem fala (não viram Reel sozinhos): 12h50, 15h34, 18h59. 18h40 = 5 s soltos.
+- Novo 09/12, aguardando aprovação: `reels-953/soprador-5-sites-leilao.mp4` (15 s, time-lapse + 5 sites: bid4assets, govease, nysauctions, auctionsinternational, aarauctions).
