@@ -568,3 +568,10 @@ Regras: usar a descrição do produto (interior/exterior, uso). Se uma linha nã
 ## Selo azul (Meta Verified)
 - O Alessandro contratou o selo azul; apareceu no perfil em **08/12/2026**. É a única ferramenta paga, decisão dele; continua valendo "não quero pagar" para o resto (não propor anúncios nem outras ferramentas pagas).
 - Comparação antes x depois do selo (15 dias) agendada para 23/12/2026.
+
+## Conferir cada publicação no Instagram (regra do Alessandro, 09/12)
+- Depois de cada horário de publicação, o Claude confere no Instagram (Windsor, `get_data` no connector `instagram`) se o post saiu de verdade.
+- Saiu: marcar "publicado" no painel da Discovery e trocar o link em LINKS.
+- NÃO saiu: não publicar de novo por conta própria. Anotar e perguntar ao Alessandro na próxima conversa por que não saiu; ele confere e diz se é para publicar ou não.
+- Comparações de teste (7 coisas rolagem x animada; três versões dos 5 sites) vão como Reels de teste (Trial), e o Claude faz a comparação dos números.
+- Elmira às 18h: comparar as views desses Reels com a média normal dos outros Reels e dizer se rendem menos.

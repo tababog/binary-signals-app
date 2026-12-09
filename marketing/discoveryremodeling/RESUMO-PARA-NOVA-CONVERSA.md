@@ -19,11 +19,12 @@ Todas as publicações agendadas (09/12 a 22/12) e a comparação do selo azul (
 - Seguidores 57→93 na quinzena; média de views por Reel 446→850; recorde: Albany (06/12), 5.895.
 - Roteiros novos para gravar: `roteiros-alertas-e-imprevistos.md`.
 
-## Pendências
-- Depois de cada publicação: marcar "publicado" no painel e trocar o link em LINKS.
-- Comparar: 7 coisas rolagem (10/12) x animada (teste 14/12); três versões dos 5 sites (11/12, 21/12, 22/12).
-- Observar se os Reels de Elmira das 18h rendem menos.
-- Perguntas abertas ao Alessandro: casa 4, a segunda casa (s 20–23) é a certa? legenda "NA NOSSA CASA" (s 6) ou "nessa casa"? Corte de áudio da casa 11; volume da música; música no teste dos zumbis.
+## Pendências (respondidas pelo Alessandro em 09/12)
+- Depois de cada publicação: conferir no Instagram se saiu. Saiu = marcar "publicado" no painel e trocar o link em LINKS. Não saiu = NÃO republicar; perguntar ao Alessandro na próxima conversa (regra em REGRAS-DISCOVERY.md).
+- Comparar (postados como Reels de teste): 7 coisas rolagem (10/12) x animada (teste 14/12); três versões dos 5 sites (11/12, 21/12, 22/12).
+- Verificar se os Reels de Elmira das 18h rendem menos que a média normal.
+- Casa 4 e casa 11: já publicadas, perguntas encerradas.
+- Ainda abertas: volume da música; música no teste dos zumbis.
 
 ---
 ## Resumo anterior (19/11/2026), para consulta
