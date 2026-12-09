@@ -548,6 +548,6 @@ Regras: usar a descrição do produto (interior/exterior, uso). Se uma linha nã
 ## Música padrão em todos os Reels novos (09/12)
 - O Alessandro cobrou em 09/12 que os vídeos estavam saindo sem "a nossa música". A partir de agora todo Reel novo sai com a faixa padrão ("Upbeat Corporate", `musica-padrao-discovery.mp3`, Drive id 1SM5XVAdD0O02yn70EzJpxZysh9xJWIhm): baixa por baixo da fala (volume ~0,16 com ducking) e mais alta (~0,55) em vídeo sem fala. Só fica sem música se ele pedir para aquele vídeo.
 
-## As 5 coisas que o Alessandro confere antes de dar um lance (09/12, na ordem dele)
-1. Se o parcel number corresponde ao endereço. 2. Dívidas que ficam com a casa. 3. Visita a casa pessoalmente (pesquisa de campo). 4. Se tem gente morando. 5. Estrutura e telhado.
+## As 7 coisas que o Alessandro confere antes de dar um lance (09/12, na ordem dele)
+1. Se o parcel number corresponde ao endereço. 2. Dívidas que ficam com a casa. 3. Visita a casa pessoalmente (pesquisa de campo). 4. Se tem gente morando. 5. Estrutura e telhado. 6. Risco de enchente. 7. Ler o edital.
 - Usar sempre essa ordem em Reels, legendas e roteiros sobre due diligence. Ele fala "partial number"; o termo certo na tela é "parcel number".
