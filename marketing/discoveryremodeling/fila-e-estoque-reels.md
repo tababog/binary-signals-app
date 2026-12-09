@@ -138,3 +138,5 @@ Pasta `reels-953/`. Nenhum agendado ainda.
 - **Sáb 19/12 18h CT (APROVADO 09/12):** `reels-953/pintura-antes-e-depois.mp4` (33 s, última versão).
 - `telhado-antes-e-depois.mp4` refeito em 09/12 (39 s: "muito velho" recolocado, sem gagueira em "retiramos", sem "eee", faixa "REFIZEMOS TODO O TELHADO"). Aguardando aprovação.
 - **Sáb 12/12 9h CT (Reel de TESTE, autorizado 09/12):** `reels-953/soprador-5-sites-versao-espalhada.mp4` (15 s; final trocado para "Nos siga para mais dicas"). Comparar depois com a versão alinhada (normal, 11/12 18h).
+- **Dom 20/12 18h CT (APROVADO 09/12):** `reels-953/telhado-antes-e-depois.mp4` (39 s, última versão).
+- Pedido 09/12: versão de TESTE da lista dos 5 sites com fundo de outras casas visitadas (mais bonitas, diferentes do fundo já usado), para comparar "Alessandro no fundo" x "casas no fundo".
