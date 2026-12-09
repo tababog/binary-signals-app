@@ -568,3 +568,19 @@ Regras: usar a descrição do produto (interior/exterior, uso). Se uma linha nã
 ## Selo azul (Meta Verified)
 - O Alessandro contratou o selo azul; apareceu no perfil em **08/12/2026**. É a única ferramenta paga, decisão dele; continua valendo "não quero pagar" para o resto (não propor anúncios nem outras ferramentas pagas).
 - Comparação antes x depois do selo (15 dias) agendada para 23/12/2026.
+
+## Conferir cada publicação no Instagram (regra do Alessandro, 09/12)
+- Depois de cada horário de publicação, o Claude confere no Instagram (Windsor, `get_data` no connector `instagram`) se o post saiu de verdade.
+- Saiu: marcar "publicado" no painel da Discovery e trocar o link em LINKS.
+- NÃO saiu: não publicar de novo por conta própria. Anotar e perguntar ao Alessandro na próxima conversa por que não saiu; ele confere e diz se é para publicar ou não.
+- Comparações de teste (7 coisas rolagem x animada; três versões dos 5 sites) vão como Reels de teste (Trial), e o Claude faz a comparação dos números.
+- Elmira às 18h: comparar as views desses Reels com a média normal dos outros Reels e dizer se rendem menos.
+
+## Fatos do Alessandro para roteiros (contados por ele em 09/12)
+- Mora nos EUA há **10 anos**; trabalha com construção. A Tiene (esposa) trabalha com limpeza; o Bruno (filho) trabalha com ele na construção.
+- Começou no **Tax Lien em 2020**; comprou a **primeira casa em Tax Deed em 2021**. Investia para ele e a família; em **2026 abriu para parceiros brasileiros** que querem investir nos EUA.
+- Aprendeu vendo um vídeo de um brasileiro que dava mentoria e fez cursos com um brasileiro e com um americano.
+- O que já encontraram nas casas: cinzas de pessoas falecidas, dinheiro, eletrodomésticos, eletrônicos, revistas e jornais antigos, bonecas, brinquedos. A Tiene topa aparecer nos vídeos. Cinzas: só citar com respeito, sem mostrar nada que identifique.
+- A Gabriella aparece quando abrem a casa (separar o que é interessante e o que vai para o lixo) e na limpeza, ajudando a Tiene.
+- Erro real que ele conta: casa visitada e avaliada como nível C, comprada para um cliente; com o documento em mãos, ao entrar, viu estrutura ruim. Tirou o cliente da casa, ficou com ela, colocou o cliente em outra negociação e vendeu a casa pelo mesmo valor que pagou. Errou, mas ninguém teve prejuízo. Contar sem valores.
+- Resposta dele: qualquer pessoa, inclusive brasileiro, pode comprar casa em leilão nos EUA; existem algumas regras (variam por estado).
