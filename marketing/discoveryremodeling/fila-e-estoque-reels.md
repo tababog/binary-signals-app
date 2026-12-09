@@ -115,3 +115,9 @@ Pasta `reels-953/`. Nenhum agendado ainda.
 - `escada-piso-nos-degraus.mp4` (51 s, vídeo bruto 18h53 de 07/12, nota 9)
 - `banheiro-segunda-parte-mais-importante.mp4` (37 s, vídeo bruto 17h13 de 07/12, áudio sem lapela)
 - `banheiro-e-cozinha-valorizam.mp4` (31 s, versão antiga; escolher entre esta e a de cima)
+
+## Atualização 09/12 (953)
+- Novo, aguardando aprovação: `reels-953/fachada-trim-branco-criatividade.mp4` (44 s; número da casa borrado, placa coberta).
+- Refeitos com gancho novo + animações (aguardando aprovação): `escada-piso-nos-degraus.mp4`, `banheiro-segunda-parte-mais-importante.mp4`.
+- Imagens de apoio sem fala (time-lapse) em `reels-953/apoio/`: soprador 18h59, bancada 12h50, piso da escada 15h34.
+- Brutos sem fala (não viram Reel sozinhos): 12h50, 15h34, 18h59. 18h40 = 5 s soltos.
