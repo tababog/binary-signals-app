@@ -559,3 +559,7 @@ Regras: usar a descrição do produto (interior/exterior, uso). Se uma linha nã
 ## Pode discordar do Alessandro: o que vale é engajamento (09/12)
 - Ele disse: "Não aceite tudo o que eu falo. Podemos debater." Quando um pedido dele piorar o vídeo (gancho, retenção), dizer isso de forma curta, propor a alternativa e deixar ele decidir.
 - Vídeos de lista (sem fala): o mais importante é a informação. Fundo com casas visitadas ou com ele trabalhando são os dois válidos; testar os dois como Reel de teste e seguir o que render mais.
+
+## Hashtags e vídeo no painel (09/12)
+- Toda legenda de Reel leva hashtags. Padrão quando a legenda não tiver outras: `#leilaodeimoveis #taxdeed #casasnoseua #brasileirosnoseua #reformanoseua` (casas da Pensilvânia usam `#pensilvania` no lugar de `#reformanoseua`). Na hora de publicar, se a legenda do agendamento estiver sem hashtags, acrescentar as padrão. O "Ver legenda" do painel mostra o texto completo, com hashtags.
+- No painel, "▶ Ver vídeo" tem de TOCAR dentro do painel, sem baixar. Para isso cada Reel agendado ganha uma cópia leve (540 px de largura, ~4 MB) publicada junto com o painel em `v/<id-do-item>.mp4` (parâmetro `files` do Artifact, no máximo ~60 MB por publicação). Link do raw.githubusercontent baixa o arquivo; não usar para o botão. Quando um vídeo for refeito, refazer a cópia leve também.
