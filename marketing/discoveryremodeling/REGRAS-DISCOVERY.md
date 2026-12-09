@@ -544,3 +544,6 @@ Regras: usar a descrição do produto (interior/exterior, uso). Se uma linha nã
 ## Só Tax Deed, nunca Tax Lien (09/12)
 - A Discovery procura e divulga apenas leilões de **Tax Deed** (compra do imóvel). Leilões de **Tax Lien** (compra da dívida/certificado) ficam fora de pesquisas, listas de sites, Reels e legendas.
 - Ao sugerir estado, condado ou plataforma, conferir antes se a venda é de deed. Plataformas mistas (ex.: GovEase, Zeus Auction) só entram quando o leilão específico for de deed.
+
+## Música padrão em todos os Reels novos (09/12)
+- O Alessandro cobrou em 09/12 que os vídeos estavam saindo sem "a nossa música". A partir de agora todo Reel novo sai com a faixa padrão ("Upbeat Corporate", `musica-padrao-discovery.mp3`, Drive id 1SM5XVAdD0O02yn70EzJpxZysh9xJWIhm): baixa por baixo da fala (volume ~0,16 com ducking) e mais alta (~0,55) em vídeo sem fala. Só fica sem música se ele pedir para aquele vídeo.
