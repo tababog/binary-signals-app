@@ -564,3 +564,7 @@ Regras: usar a descrição do produto (interior/exterior, uso). Se uma linha nã
 - Toda legenda de Reel leva hashtags. Padrão quando a legenda não tiver outras: `#leilaodeimoveis #taxdeed #casasnoseua #brasileirosnoseua #reformanoseua` (casas da Pensilvânia usam `#pensilvania` no lugar de `#reformanoseua`). Na hora de publicar, se a legenda do agendamento estiver sem hashtags, acrescentar as padrão. O "Ver legenda" do painel mostra o texto completo, com hashtags.
 - No painel, "▶ Ver vídeo" tem de TOCAR dentro do painel, sem baixar. Para isso cada Reel agendado ganha uma cópia leve (540 px de largura, ~4 MB) publicada junto com o painel em `v/<id-do-item>.mp4` (parâmetro `files` do Artifact, no máximo ~60 MB por publicação). Link do raw.githubusercontent baixa o arquivo; não usar para o botão. Quando um vídeo for refeito, refazer a cópia leve também.
 - **No máximo 2 Reels por dia (09/12).** Se um dia ficar com 3, o terceiro vai para a semana seguinte que estiver aberta. Horários normais: 12h e 18h de Connecticut.
+
+## Selo azul (Meta Verified)
+- O Alessandro contratou o selo azul; apareceu no perfil em **08/12/2026**. É a única ferramenta paga, decisão dele; continua valendo "não quero pagar" para o resto (não propor anúncios nem outras ferramentas pagas).
+- Comparação antes x depois do selo (15 dias) agendada para 23/12/2026.
