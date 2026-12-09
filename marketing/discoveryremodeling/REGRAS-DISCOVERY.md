@@ -535,3 +535,8 @@ Regras: usar a descrição do produto (interior/exterior, uso). Se uma linha nã
 - Todo vídeo que o Alessandro subir para avaliação recebe uma **nota de 0 a 10**, sempre, sem ele pedir.
 - **Nota abaixo de 8:** explicar sempre, de forma curta, qual parte ele deve melhorar na próxima gravação (e se vale regravar). Nota 8 ou mais não precisa de explicação.
 - A nota considera só o que a edição não resolve (áudio, enquadramento, close do que ele explica, força do gancho/fala). Repetição e pausa não tiram ponto.
+
+## Edição da obra 953: mais animação e gancho forte, pode mudar a ordem (09/12)
+- O Alessandro pediu: usar **mais animações** e **bons ganchos** nos Reels da obra.
+- Pode **trocar a ordem do vídeo original**: puxar a frase mais forte para o 1º segundo, mesmo que ela esteja no meio ou no fim da gravação.
+- Continua valendo: corte só dentro de pausa (não comer fala), números só os falados no áudio, sem endereço/número da casa/placa.
