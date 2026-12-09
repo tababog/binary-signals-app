@@ -1,4 +1,32 @@
-# Resumo para abrir uma conversa nova (19/11/2026)
+# Resumo para abrir uma conversa nova (09/12/2026)
+
+Leia primeiro: `CLAUDE.md` (raiz) e `marketing/discoveryremodeling/REGRAS-DISCOVERY.md`. Este arquivo só traz o ESTADO ATUAL e as PENDÊNCIAS. Sem valores financeiros aqui.
+
+## ATENÇÃO: não arquivar a conversa antiga antes de 23/12
+Todas as publicações agendadas (09/12 a 22/12) e a comparação do selo azul (23/12) disparam DENTRO da conversa antiga (session_01GEqWFq3NTXN543RqEimKHj). Se ela for arquivada ou apagada, nada é publicado. Ela pode ficar parada, sem uso. Para ver a lista: `list_triggers`. Agenda completa em `fila-e-estoque-reels.md` e no painel.
+
+## Links e ferramentas
+- Painel de publicação: https://claude.ai/artifact/J39wU8iVxtmEvYAZ1XBHhW (publicar sempre com `url`; ler o artefato para obter o HTML atual; prévias em `v/<id>.mp4`; status na coleção `status`, doc `<dia>-<chave>`). Regras do painel em REGRAS-DISCOVERY.md.
+- Instagram via Windsor: connector `instagram`, conta 17841475103023266. Timeout ao publicar: NÃO repetir, conferir com get_data.
+- Edição dos Reels "lance ou fuga": `lance-ou-fuga/ep2.py` e `ep2b.py` (ep2b aceita 7º elemento no seg `[tsw, vf_from2]` para trocar a imagem de apoio no meio da fala). Config de exemplo: `lance-ou-fuga/c4.json`.
+- Música padrão: "Upbeat Corporate" (Drive id 1SM5XVAdD0O02yn70EzJpxZysh9xJWIhm), volume 0,16 com ducking. Comando de mixagem em REGRAS-DISCOVERY.md.
+- Brutos ficam no Drive: baixar só o necessário, um arquivo por vez. O scratchpad da conversa antiga NÃO passa para a nova.
+
+## Estado em 09/12
+- Selo azul apareceu em 08/12 (decisão dele). Comparação antes/depois em 23/12.
+- Máximo 2 Reels por dia (12h e 18h Connecticut). Hashtags em toda legenda.
+- Casa 4 reeditada e aprovada em 09/12 (sai 09/12 12h). Casa 5 já saiu em 02/12.
+- Seguidores 57→93 na quinzena; média de views por Reel 446→850; recorde: Albany (06/12), 5.895.
+- Roteiros novos para gravar: `roteiros-alertas-e-imprevistos.md`.
+
+## Pendências
+- Depois de cada publicação: marcar "publicado" no painel e trocar o link em LINKS.
+- Comparar: 7 coisas rolagem (10/12) x animada (teste 14/12); três versões dos 5 sites (11/12, 21/12, 22/12).
+- Observar se os Reels de Elmira das 18h rendem menos.
+- Perguntas abertas ao Alessandro: casa 4, a segunda casa (s 20–23) é a certa? legenda "NA NOSSA CASA" (s 6) ou "nessa casa"? Corte de áudio da casa 11; volume da música; música no teste dos zumbis.
+
+---
+## Resumo anterior (19/11/2026), para consulta
 
 Leia primeiro: `CLAUDE.md` (raiz) e `marketing/discoveryremodeling/REGRAS-DISCOVERY.md`. Este arquivo só traz o ESTADO ATUAL e as PENDÊNCIAS. Sem valores em dinheiro aqui (regra: valores nunca vão para o GitHub).
 
