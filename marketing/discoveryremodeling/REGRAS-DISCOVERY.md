@@ -552,3 +552,6 @@ Regras: usar a descrição do produto (interior/exterior, uso). Se uma linha nã
 ## As 7 coisas que o Alessandro confere antes de dar um lance (09/12, na ordem dele)
 1. Ler o edital. 2. Se o parcel number corresponde ao endereço. 3. Risco de enchente. 4. Dívidas que ficam com a casa. 5. Visita a casa pessoalmente (pesquisa de campo). 6. Se tem gente morando. 7. Estrutura e telhado. (ordem final definida por ele em 09/12)
 - Usar sempre essa ordem em Reels, legendas e roteiros sobre due diligence. Ele fala "partial number"; o termo certo na tela é "parcel number".
+
+## "Aprovado" = sempre a última versão (09/12)
+- Quando o Alessandro diz que um vídeo está aprovado, ele se refere SEMPRE à última versão enviada. Não perguntar "qual versão?"; agendar/publicar a mais recente.
