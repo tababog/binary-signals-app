@@ -32,15 +32,17 @@ Style: TagB,Inter,60,&H00FFFFFF,&H00FFFFFF,&H00E06F1E,&H00E06F1E,-1,0,0,0,100,10
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 6,0:00:00.10,0:00:16.00,TagY,,0,0,0,,{\pos(540,310)\fs84\fscx40\fscy40\t(0,140,\fscx114\fscy114)\t(140,230,\fscx100\fscy100)}TAX DEED x TAX LIEN\NQUAL A DIFERENÇA?
-Dialogue: 6,0:00:01.20,0:00:16.00,TagG,,0,0,0,,{\pos(280,620)\fs66\fscx40\fscy40\t(0,140,\fscx114\fscy114)\t(140,230,\fscx100\fscy100)}TAX DEED
-Dialogue: 6,0:00:01.45,0:00:16.00,TagB,,0,0,0,,{\pos(800,620)\fs66\fscx40\fscy40\t(0,140,\fscx114\fscy114)\t(140,230,\fscx100\fscy100)}TAX LIEN
-Dialogue: 4,0:00:01.20,0:00:16.00,Site,,0,0,0,,{\an7\pos(0,0)\bord0\shad0\1c&HFFFFFF&\alpha&H50&\fad(300,0)\p1}m 538 700 l 542 700 542 1290 538 1290{\p0}
-Dialogue: 6,0:00:02.60,0:00:16.00,Site,,0,0,0,,{\an5\fs62\move(-400,810,280,810,0,480)\fscx40\fscy40\t(0,480,\fscx100\fscy100)}VOCÊ COMPRA\NA CASA
-Dialogue: 6,0:00:04.20,0:00:16.00,Site,,0,0,0,,{\an5\fs56\move(1500,810,800,810,0,480)\fscx40\fscy40\t(0,480,\fscx100\fscy100)}VOCÊ COMPRA\NA DÍVIDA\NDO IMPOSTO
-Dialogue: 6,0:00:05.90,0:00:16.00,Site,,0,0,0,,{\an5\fs62\move(-400,1010,280,1010,0,480)\fscx40\fscy40\t(0,480,\fscx100\fscy100)}RECEBE A\NESCRITURA
-Dialogue: 6,0:00:07.50,0:00:16.00,Site,,0,0,0,,{\an5\fs56\move(1500,1010,800,1010,0,480)\fscx40\fscy40\t(0,480,\fscx100\fscy100)}RECEBE UM\NCERTIFICADO
-Dialogue: 6,0:00:09.20,0:00:16.00,Site,,0,0,0,,{\an5\fs62\move(-400,1200,280,1200,0,480)\fscx40\fscy40\t(0,480,\fscx100\fscy100)}VOCÊ VIRA\NO DONO
-Dialogue: 6,0:00:10.80,0:00:16.00,Site,,0,0,0,,{\an5\fs56\move(1500,1200,800,1200,0,480)\fscx40\fscy40\t(0,480,\fscx100\fscy100)}O DONO PODE\NPAGAR E VOCÊ\NRECEBE JUROS
-Dialogue: 6,0:00:12.60,0:00:16.00,TagY,,0,0,0,,{\pos(540,1400)\fs70\fscx40\fscy40\t(0,140,\fscx114\fscy114)\t(140,230,\fscx100\fscy100)}EU INVISTO NOS DOIS
-Dialogue: 6,0:00:13.50,0:00:16.00,TagR,,0,0,0,,{\pos(540,1520)\fs54\fscx40\fscy40\t(0,140,\fscx114\fscy114)\t(140,230,\fscx100\fscy100)}SALVE ESTE VÍDEO
+Dialogue: 6,0:00:00.10,0:00:18.60,TagY,,0,0,0,,{\pos(540,290)\fs84\fscx40\fscy40\t(0,140,\fscx114\fscy114)\t(140,230,\fscx100\fscy100)}TAX DEED x TAX LIEN\NQUAL A DIFERENÇA?
+Dialogue: 6,0:00:01.20,0:00:18.60,TagG,,0,0,0,,{\pos(280,560)\fs66\fscx40\fscy40\t(0,140,\fscx114\fscy114)\t(140,230,\fscx100\fscy100)}TAX DEED
+Dialogue: 6,0:00:01.45,0:00:18.60,TagB,,0,0,0,,{\pos(800,560)\fs66\fscx40\fscy40\t(0,140,\fscx114\fscy114)\t(140,230,\fscx100\fscy100)}TAX LIEN
+Dialogue: 4,0:00:01.20,0:00:18.60,Site,,0,0,0,,{\an7\pos(0,0)\bord0\shad0\1c&HFFFFFF&\alpha&H50&\fad(300,0)\p1}m 538 630 l 542 630 542 1270 538 1270{\p0}
+Dialogue: 6,0:00:02.40,0:00:18.60,Site,,0,0,0,,{\an5\fs58\move(-400,720,280,720,0,480)\fscx40\fscy40\t(0,480,\fscx100\fscy100)}VOCÊ COMPRA\NA CASA
+Dialogue: 6,0:00:03.80,0:00:18.60,Site,,0,0,0,,{\an5\fs52\move(1500,720,800,720,0,480)\fscx40\fscy40\t(0,480,\fscx100\fscy100)}VOCÊ COMPRA\NA DÍVIDA\NDO IMPOSTO
+Dialogue: 6,0:00:05.40,0:00:18.60,Site,,0,0,0,,{\an5\fs58\move(-400,880,280,880,0,480)\fscx40\fscy40\t(0,480,\fscx100\fscy100)}RECEBE A\NESCRITURA
+Dialogue: 6,0:00:06.80,0:00:18.60,Site,,0,0,0,,{\an5\fs52\move(1500,880,800,880,0,480)\fscx40\fscy40\t(0,480,\fscx100\fscy100)}RECEBE UM\NCERTIFICADO
+Dialogue: 6,0:00:08.40,0:00:18.60,Site,,0,0,0,,{\an5\fs58\move(-400,1030,280,1030,0,480)\fscx40\fscy40\t(0,480,\fscx100\fscy100)}INVESTIMENTO\NMÉDIO A ALTO
+Dialogue: 6,0:00:09.80,0:00:18.60,Site,,0,0,0,,{\an5\fs52\move(1500,1030,800,1030,0,480)\fscx40\fscy40\t(0,480,\fscx100\fscy100)}INVESTIMENTO\NBAIXO
+Dialogue: 6,0:00:11.40,0:00:18.60,Site,,0,0,0,,{\an5\fs58\move(-400,1190,280,1190,0,480)\fscx40\fscy40\t(0,480,\fscx100\fscy100)}VOCÊ VIRA\NO DONO
+Dialogue: 6,0:00:12.80,0:00:18.60,Site,,0,0,0,,{\an5\fs52\move(1500,1190,800,1190,0,480)\fscx40\fscy40\t(0,480,\fscx100\fscy100)}O DONO PODE\NPAGAR E VOCÊ\NRECEBE JUROS
+Dialogue: 6,0:00:14.40,0:00:18.60,TagY,,0,0,0,,{\pos(540,1350)\fs70\fscx40\fscy40\t(0,140,\fscx114\fscy114)\t(140,230,\fscx100\fscy100)}EU INVISTO NOS DOIS
+Dialogue: 6,0:00:15.30,0:00:18.60,TagR,,0,0,0,,{\pos(540,1490)\fs58\fscx40\fscy40\t(0,140,\fscx114\fscy114)\t(140,230,\fscx100\fscy100)}E VOCÊ, QUAL ESCOLHERIA?\NCOMENTE "DEED" OU "LIEN"
