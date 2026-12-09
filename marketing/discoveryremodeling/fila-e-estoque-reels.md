@@ -123,3 +123,4 @@ Pasta `reels-953/`. Nenhum agendado ainda.
 - Brutos sem fala (não viram Reel sozinhos): 12h50, 15h34, 18h59. 18h40 = 5 s soltos.
 - Novo 09/12, aguardando aprovação: `reels-953/soprador-5-sites-leilao.mp4` (15 s, time-lapse + 5 sites: bid4assets, govease, nysauctions, auctionsinternational, aarauctions).
 - Novo 09/12, aguardando aprovação: `reels-953/lista-7-coisas-antes-do-lance.mp4` (20 s, série de listas; 7 itens ditados pelo Alessandro).
+- **APROVADO 09/12 (falta definir data):** `reels-953/lista-7-coisas-rolagem.mp4` (9 s, lista sobe como créditos; item 7 = "Verifico a estrutura e o telhado"). A versão animada de 20 s fica de reserva.
