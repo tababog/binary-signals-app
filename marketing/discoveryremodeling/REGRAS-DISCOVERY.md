@@ -540,3 +540,7 @@ Regras: usar a descrição do produto (interior/exterior, uso). Se uma linha nã
 - O Alessandro pediu: usar **mais animações** e **bons ganchos** nos Reels da obra.
 - Pode **trocar a ordem do vídeo original**: puxar a frase mais forte para o 1º segundo, mesmo que ela esteja no meio ou no fim da gravação.
 - Continua valendo: corte só dentro de pausa (não comer fala), números só os falados no áudio, sem endereço/número da casa/placa.
+
+## Só Tax Deed, nunca Tax Lien (09/12)
+- A Discovery procura e divulga apenas leilões de **Tax Deed** (compra do imóvel). Leilões de **Tax Lien** (compra da dívida/certificado) ficam fora de pesquisas, listas de sites, Reels e legendas.
+- Ao sugerir estado, condado ou plataforma, conferir antes se a venda é de deed. Plataformas mistas (ex.: GovEase, Zeus Auction) só entram quando o leilão específico for de deed.
