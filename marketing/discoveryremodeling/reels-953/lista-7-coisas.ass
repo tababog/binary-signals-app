@@ -37,6 +37,6 @@ Dialogue: 6,0:00:06.20,0:00:20.00,Site,,0,0,0,,{\an5\frz4\fs62\move(380,2100,380
 Dialogue: 6,0:00:08.40,0:00:20.00,Site,,0,0,0,,{\an5\frz-4\fs60\move(700,-200,700,1020,0,520)\fscx230\fscy230\t(0,520,\fscx100\fscy100)}{\c&H00D7FF&}4. {\c&HFFFFFF&}DÍVIDAS QUE FICAM\NCOM A CASA
 Dialogue: 6,0:00:10.60,0:00:20.00,Site,,0,0,0,,{\an5\frz5\fs62\move(-650,1150,350,1150,0,520)\fscx230\fscy230\t(0,520,\fscx100\fscy100)}{\c&H00D7FF&}5. {\c&HFFFFFF&}VISITO A CASA\NPESSOALMENTE
 Dialogue: 6,0:00:12.80,0:00:20.00,Site,,0,0,0,,{\an5\frz-4\fs58\move(1700,1265,640,1265,0,520)\fscx25\fscy25\t(0,520,\fscx100\fscy100)}{\c&H00D7FF&}6. {\c&HFFFFFF&}SE TEM GENTE MORANDO
-Dialogue: 6,0:00:15.00,0:00:20.00,Site,,0,0,0,,{\an5\frz5\fs70\pos(470,1365)\fscx10\fscy10\blur8\t(0,200,\fscx210\fscy210)\t(200,330,\fscx85\fscy85\blur0)\t(330,440,\fscx100\fscy100)}{\c&H00D7FF&}7. {\c&HFFFFFF&}ESTRUTURA E TELHADO
+Dialogue: 6,0:00:15.00,0:00:20.00,Site,,0,0,0,,{\an5\frz5\fs60\pos(480,1370)\fscx10\fscy10\blur8\t(0,200,\fscx210\fscy210)\t(200,330,\fscx85\fscy85\blur0)\t(330,440,\fscx100\fscy100)}{\c&H00D7FF&}7. {\c&HFFFFFF&}VERIFICO A ESTRUTURA\NE O TELHADO
 Dialogue: 5,0:00:15.00,0:00:15.30,Site,,0,0,0,,{\an7\pos(0,0)\bord0\shad0\1c&HFFFFFF&\alpha&H70&\fad(0,250)\p1}m 0 0 l 1080 0 1080 1920 0 1920{\p0}
-Dialogue: 6,0:00:17.00,0:00:20.00,TagR,,0,0,0,,{\pos(540,1480)\fscx40\fscy40\t(0,140,\fscx114\fscy114)\t(140,230,\fscx100\fscy100)}SALVE ESTE VÍDEO
+Dialogue: 6,0:00:17.00,0:00:20.00,TagR,,0,0,0,,{\pos(540,1510)\fscx40\fscy40\t(0,140,\fscx114\fscy114)\t(140,230,\fscx100\fscy100)}SALVE ESTE VÍDEO
