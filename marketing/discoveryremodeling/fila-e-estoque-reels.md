@@ -130,3 +130,7 @@ Pasta `reels-953/`. Nenhum agendado ainda.
 - **APROVADO 09/12, agendado para terça 15/12 18h ET (trig_014eLaDmRjofA6MVnap7TZsP):** `reels-953/fachada-trim-branco-criatividade.mp4` (45 s, versão sem o 'porque' no início e com 'para poder colocar o flashing').
 - **APROVADO 09/12, agendado para quarta 16/12 18h ET (trig_01YLJg4XaeMKFETudU1wNH8c):** `reels-953/escada-piso-nos-degraus.mp4` (54 s; abre com as latas, pergunta repetida antes do 'fora pintar', imagem do hall no 'olha como já está').
 - **APROVADO 09/12, agendado para quinta 17/12 18h ET (trig_017W3EHN3Qa257Q8smXw65WL):** `reels-953/banheiro-segunda-parte-mais-importante.mp4` (36 s, última versão: 'acompanhe a gente aqui, nos siga', final sem repetição). A versão antiga banheiro+cozinha não será publicada.
+
+## Atualização 09/12 (noite)
+- `pintura-antes-e-depois.mp4` refeito (33 s): sem o "ããã" do segundo 7 e trecho 7–16 s com menos cortes. Aguardando aprovação.
+- `banheiro-e-cozinha-valorizam.mp4` reeditado (29 s, gancho na tela, música, menos tempo morto). Alessandro pediu: depois de aprovado, publicar como **Reel de teste**. Aguardando aprovação.
