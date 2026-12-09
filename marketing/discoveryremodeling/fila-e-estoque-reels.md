@@ -137,3 +137,4 @@ Pasta `reels-953/`. Nenhum agendado ainda.
 - **Sex 18/12 18h CT (APROVADO 09/12, Reel de TESTE):** `reels-953/banheiro-e-cozinha-valorizam.mp4` (29 s). Se o modo teste for recusado, não postar como normal.
 - **Sáb 19/12 18h CT (APROVADO 09/12):** `reels-953/pintura-antes-e-depois.mp4` (33 s, última versão).
 - `telhado-antes-e-depois.mp4` refeito em 09/12 (39 s: "muito velho" recolocado, sem gagueira em "retiramos", sem "eee", faixa "REFIZEMOS TODO O TELHADO"). Aguardando aprovação.
+- **Sáb 12/12 9h CT (Reel de TESTE, autorizado 09/12):** `reels-953/soprador-5-sites-versao-espalhada.mp4` (15 s; final trocado para "Nos siga para mais dicas"). Comparar depois com a versão alinhada (normal, 11/12 18h).
