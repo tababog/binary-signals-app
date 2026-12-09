@@ -128,3 +128,4 @@ Pasta `reels-953/`. Nenhum agendado ainda.
 - **APROVADO 09/12, agendado para domingo 13/12 18h ET (trig_01XCL7bkrps8YmAPuLeQwS4m):** `reels-953/lista-tax-deed-x-tax-lien.mp4` (19 s, duas colunas, fundo de casas visitadas desfocado, CTA Comente DEED ou LIEN).
 - **APROVADO 09/12, agendado para sexta 11/12 18h ET (trig_018E7VQyHwyX87XEgXy7ipVt):** `reels-953/soprador-5-sites-leilao.mp4` (15 s, lista alinhada sem caixa preta, final "Nos siga para mais dicas"). Versão espalhada fica de reserva.
 - **APROVADO 09/12 (falta definir data):** `reels-953/fachada-trim-branco-criatividade.mp4` (45 s, versão sem o 'porque' no início e com 'para poder colocar o flashing').
+- **APROVADO 09/12 (falta definir data):** `reels-953/escada-piso-nos-degraus.mp4` (54 s; abre com as latas, pergunta repetida antes do 'fora pintar', imagem do hall no 'olha como já está').
