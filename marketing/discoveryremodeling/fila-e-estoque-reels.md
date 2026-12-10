@@ -93,7 +93,7 @@ Sem número da casa, placa ou rua (borrar); casa com morador: só de passagem, s
 - Seg 07/12: casa 11 dívida escondida (Beaver, NEGADO), trig_01MdnXRhYcFMF2QatjTncFf5
 - Ter 08/12: casa 3 trailers, trig_01V6aNT1zE122Netp4vnhnDM
 - Qua 09/12: casa 4 duas casas NEGADO (PUBLICADO 12h01 CT, https://www.instagram.com/reel/DgvEPuXNBU-/), trig_01PSjEPgTWp4rZ8ij8UK5var (reeditada 09/12: abre com os valores, mostra a 2ª casa, sem o "e" do começo; aprovada)
-- Qui 10/12: casa 10 vale tentar, trig_012jBYEDHKaLNrgFyU1w2kL4
+- Qui 10/12: casa 10 vale tentar (PUBLICADO 12h02 CT, media 18143684722710452; falta pôr o link no painel), trig_012jBYEDHKaLNrgFyU1w2kL4
 - Sex 11/12: casa 12 APROVADO vou com força (Beaver), agendado
 - Sáb 12/12: casa 13 cemitério no quintal (Beaver), agendado
 - **Dom 13/12 12h CT:** casa 14 tijolo, dívida de 20 mil (NEGADO, com giroflex nas surpresas). `casa-14-negado-tijolo-divida-20mil.mp4`. Agendamento trig_01DYo3zycWeV7F6Eeh8k6Aa1.
