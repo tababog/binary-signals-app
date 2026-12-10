@@ -151,4 +151,5 @@ Pasta `reels-953/`. Nenhum agendado ainda.
 
 ### Mudança em 10/12 (pedido do Alessandro)
 - Lista 7 coisas (rolagem): saía qui 10/12 18h CT; adiada para **sex 11/12 14h CT** porque a casa 10 estava bombando. trig_016j48YvRtR8bT9Bhco9Rr3u. Painel: d2-sex-r14.
-- Com isso a sexta 11/12 ficou com 3 Reels (12h casa 12, 14h 7 coisas, 18h soprador 5 sites). Perguntado ao Alessandro o que fazer com o soprador (regra: máximo 2 por dia).
+- Soprador 5 sites (Reel normal): saía sex 11/12 18h CT; remarcado para **dom 20/12 12h CT** (dia livre, antes dos testes de 21 e 22/12), a pedido do Alessandro (máximo 2 por dia). trig_018E7VQyHwyX87XEgXy7ipVt. Painel: d3-dom-r12.
+- Sexta 11/12 fica: 12h casa 12, 14h 7 coisas (rolagem).
