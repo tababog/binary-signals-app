@@ -148,3 +148,7 @@ Pasta `reels-953/`. Nenhum agendado ainda.
 - 09/12: painel atualizado (Dezembro S2 e S3, legendas, player dentro do painel). Hashtags padrão acrescentadas nas legendas dos Reels das 18h e dos 2 testes das 9h; agendamentos dos testes, pintura e telhado já com as hashtags no texto; nos demais das 18h o agendamento manda acrescentar as hashtags padrão.
 - 09/12: máximo 2 Reels por dia. Os testes das 9h saíram de 12/12 e 13/12: **Seg 21/12 18h ET** soprador versão espalhada (TESTE, trig_01ETpDxg4W3bfDNd966n4GPQ) e **Ter 22/12 18h ET** lista 5 sites fundo casas (TESTE, trig_01P76ZDk8VSgzqVSj8UyuWhH). Painel ganhou a aba Dezembro S4 (21 a 27/12).
 - 09/12: hashtags (com #pensilvania) acrescentadas na legenda do fechamento de Beaver (painel e agendamento).
+
+### Mudança em 10/12 (pedido do Alessandro)
+- Lista 7 coisas (rolagem): saía qui 10/12 18h CT; adiada para **sex 11/12 14h CT** porque a casa 10 estava bombando. trig_016j48YvRtR8bT9Bhco9Rr3u. Painel: d2-sex-r14.
+- Com isso a sexta 11/12 ficou com 3 Reels (12h casa 12, 14h 7 coisas, 18h soprador 5 sites). Perguntado ao Alessandro o que fazer com o soprador (regra: máximo 2 por dia).
