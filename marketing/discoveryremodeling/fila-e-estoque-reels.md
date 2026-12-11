@@ -150,6 +150,6 @@ Pasta `reels-953/`. Nenhum agendado ainda.
 - 09/12: hashtags (com #pensilvania) acrescentadas na legenda do fechamento de Beaver (painel e agendamento).
 
 ### Mudança em 10/12 (pedido do Alessandro)
-- Lista 7 coisas (rolagem): saía qui 10/12 18h CT; adiada para **sex 11/12 14h CT** porque a casa 10 estava bombando. trig_016j48YvRtR8bT9Bhco9Rr3u. Painel: d2-sex-r14.
+- Lista 7 coisas (rolagem): saía qui 10/12 18h CT; adiada para **sex 11/12 16h CT** (era 14h; mudado para 16h em 11/12 a pedido dele) porque a casa 10 estava bombando. trig_016j48YvRtR8bT9Bhco9Rr3u. Painel: d2-sex-r14.
 - Soprador 5 sites (Reel normal): saía sex 11/12 18h CT; remarcado para **dom 20/12 12h CT** (dia livre, antes dos testes de 21 e 22/12), a pedido do Alessandro (máximo 2 por dia). trig_018E7VQyHwyX87XEgXy7ipVt. Painel: d3-dom-r12.
-- Sexta 11/12 fica: 12h casa 12, 14h 7 coisas (rolagem).
+- Sexta 11/12 fica: 12h casa 12, 16h 7 coisas (rolagem).
