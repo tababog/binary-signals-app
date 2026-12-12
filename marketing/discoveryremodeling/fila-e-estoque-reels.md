@@ -94,8 +94,8 @@ Sem número da casa, placa ou rua (borrar); casa com morador: só de passagem, s
 - Ter 08/12: casa 3 trailers, trig_01V6aNT1zE122Netp4vnhnDM
 - Qua 09/12: casa 4 duas casas NEGADO (PUBLICADO 12h01 CT, https://www.instagram.com/reel/DgvEPuXNBU-/), trig_01PSjEPgTWp4rZ8ij8UK5var (reeditada 09/12: abre com os valores, mostra a 2ª casa, sem o "e" do começo; aprovada)
 - Qui 10/12: casa 10 vale tentar (PUBLICADO 12h02 CT, https://www.instagram.com/reel/DgxpFozMyVB/), trig_012jBYEDHKaLNrgFyU1w2kL4
-- Sex 11/12: casa 12 APROVADO vou com força (Beaver), PUBLICADO 12h01 CT (confirmado pelo Alessandro; falta pôr o link no painel)
-- Sáb 12/12: casa 13 cemitério no quintal (Beaver), agendado
+- Sex 11/12: casa 12 APROVADO vou com força (Beaver), PUBLICADO 12h01 CT, https://www.instagram.com/reel/Dg0N3b4TVV8/
+- Sáb 12/12: casa 13 cemitério no quintal (Beaver), enviado 12h01 CT com timeout (NÃO repetir; conferir)
 - **Dom 13/12 12h CT:** casa 14 tijolo, dívida de 20 mil (NEGADO, com giroflex nas surpresas). `casa-14-negado-tijolo-divida-20mil.mp4`. Agendamento trig_01DYo3zycWeV7F6Eeh8k6Aa1.
 - **Sáb 12/12 18h CT:** Reel de TESTE (Trial Reel, só não seguidores, selo de IA) cemitério + zumbis. `casa-13-cemiterio-zumbis-teste.mp4`. Agendamento trig_01YVGkSBbNDKtFqNxHAoYRZ7.
 
@@ -152,4 +152,4 @@ Pasta `reels-953/`. Nenhum agendado ainda.
 ### Mudança em 10/12 (pedido do Alessandro)
 - Lista 7 coisas (rolagem): saía qui 10/12 18h CT; adiada para **sex 11/12 16h CT** (era 14h; mudado para 16h em 11/12 a pedido dele) porque a casa 10 estava bombando. trig_016j48YvRtR8bT9Bhco9Rr3u. Painel: d2-sex-r14.
 - Soprador 5 sites (Reel normal): saía sex 11/12 18h CT; remarcado para **dom 20/12 12h CT** (dia livre, antes dos testes de 21 e 22/12), a pedido do Alessandro (máximo 2 por dia). trig_018E7VQyHwyX87XEgXy7ipVt. Painel: d3-dom-r12.
-- Sexta 11/12: 12h casa 12 (publicado), 16h 7 coisas rolagem (PUBLICADO 16h01 CT, media 18081540488438270). Faltam os links dos dois no painel.
+- Sexta 11/12: 12h casa 12 (publicado), 16h 7 coisas rolagem (PUBLICADO 16h01 CT, https://www.instagram.com/reel/Dg0pUTjOijd/).
