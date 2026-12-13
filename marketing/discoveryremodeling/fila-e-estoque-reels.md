@@ -155,3 +155,4 @@ Pasta `reels-953/`. Nenhum agendado ainda.
 - Sexta 11/12: 12h casa 12 (publicado), 16h 7 coisas rolagem (PUBLICADO 16h01 CT, https://www.instagram.com/reel/Dg0pUTjOijd/).
 - Sáb 12/12 18h CT: Reel de TESTE cemitério + zumbis PUBLICADO (trial MANUAL, selo de IA), https://www.instagram.com/reel/Dg3b3Cyx5kC/; confirmado pelo Alessandro.
 - Dom 13/12 12h CT: casa 14 enviada; deu timeout, NÃO repetir; conferir se entrou.
+- Dom 13/12 18h CT: Tax Deed x Tax Lien enviado (Reel normal, com hashtags); deu timeout, NÃO repetir; conferir se entrou (junto com a casa 14).
