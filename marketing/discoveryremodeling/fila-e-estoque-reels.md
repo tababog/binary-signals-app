@@ -153,4 +153,4 @@ Pasta `reels-953/`. Nenhum agendado ainda.
 - Lista 7 coisas (rolagem): saía qui 10/12 18h CT; adiada para **sex 11/12 16h CT** (era 14h; mudado para 16h em 11/12 a pedido dele) porque a casa 10 estava bombando. trig_016j48YvRtR8bT9Bhco9Rr3u. Painel: d2-sex-r14.
 - Soprador 5 sites (Reel normal): saía sex 11/12 18h CT; remarcado para **dom 20/12 12h CT** (dia livre, antes dos testes de 21 e 22/12), a pedido do Alessandro (máximo 2 por dia). trig_018E7VQyHwyX87XEgXy7ipVt. Painel: d3-dom-r12.
 - Sexta 11/12: 12h casa 12 (publicado), 16h 7 coisas rolagem (PUBLICADO 16h01 CT, https://www.instagram.com/reel/Dg0pUTjOijd/).
-- Sáb 12/12 18h CT: Reel de TESTE cemitério + zumbis enviado (trial MANUAL, selo de IA); deu timeout, NÃO repetir; conferir se entrou.
+- Sáb 12/12 18h CT: Reel de TESTE cemitério + zumbis PUBLICADO (trial MANUAL, selo de IA); confirmado pelo Alessandro.
