@@ -154,5 +154,6 @@ Pasta `reels-953/`. Nenhum agendado ainda.
 - Soprador 5 sites (Reel normal): saía sex 11/12 18h CT; remarcado para **dom 20/12 12h CT** (dia livre, antes dos testes de 21 e 22/12), a pedido do Alessandro (máximo 2 por dia). trig_018E7VQyHwyX87XEgXy7ipVt. Painel: d3-dom-r12.
 - Sexta 11/12: 12h casa 12 (publicado), 16h 7 coisas rolagem (PUBLICADO 16h01 CT, https://www.instagram.com/reel/Dg0pUTjOijd/).
 - Sáb 12/12 18h CT: Reel de TESTE cemitério + zumbis PUBLICADO (trial MANUAL, selo de IA), https://www.instagram.com/reel/Dg3b3Cyx5kC/; confirmado pelo Alessandro.
-- Dom 13/12 12h CT: casa 14 enviada; deu timeout, NÃO repetir; conferir se entrou.
-- Dom 13/12 18h CT: Tax Deed x Tax Lien enviado (Reel normal, com hashtags); deu timeout, NÃO repetir; conferir se entrou (junto com a casa 14).
+- Dom 13/12 12h CT: casa 14 PUBLICADA 12h03 CT, https://www.instagram.com/reel/Dg5XpcdButq/
+- Dom 13/12 18h CT: Tax Deed x Tax Lien PUBLICADO 18h01 CT (Reel normal, com hashtags), https://www.instagram.com/reel/Dg6AtBaNQDk/
+- Seg 14/12 12h CT: casa 16 enviada; deu timeout, NÃO repetir; conferir se entrou.
