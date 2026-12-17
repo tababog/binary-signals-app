@@ -584,3 +584,7 @@ Regras: usar a descrição do produto (interior/exterior, uso). Se uma linha nã
 - A Gabriella aparece quando abrem a casa (separar o que é interessante e o que vai para o lixo) e na limpeza, ajudando a Tiene.
 - Erro real que ele conta: casa visitada e avaliada como nível C, comprada para um cliente; com o documento em mãos, ao entrar, viu estrutura ruim. Tirou o cliente da casa, ficou com ela, colocou o cliente em outra negociação e vendeu a casa pelo mesmo valor que pagou. Errou, mas ninguém teve prejuízo. Contar sem valores.
 - Resposta dele: qualquer pessoa, inclusive brasileiro, pode comprar casa em leilão nos EUA; existem algumas regras (variam por estado).
+
+## Visitas: todas no formato do Reel de Albany (decisão do Alessandro em 17/12)
+- O Reel recorde (Albany, 06/12, ~5,8 mil views, 31% pulam) vira o formato fixo de TODA visita de casa: abre com a imagem mais forte + pergunta "BOM DEMAIS PARA SER VERDADE?" (ou equivalente) + cidade; logo em seguida o contraste de valores animado (valor estimado x lance inicial ou preço de venda no leilão); a fala dele mostrando os problemas; pausa "minha resposta..."; carimbo LANCE/NEGADO/TALVEZ; final "Me segue para ver a próxima casa". Config de referência: `lance-ou-fuga/c9.json`.
+- Na gravação o Ale precisa FALAR os dois números (regra: valor no vídeo = o que ele fala). Sem lance inicial, usar o valor pelo qual a casa saiu no leilão (anotar o lance vencedor de cada lote).
