@@ -159,3 +159,5 @@ Pasta `reels-953/`. Nenhum agendado ainda.
 - Seg 14/12 12h CT: casa 16 PUBLICADA (confirmada): https://www.instagram.com/reel/Dg78PQzt9I_/
 - Seg 14/12 18h ET: TESTE (trial) 7 coisas versão animada PUBLICADO (confirmado): https://www.instagram.com/reel/Dg8lbsgMZt3/ . Comparar depois com a rolagem (Dg0pUTjOijd).
 - Ter 15/12 12h CT: casa 17 (casa que virou terreno) PUBLICADA (confirmada): https://www.instagram.com/reel/Dg-hB1BQMRV/
+- Qua 16/12 12h CT: casa 18 (analisada do carro) PUBLICADA (confirmada em 17/12): https://www.instagram.com/reel/DhBF15eCc9d/
+- Qui 17/12 12h CT: casa 15 (rua com casas abandonadas) enviada; conferir o link.
