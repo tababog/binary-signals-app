@@ -588,3 +588,10 @@ Regras: usar a descrição do produto (interior/exterior, uso). Se uma linha nã
 ## Visitas: todas no formato do Reel de Albany (decisão do Alessandro em 17/12)
 - O Reel recorde (Albany, 06/12, ~5,8 mil views, 31% pulam) vira o formato fixo de TODA visita de casa: abre com a imagem mais forte + pergunta "BOM DEMAIS PARA SER VERDADE?" (ou equivalente) + cidade; logo em seguida o contraste de valores animado (valor estimado x lance inicial ou preço de venda no leilão); a fala dele mostrando os problemas; pausa "minha resposta..."; carimbo LANCE/NEGADO/TALVEZ; final "Me segue para ver a próxima casa". Config de referência: `lance-ou-fuga/c9.json`.
 - Na gravação o Ale precisa FALAR os dois números (regra: valor no vídeo = o que ele fala). Sem lance inicial, usar o valor pelo qual a casa saiu no leilão (anotar o lance vencedor de cada lote).
+
+## Visitas: como gravar e como avaliar (Alessandro, 17/12, Tioga NY)
+- Avaliação dos vídeos: nota de 0 a 10 direta, sem puxar saco, papo reto e informal. Meta dele: 9,5.
+- Gravação: um take só, números (valor e lance) nos primeiros segundos, pergunta para o público e fecho "tô dentro / tô fora".
+- Método de 2 vídeos por casa: (1) só a casa, sem falar, ~40 s, filmada da rua; (2) ele no carro PARADO falando tudo. Na edição: rosto dele no começo e no fim, a voz dele por cima das imagens da casa no meio.
+- Nunca filmar dirigindo. Nunca entrar em propriedade particular nem em casa ocupada: filmar só da rua.
+- Ele revê todas as edições no final do dia; não mandar arquivos no meio.
