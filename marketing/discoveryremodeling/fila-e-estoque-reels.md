@@ -160,4 +160,6 @@ Pasta `reels-953/`. Nenhum agendado ainda.
 - Seg 14/12 18h ET: TESTE (trial) 7 coisas versão animada PUBLICADO (confirmado): https://www.instagram.com/reel/Dg8lbsgMZt3/ . Comparar depois com a rolagem (Dg0pUTjOijd).
 - Ter 15/12 12h CT: casa 17 (casa que virou terreno) PUBLICADA (confirmada): https://www.instagram.com/reel/Dg-hB1BQMRV/
 - Qua 16/12 12h CT: casa 18 (analisada do carro) PUBLICADA (confirmada em 17/12): https://www.instagram.com/reel/DhBF15eCc9d/
-- Qui 17/12 12h CT: casa 15 (rua com casas abandonadas) enviada; conferir o link.
+- Qui 17/12 12h CT: casa 15 (rua com casas abandonadas) PUBLICADA (confirmada): https://www.instagram.com/reel/DhDqujSiUtJ/
+- Sex 18/12 12h ET: Casa Apalachin "errei feio" PUBLICADA por outra conversa no lugar da casa 19 (pedido do Alessandro em 18/12): https://www.instagram.com/reel/DhGQ_B8hcYg/ . A casa 19 (`casa-19-negado-vizinhanca-ruim.mp4`) VOLTOU AO ESTOQUE, aprovada, sem data.
+- Sex 18/12 18h ET: TESTE (trial) banheiro e cozinha PUBLICADO (confirmado): https://www.instagram.com/reel/DhG4mW4hlTQ/
