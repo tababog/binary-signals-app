@@ -600,3 +600,4 @@ Regras: usar a descrição do produto (interior/exterior, uso). Se uma linha nã
 - ABUSAR das animações em todo vídeo: legendas entrando com "pulo", números com destaque, contador de lances, cartões animados.
 - Leilão: quando o leiloeiro fala "vendido" e o valor, entra martelo batendo (com som de batida e flash) e o valor GRANDE e PISCANDO na tela.
 - Pessoas na sala do leilão: o Alessandro diz que todos autorizaram filmar com os óculos; não borrar rostos. Endereço no telão continua sempre borrado.
+- Ritmo: imagem rápida demais (passada de celular na casa) vira câmera lenta (~70%); trecho parado/lento é acelerado. A voz dele fica sempre na velocidade normal.
