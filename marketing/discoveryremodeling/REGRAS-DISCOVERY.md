@@ -595,3 +595,8 @@ Regras: usar a descrição do produto (interior/exterior, uso). Se uma linha nã
 - Método de 2 vídeos por casa: (1) só a casa, sem falar, ~40 s, filmada da rua; (2) ele no carro PARADO falando tudo. Na edição: rosto dele no começo e no fim, a voz dele por cima das imagens da casa no meio.
 - Nunca filmar dirigindo. Nunca entrar em propriedade particular nem em casa ocupada: filmar só da rua.
 - Ele revê todas as edições no final do dia; não mandar arquivos no meio.
+
+## Animações (Alessandro, 17/12 — ele já pediu várias vezes)
+- ABUSAR das animações em todo vídeo: legendas entrando com "pulo", números com destaque, contador de lances, cartões animados.
+- Leilão: quando o leiloeiro fala "vendido" e o valor, entra martelo batendo (com som de batida e flash) e o valor GRANDE e PISCANDO na tela.
+- Pessoas na sala do leilão: o Alessandro diz que todos autorizaram filmar com os óculos; não borrar rostos. Endereço no telão continua sempre borrado.
