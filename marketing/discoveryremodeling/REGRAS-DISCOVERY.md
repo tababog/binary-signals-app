@@ -604,9 +604,10 @@ Regras: usar a descrição do produto (interior/exterior, uso). Se uma linha nã
 
 ## Facebook junto com o Instagram (pedido do Alessandro em 19/12)
 
-- **Todo Reel normal publicado no Instagram sai também na página do Facebook "Discoveryremodeling"**, na mesma hora, com a mesma legenda e o mesmo vídeo. Vale para todas as conversas e rotinas que publicam.
+- **Tudo que for publicado no Instagram sai também na página do Facebook "Discoveryremodeling"**, na mesma hora, com a mesma legenda e o mesmo vídeo. Vale para todas as conversas e rotinas que publicam.
 - Como: Windsor `execute_action`, connector `facebook_organic`, conta `1060080717182963`, action `create_reel`, params `{video_url, description}` (mesmo link raw do GitHub; vídeo de 3 a 90 s, 9:16). Vídeo maior que 90 s: `create_video_post`.
 - O compartilhamento automático do Instagram NÃO vale para o que é publicado pela API: conferido em 19/12, a página não tinha nenhum post dos últimos 7 dias. Por isso é preciso publicar nos dois.
-- **Reel de TESTE (trial) NÃO vai para o Facebook** (lá não existe modo teste; iria para todos os seguidores). Interpretação do Claude; mudar se o Alessandro pedir.
+- **Reel de TESTE (trial) TAMBÉM vai para o Facebook** (decisão do Alessandro em 19/12: "tudo que a gente postar em um é pra postar no outro"). No Instagram continua como teste (só para quem não segue); no Facebook sai como Reel normal, porque lá não existe modo teste.
+- Vale para tudo: Reel, foto, carrossel (`create_multi_photo_post`) e story (`create_video_story` / `create_photo_story`).
 - Mesmas regras do Instagram: publicar UMA vez; se der timeout, NÃO repetir, conferir depois com `get_data` (connector `facebook_organic`, campos `post_id`, `post_message`, `post_created_time`).
 - Se o Facebook falhar, o Instagram continua valendo: avisar o Alessandro, sem repostar no Instagram.
