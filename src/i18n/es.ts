@@ -974,5 +974,14 @@ const es: Record<string, string> = {
   "Contrato + extras": "Contrato + extras",
   "Pagamentos já lançados nesta obra": "Pagos ya registrados en esta obra",
   "Lançou um valor errado? Toque em Editar no pagamento para corrigir. Não lance de novo.": "¿Registró un valor equivocado? Toque Editar en el pago para corregirlo. No lo registre de nuevo.",
+  "Use para uma obra que não foi feita (cadastrada por engano ou que o cliente desistiu).": "Úselo para una obra que no se hizo (registrada por error o el cliente desistió).",
+  "Esta obra não tem lançamentos, horas, extras nem recibos: pode excluir sem perder nada.": "Esta obra no tiene registros, horas, extras ni recibos: puede eliminarla sin perder nada.",
+  "Junto com a obra serão apagados:": "Junto con la obra se eliminarán:",
+  "{n} lançamento(s) do fluxo de caixa (despesas e pagamentos)": "{n} registro(s) de la caja (gastos y pagos)",
+  "{n} registro(s) de ponto da equipe": "{n} registro(s) de horario del equipo",
+  "{n} trabalho(s) extra(s)": "{n} trabajo(s) extra(s)",
+  "{n} recibo(s) enviado(s) pela equipe": "{n} recibo(s) enviado(s) por el equipo",
+  "Se a obra foi feita, não exclua: mude a situação para Concluída ou Pausada.": "Si la obra se hizo, no la elimine: cambie la situación a Concluida o Pausada.",
+  "Excluir a obra \"{nome}\"? Isso não pode ser desfeito.": "¿Eliminar la obra \"{nome}\"? Esto no se puede deshacer.",
 };
 export default es;

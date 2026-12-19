@@ -974,5 +974,14 @@ const en: Record<string, string> = {
   "Contrato + extras": "Contract + extras",
   "Pagamentos já lançados nesta obra": "Payments already entered for this job",
   "Lançou um valor errado? Toque em Editar no pagamento para corrigir. Não lance de novo.": "Entered a wrong amount? Tap Edit on the payment to fix it. Don't enter it again.",
+  "Use para uma obra que não foi feita (cadastrada por engano ou que o cliente desistiu).": "Use it for a job that wasn't done (entered by mistake or the client gave up).",
+  "Esta obra não tem lançamentos, horas, extras nem recibos: pode excluir sem perder nada.": "This job has no entries, hours, extras or receipts: you can delete it without losing anything.",
+  "Junto com a obra serão apagados:": "Deleted together with the job:",
+  "{n} lançamento(s) do fluxo de caixa (despesas e pagamentos)": "{n} cash flow entry(ies) (expenses and payments)",
+  "{n} registro(s) de ponto da equipe": "{n} crew time entry(ies)",
+  "{n} trabalho(s) extra(s)": "{n} extra job(s)",
+  "{n} recibo(s) enviado(s) pela equipe": "{n} receipt(s) sent by the crew",
+  "Se a obra foi feita, não exclua: mude a situação para Concluída ou Pausada.": "If the job was done, don't delete it: change its status to Completed or Paused.",
+  "Excluir a obra \"{nome}\"? Isso não pode ser desfeito.": "Delete the job \"{nome}\"? This can't be undone.",
 };
 export default en;
