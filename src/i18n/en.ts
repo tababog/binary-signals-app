@@ -972,5 +972,7 @@ const en: Record<string, string> = {
   "Contrato + extras = {x}x o custo orçado (meta 2x)": "Contract + extras = {x}x the budgeted cost (goal 2x)",
   "Contrato + extras = {x}x o custo real (meta 2x)": "Contract + extras = {x}x the actual cost (goal 2x)",
   "Contrato + extras": "Contract + extras",
+  "Pagamentos já lançados nesta obra": "Payments already entered for this job",
+  "Lançou um valor errado? Toque em Editar no pagamento para corrigir. Não lance de novo.": "Entered a wrong amount? Tap Edit on the payment to fix it. Don't enter it again.",
 };
 export default en;
