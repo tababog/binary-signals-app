@@ -60,7 +60,10 @@ export default async function Fornecedor({ params }: { params: { id: string } })
                       <td>{data(l.data)}</td>
                       <td><Link href={`/obras/${l.obraId}`} className="link">{l.obra.nome}</Link></td>
                       <td><TextoUsuario texto={l.descricao} /></td>
-                      <td className="text-right tabular-nums">{dinheiro(l.valorCent)}</td>
+                      <td className={`text-right tabular-nums ${l.valorCent < 0 ? "text-emerald-700" : ""}`}>
+                        {dinheiro(l.valorCent)}
+                        {l.valorCent < 0 && <span className="block text-xs">{t("Devolução")}</span>}
+                      </td>
                     </tr>
                   ))}
                 </tbody>

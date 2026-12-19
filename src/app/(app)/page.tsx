@@ -305,12 +305,13 @@ export default async function Painel() {
               <ul className="divide-y divide-stone-100 text-sm">
                 {ultimos.map((l) => (
                   <li key={l.id} className="flex justify-between gap-2 py-1.5">
-                    <span>
+                    <Link href={`/obras/${l.obraId}/lancamento/${l.id}`} className="min-w-0">
                       <TextoUsuario texto={l.descricao} />
-                      <span className="block text-xs text-stone-500">{l.obra.nome} · {data(l.data)}</span>
-                    </span>
-                    <span className={`whitespace-nowrap tabular-nums ${l.tipo === "ENTRADA" ? "text-emerald-700" : "text-red-700"}`}>
-                      {l.tipo === "ENTRADA" ? "+" : "−"} {dinheiro(l.valorCent)}
+                      <span className="block text-xs text-stone-500">{l.obra.nome} · {data(l.data)} · <span className="text-marca-700 underline">{t("editar")}</span></span>
+                    </Link>
+                    <span className={`whitespace-nowrap tabular-nums ${l.tipo === "ENTRADA" || l.valorCent < 0 ? "text-emerald-700" : "text-red-700"}`}>
+                      {l.tipo === "ENTRADA" || l.valorCent < 0 ? "+" : "−"} {dinheiro(Math.abs(l.valorCent))}
+                      {l.tipo === "SAIDA" && l.valorCent < 0 && <span className="block text-xs">{t("Devolução")}</span>}
                     </span>
                   </li>
                 ))}

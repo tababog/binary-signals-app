@@ -42,6 +42,13 @@ export default async function NovaDespesa({ params, searchParams }: { params: { 
             ler="DESPESA"
             salvo={recibo ? { id: recibo.id, arquivo: recibo.arquivo } : undefined}
           />
+          <label className="flex items-start gap-3 rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-sm">
+            <input type="checkbox" name="devolucao" className="mt-0.5 h-5 w-5 flex-none" />
+            <span>
+              <b className="block text-emerald-900">{t("Devolução de material ao fornecedor")}</b>
+              <span className="text-stone-600">{t("O valor diminui o custo da obra e o total do fornecedor, em vez de somar. A foto de um recibo de devolução marca esta opção sozinha.")}</span>
+            </span>
+          </label>
           <div className="grid gap-4 sm:grid-cols-2">
             <Campo rotulo={t("Valor total *")}>
               <input className="campo text-lg" name="valor" inputMode="decimal" placeholder="0.00" required />

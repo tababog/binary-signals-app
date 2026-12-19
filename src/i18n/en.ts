@@ -957,5 +957,13 @@ const en: Record<string, string> = {
   "Extra não encontrado.": "Extra not found.",
   "Este extra já está pago.": "This extra is already paid.",
   "Pagamento do extra lançado no caixa da obra.": "Extra payment added to the job's cash flow.",
+  "Devolução de material ao fornecedor": "Material return to the supplier",
+  "O valor diminui o custo da obra e o total do fornecedor, em vez de somar. A foto de um recibo de devolução marca esta opção sozinha.": "The amount lowers the job cost and the supplier total instead of adding to it. A photo of a return receipt checks this option on its own.",
+  "devolução": "return",
+  "Devolução": "Return",
+  "Editar devolução": "Edit return",
+  "Pagamentos do cliente": "Client payments",
+  "Nenhum pagamento lançado ainda.": "No payments entered yet.",
+  "editar": "edit",
 };
 export default en;
