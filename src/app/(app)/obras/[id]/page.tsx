@@ -51,6 +51,7 @@ export default async function Obra({ params, searchParams }: { params: { id: str
         <Link href={`/obras/${obra.id}/despesa`} className="botao-secundario">{t("Lançar Despesa")}</Link>
         <Link href={`/obras/${obra.id}/recebimento`} className="botao-secundario">{t("+ Pagamento do cliente")}</Link>
         <Link href={`/obras/${obra.id}/editar`} className="botao-secundario">{t("Editar")}</Link>
+        <Link href={`/obras/${obra.id}/editar#excluir`} className="botao-secundario text-red-700">{t("Excluir obra")}</Link>
       </Cabecalho>
 
       {obra.status === "CONCLUIDA" &&
