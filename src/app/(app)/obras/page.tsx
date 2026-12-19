@@ -41,7 +41,11 @@ export default async function Obras({ searchParams }: { searchParams: { status?:
                 <SeloStatus status={r.obra.status} rotulo={t(nomeStatus(r.obra.status))} />
               </div>
               <dl className="mt-3 grid grid-cols-3 gap-2 text-sm">
-                <div><dt className="text-xs text-stone-500">{t("Contrato")}</dt><dd className="tabular-nums">{dinheiro(r.obra.valorContratoCent)}</dd></div>
+                {r.extras.total > 0 ? (
+                  <div><dt className="text-xs text-stone-500">{t("Contrato + extras")}</dt><dd className="font-semibold tabular-nums">{dinheiro(r.valorTotal)}</dd></div>
+                ) : (
+                  <div><dt className="text-xs text-stone-500">{t("Contrato")}</dt><dd className="tabular-nums">{dinheiro(r.obra.valorContratoCent)}</dd></div>
+                )}
                 <div><dt className="text-xs text-stone-500">{t("Custo até agora")}</dt><dd className="tabular-nums">{dinheiro(r.custoTotal)}</dd></div>
                 <div><dt className="text-xs text-stone-500">{t("Saldo em caixa")}</dt><dd className={`tabular-nums ${r.saldoCaixa < 0 ? "text-red-700" : "text-emerald-700"}`}>{dinheiro(r.saldoCaixa)}</dd></div>
               </dl>

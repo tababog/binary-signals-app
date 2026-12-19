@@ -965,5 +965,12 @@ const es: Record<string, string> = {
   "Pagamentos do cliente": "Pagos del cliente",
   "Nenhum pagamento lançado ainda.": "Ningún pago registrado aún.",
   "editar": "editar",
+  "Valor total (contrato + extras)": "Valor total (contrato + extras)",
+  "Contrato {contrato} + extras {extras}": "Contrato {contrato} + extras {extras}",
+  "Falta receber {valor} · ver e editar os pagamentos ↓": "Falta cobrar {valor} · ver y editar los pagos ↓",
+  "Toque em Editar para corrigir o valor, a data ou a forma de pagamento.": "Toque Editar para corregir el valor, la fecha o la forma de pago.",
+  "Contrato + extras = {x}x o custo orçado (meta 2x)": "Contrato + extras = {x}x el costo presupuestado (meta 2x)",
+  "Contrato + extras = {x}x o custo real (meta 2x)": "Contrato + extras = {x}x el costo real (meta 2x)",
+  "Contrato + extras": "Contrato + extras",
 };
 export default es;

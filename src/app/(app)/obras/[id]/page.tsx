@@ -101,12 +101,19 @@ async function AbaResumo({ resumo }: { resumo: Awaited<ReturnType<typeof resumoO
   return (
     <div className="space-y-4">
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Indicador
-          rotulo={t("Valor do contrato")}
-          valor={dinheiro(obra.valorContratoCent)}
-          detalhe={resumo.extras.total > 0 ? t("+ extras {extras} = {total}", { extras: dinheiro(resumo.extras.total), total: dinheiro(resumo.valorTotal) }) : undefined}
-        />
-        <Indicador rotulo={t("Recebido do cliente")} valor={dinheiro(resumo.recebido)} detalhe={t("Falta receber {valor}", { valor: dinheiro(resumo.aReceber) })} />
+        {/* Com extras, o número grande é o valor total (contrato + extras); sem extras, o valor do contrato */}
+        {resumo.extras.total > 0 ? (
+          <Indicador
+            rotulo={t("Valor total (contrato + extras)")}
+            valor={dinheiro(resumo.valorTotal)}
+            detalhe={t("Contrato {contrato} + extras {extras}", { contrato: dinheiro(obra.valorContratoCent), extras: dinheiro(resumo.extras.total) })}
+          />
+        ) : (
+          <Indicador rotulo={t("Valor do contrato")} valor={dinheiro(obra.valorContratoCent)} />
+        )}
+        <a href="#pagamentos" className="block min-w-0">
+          <Indicador rotulo={t("Recebido do cliente")} valor={dinheiro(resumo.recebido)} detalhe={t("Falta receber {valor} · ver e editar os pagamentos ↓", { valor: dinheiro(resumo.aReceber) })} />
+        </a>
         <Indicador
           rotulo={t("Custo até agora")}
           valor={dinheiro(resumo.custoTotal)}
@@ -115,12 +122,46 @@ async function AbaResumo({ resumo }: { resumo: Awaited<ReturnType<typeof resumoO
         />
         <Indicador rotulo={t("Saldo em caixa da obra")} valor={dinheiro(resumo.saldoCaixa)} tom={resumo.saldoCaixa < 0 ? "ruim" : "bom"} detalhe={t("Recebido − gastos da obra")} />
       </div>
+      <div id="pagamentos" className="cartao scroll-mt-20">
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2>{t("Pagamentos do cliente")}</h2>
+            <p className="text-xs text-stone-500">{t("Toque em Editar para corrigir o valor, a data ou a forma de pagamento.")}</p>
+          </div>
+          <Link href={`/obras/${obra.id}/recebimento`} className="link text-sm">{t("+ Pagamento do cliente")}</Link>
+        </div>
+        {pagamentos.length === 0 ? (
+          <Vazio>{t("Nenhum pagamento lançado ainda.")}</Vazio>
+        ) : (
+          <ul className="divide-y divide-stone-100 text-sm">
+            {pagamentos.map((p) => (
+              <li key={p.id} className="flex items-center justify-between gap-3 py-2">
+                <span className="min-w-0">
+                  <span className="block"><TextoUsuario texto={p.descricao} /></span>
+                  <span className="block text-xs text-stone-500">{[data(p.data), p.formaPagamento && t(p.formaPagamento)].filter(Boolean).join(" · ")}</span>
+                </span>
+                <span className="flex shrink-0 items-center gap-3">
+                  <span className="font-semibold tabular-nums text-emerald-700">{dinheiro(p.valorCent)}</span>
+                  <Link href={`/obras/${obra.id}/lancamento/${p.id}`} className="botao-secundario px-3 py-1.5 text-sm">{t("Editar")}</Link>
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Indicador
           rotulo={t("Lucro previsto (orçamento)")}
           valor={dinheiro(resumo.lucroPrevisto)}
-          tom={resumo.orcadoTotal > 0 && obra.valorContratoCent < resumo.orcadoTotal * 2 ? "ruim" : "neutro"}
-          detalhe={resumo.orcadoTotal > 0 ? t("Contrato = {x}x o custo orçado (meta 2x)", { x: (obra.valorContratoCent / resumo.orcadoTotal).toFixed(2) }) : t("Monte o orçamento")}
+          tom={resumo.orcadoTotal > 0 && resumo.valorTotal < (resumo.orcadoTotal + resumo.extras.custo) * 2 ? "ruim" : "neutro"}
+          detalhe={
+            resumo.orcadoTotal > 0
+              ? resumo.extras.total > 0
+                ? t("Contrato + extras = {x}x o custo orçado (meta 2x)", { x: (resumo.valorTotal / (resumo.orcadoTotal + resumo.extras.custo)).toFixed(2) })
+                : t("Contrato = {x}x o custo orçado (meta 2x)", { x: (obra.valorContratoCent / resumo.orcadoTotal).toFixed(2) })
+              : t("Monte o orçamento")
+          }
         />
         <Indicador
           rotulo={obra.status === "CONCLUIDA" ? t("Lucro final") : t("Lucro se parar aqui")}
@@ -128,7 +169,9 @@ async function AbaResumo({ resumo }: { resumo: Awaited<ReturnType<typeof resumoO
           tom={resumo.lucroAtual < 0 ? "ruim" : "bom"}
           detalhe={
             obra.status === "CONCLUIDA" && resumo.custoTotal > 0
-              ? t("Contrato = {x}x o custo real (meta 2x)", { x: (obra.valorContratoCent / resumo.custoTotal).toFixed(2) })
+              ? resumo.extras.total > 0
+                ? t("Contrato + extras = {x}x o custo real (meta 2x)", { x: (resumo.valorTotal / resumo.custoTotal).toFixed(2) })
+                : t("Contrato = {x}x o custo real (meta 2x)", { x: (obra.valorContratoCent / resumo.custoTotal).toFixed(2) })
               : resumo.extras.total > 0
                 ? t("Contrato + extras − custo realizado até agora")
                 : t("Contrato − custo realizado até agora")
@@ -151,31 +194,6 @@ async function AbaResumo({ resumo }: { resumo: Awaited<ReturnType<typeof resumoO
           </span>
         </div>
         {obra.descricao && <p className="mt-3 whitespace-pre-line text-sm text-stone-600"><TextoUsuario texto={obra.descricao} /></p>}
-      </div>
-
-      <div className="cartao">
-        <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-          <h2>{t("Pagamentos do cliente")}</h2>
-          <Link href={`/obras/${obra.id}/recebimento`} className="link text-sm">{t("+ Pagamento do cliente")}</Link>
-        </div>
-        {pagamentos.length === 0 ? (
-          <Vazio>{t("Nenhum pagamento lançado ainda.")}</Vazio>
-        ) : (
-          <ul className="divide-y divide-stone-100 text-sm">
-            {pagamentos.map((p) => (
-              <li key={p.id} className="flex items-center justify-between gap-3 py-2">
-                <span className="min-w-0">
-                  <span className="block"><TextoUsuario texto={p.descricao} /></span>
-                  <span className="block text-xs text-stone-500">{[data(p.data), p.formaPagamento && t(p.formaPagamento)].filter(Boolean).join(" · ")}</span>
-                </span>
-                <span className="flex shrink-0 items-center gap-3">
-                  <span className="font-semibold tabular-nums text-emerald-700">{dinheiro(p.valorCent)}</span>
-                  <Link href={`/obras/${obra.id}/lancamento/${p.id}`} className="botao-secundario px-3 py-1.5 text-sm">{t("Editar")}</Link>
-                </span>
-              </li>
-            ))}
-          </ul>
-        )}
       </div>
 
       <ComparativoOrcamento resumo={resumo} />
