@@ -28,14 +28,23 @@ export default async function EditarLancamento({ params }: { params: { id: strin
     <>
       <Voltar href={`/obras/${lanc.obraId}?aba=caixa`} rotulo={lanc.obra.nome} />
       <Cabecalho
-        titulo={despesa ? t("Editar despesa") : t("Editar pagamento do cliente")}
-        subtitulo={t("Lançado por {nome} em {data} · {valor}", { nome: lanc.criadoPor.nome, data: data(lanc.criadoEm), valor: dinheiro(lanc.valorCent) })}
+        titulo={despesa ? (lanc.valorCent < 0 ? t("Editar devolução") : t("Editar despesa")) : t("Editar pagamento do cliente")}
+        subtitulo={t("Lançado por {nome} em {data} · {valor}", { nome: lanc.criadoPor.nome, data: data(lanc.criadoEm), valor: dinheiro(Math.abs(lanc.valorCent)) })}
       />
       <div className="cartao max-w-2xl">
         <Formulario acao={editarLancamento.bind(null, lanc.id)}>
+          {despesa && (
+            <label className="flex items-start gap-3 rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-sm">
+            <input type="checkbox" name="devolucao" className="mt-0.5 h-5 w-5 flex-none" defaultChecked={lanc.valorCent < 0} />
+            <span>
+              <b className="block text-emerald-900">{t("Devolução de material ao fornecedor")}</b>
+              <span className="text-stone-600">{t("O valor diminui o custo da obra e o total do fornecedor, em vez de somar. A foto de um recibo de devolução marca esta opção sozinha.")}</span>
+            </span>
+          </label>
+          )}
           <div className="grid gap-4 sm:grid-cols-2">
             <Campo rotulo={despesa ? t("Valor total *") : t("Valor recebido *")}>
-              <input className="campo text-lg" name="valor" inputMode="decimal" defaultValue={centavosParaCampo(lanc.valorCent)} required />
+              <input className="campo text-lg" name="valor" inputMode="decimal" defaultValue={centavosParaCampo(Math.abs(lanc.valorCent))} required />
             </Campo>
             <Campo rotulo={t("Data")}>
               <input className="campo" name="data" type="date" defaultValue={campoData(lanc.data)} />

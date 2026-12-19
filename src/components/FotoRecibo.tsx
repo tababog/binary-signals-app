@@ -107,11 +107,14 @@ export function FotoRecibo({
     preencher("valor", r.valorCent !== null ? (r.valorCent / 100).toFixed(2) : null);
     preencher("data", r.data);
     preencher("formaPagamento", r.formaPagamento);
+    // Recibo de devolução: marca "Devolução" para o valor diminuir o custo em vez de somar
+    const devolucao = campo("devolucao");
+    if (devolucao instanceof HTMLInputElement && devolucao.type === "checkbox") devolucao.checked = Boolean(r.devolucao);
     const descricao = campo("descricao");
     if (descricao && !descricao.value.trim() && r.descricao) descricao.value = r.descricao;
     // O campo de fornecedor (CampoFornecedor) escuta este aviso e escolhe o fornecedor lido
     if (r.fornecedor) form.dispatchEvent(new CustomEvent("fornecedor-lido", { detail: { id: r.fornecedorId ?? null, nome: r.fornecedor } }));
-    const achou = [r.valorCent !== null && t("valor"), r.data && t("data"), r.formaPagamento && t("forma de pagamento"), r.fornecedor && t("fornecedor")].filter(Boolean);
+    const achou = [r.devolucao && t("devolução"), r.valorCent !== null && t("valor"), r.data && t("data"), r.formaPagamento && t("forma de pagamento"), r.fornecedor && t("fornecedor")].filter(Boolean);
     setLeitura({
       lendo: false,
       aviso: achou.length

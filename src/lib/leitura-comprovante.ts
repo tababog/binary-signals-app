@@ -18,6 +18,7 @@ const Leitura = z.object({
   forma_pagamento: z.enum(formas).nullable(),
   descricao: z.string().nullable(),
   fornecedor: z.string().nullable(),
+  devolucao: z.boolean(),
 });
 
 export type LeituraComprovante = {
@@ -29,6 +30,8 @@ export type LeituraComprovante = {
   fornecedor: string | null;
   /** Fornecedor já cadastrado com esse nome, quando houver. */
   fornecedorId?: string | null;
+  /** Recibo de devolução/reembolso (o fornecedor devolveu dinheiro): na despesa o valor diminui o custo. */
+  devolucao?: boolean;
 };
 
 const TIPOS_IMAGEM = ["image/jpeg", "image/png", "image/webp", "image/gif"] as const;
@@ -65,13 +68,14 @@ Extract only what is clearly written: valor_usd = the total amount paid in US do
 YYYY-MM-DD (US documents write dates as MM/DD/YYYY); forma_pagamento = one of the allowed values when the document
 shows it ("Cheque" = check, "Dinheiro" = cash, "Cartão de crédito" = credit card, "Cartão de débito" = debit card,
 "Transferência bancária (ACH)" = ACH/wire/bank transfer); descricao = a short description in the document's language
-(${tipo === "RECEBIMENTO" ? "e.g. who paid and the memo" : "e.g. store name and main items"}); fornecedor = ${tipo === "RECEBIMENTO" ? "null" : "the name of the store, supplier or contractor that was paid, as written on the document, without the store number or address (e.g. \"The Home Depot\", \"Lowe's\", \"ABC Supply\")"}. Use null for anything you cannot find or read with confidence.`,
+(${tipo === "RECEBIMENTO" ? "e.g. who paid and the memo" : "e.g. store name and main items"}); fornecedor = ${tipo === "RECEBIMENTO" ? "null" : "the name of the store, supplier or contractor that was paid, as written on the document, without the store number or address (e.g. \"The Home Depot\", \"Lowe's\", \"ABC Supply\")"}. devolucao = ${tipo === "RECEBIMENTO" ? "false" : "true only when the document is a RETURN or REFUND receipt, where the store gives money back to the company (words like RETURN, REFUND, \"Refund tender\", \"Return credit\", or a negative total); false for a normal purchase"}; valor_usd is always the positive amount. Use null for anything you cannot find or read with confidence.`,
     messages: [{ role: "user", content: [midia, { type: "text", text: "Read this document." }] }],
   });
   const o = r.parsed_output;
   if (!o) return null;
   return {
-    valorCent: o.valor_usd !== null && o.valor_usd > 0 ? Math.round(o.valor_usd * 100) : null,
+    valorCent: o.valor_usd !== null && o.valor_usd !== 0 ? Math.round(Math.abs(o.valor_usd) * 100) : null,
+    devolucao: tipo === "DESPESA" && (o.devolucao || (o.valor_usd !== null && o.valor_usd < 0)),
     data: o.data && /^\d{4}-\d{2}-\d{2}$/.test(o.data) ? o.data : null,
     formaPagamento: o.forma_pagamento,
     descricao: o.descricao?.trim() || null,

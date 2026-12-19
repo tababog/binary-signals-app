@@ -957,5 +957,13 @@ const es: Record<string, string> = {
   "Extra não encontrado.": "Extra no encontrado.",
   "Este extra já está pago.": "Este extra ya está pagado.",
   "Pagamento do extra lançado no caixa da obra.": "Pago del extra registrado en la caja de la obra.",
+  "Devolução de material ao fornecedor": "Devolución de material al proveedor",
+  "O valor diminui o custo da obra e o total do fornecedor, em vez de somar. A foto de um recibo de devolução marca esta opção sozinha.": "El valor disminuye el costo de la obra y el total del proveedor, en lugar de sumar. La foto de un recibo de devolución marca esta opción sola.",
+  "devolução": "devolución",
+  "Devolução": "Devolución",
+  "Editar devolução": "Editar devolución",
+  "Pagamentos do cliente": "Pagos del cliente",
+  "Nenhum pagamento lançado ainda.": "Ningún pago registrado aún.",
+  "editar": "editar",
 };
 export default es;

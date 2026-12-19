@@ -86,7 +86,7 @@ export async function lancarDespesa(obraId: string, _e: EstadoForm, form: FormDa
   const usuario = await exigirAdmin();
   const categoria = String(form.get("categoria") ?? "MATERIAL");
   const descricao = String(form.get("descricao") ?? "").trim();
-  const valorCent = paraCentavos(form.get("valor"));
+  const valorCent = Math.abs(paraCentavos(form.get("valor")));
   const dataLanc = lerData(form.get("data")) ?? new Date();
   if (!(categoria in CATEGORIAS_DESPESA)) return { erro: getT()("Escolha a categoria.") };
   if (!descricao) return { erro: getT()("Descreva a despesa (ex.: 20 sacos de cimento).") };
@@ -112,13 +112,15 @@ export async function lancarDespesa(obraId: string, _e: EstadoForm, form: FormDa
     fornecedorId = novo.id;
   }
 
+  // Devolução de material ao fornecedor: fica como despesa negativa, para diminuir o custo da obra e o total do fornecedor
+  const devolucao = form.get("devolucao") === "on" || paraCentavos(form.get("valor")) < 0;
   const lancamento = await db.lancamento.create({
     data: {
       obraId,
       tipo: "SAIDA",
       categoria,
       descricao,
-      valorCent,
+      valorCent: devolucao ? -valorCent : valorCent,
       data: dataLanc,
       formaPagamento: texto(form.get("formaPagamento")),
       fornecedorId,
@@ -171,7 +173,7 @@ export async function editarLancamento(id: string, _e: EstadoForm, form: FormDat
   const t = getT();
   const lanc = await db.lancamento.findUnique({ where: { id } });
   if (!lanc) return { erro: t("Lançamento não encontrado.") };
-  const valorCent = paraCentavos(form.get("valor"));
+  const valorCent = Math.abs(paraCentavos(form.get("valor")));
   if (valorCent <= 0) return { erro: t("Informe o valor.") };
   const dataLanc = lerData(form.get("data")) ?? lanc.data;
   const despesa = lanc.tipo === "SAIDA";
@@ -201,7 +203,16 @@ export async function editarLancamento(id: string, _e: EstadoForm, form: FormDat
 
   await db.lancamento.update({
     where: { id },
-    data: { valorCent, data: dataLanc, descricao, categoria, fornecedorId, formaPagamento: texto(form.get("formaPagamento")), comprovante },
+    data: {
+      // Despesa marcada como devolução fica negativa (diminui o custo)
+      valorCent: despesa && (form.get("devolucao") === "on" || paraCentavos(form.get("valor")) < 0) ? -valorCent : valorCent,
+      data: dataLanc,
+      descricao,
+      categoria,
+      fornecedorId,
+      formaPagamento: texto(form.get("formaPagamento")),
+      comprovante,
+    },
   });
   if (lanc.comprovante && comprovante !== lanc.comprovante) {
     const deRecibo = await db.reciboFuncionario.count({ where: { arquivo: lanc.comprovante } });
