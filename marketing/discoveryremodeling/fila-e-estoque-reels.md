@@ -163,3 +163,4 @@ Pasta `reels-953/`. Nenhum agendado ainda.
 - Qui 17/12 12h CT: casa 15 (rua com casas abandonadas) PUBLICADA (confirmada): https://www.instagram.com/reel/DhDqujSiUtJ/
 - Sex 18/12 12h ET: Casa Apalachin "errei feio" PUBLICADA por outra conversa no lugar da casa 19 (pedido do Alessandro em 18/12): https://www.instagram.com/reel/DhGQ_B8hcYg/ . A casa 19 (`casa-19-negado-vizinhanca-ruim.mp4`) VOLTOU AO ESTOQUE, aprovada, sem data.
 - Sex 18/12 18h ET: TESTE (trial) banheiro e cozinha PUBLICADO (confirmado): https://www.instagram.com/reel/DhG4mW4hlTQ/
+- Sáb 19/12 12h ET: fechamento Beaver NÃO publicado (o dia já tinha um Reel às 8h52 ET, DhIeaF6gxrx, e o Terreno 17 marcado para 16h por outra conversa; regra de 1 Reel por dia). REMARCADO para sábado 26/12 12h ET (trig_01WVcSHkmhz5qT9UKU1ct7tQ).
