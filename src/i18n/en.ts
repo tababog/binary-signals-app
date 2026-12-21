@@ -1020,5 +1020,6 @@ const en: Record<string, string> = {
   "No iPhone, os avisos só funcionam com o app instalado: toque em Compartilhar → \"Adicionar à Tela de Início\", abra o app pelo ícone e volte aqui.": "On iPhone, notifications only work with the app installed: tap Share → \"Add to Home Screen\", open the app from the icon and come back here.",
   "Os avisos estão bloqueados para este app. Libere nas configurações do celular (Notificações) e abra o app de novo.": "Notifications are blocked for this app. Allow them in the phone settings (Notifications) and open the app again.",
   "Este navegador não recebe avisos. Use o app instalado no celular (Chrome no Android, ou o ícone na tela inicial do iPhone).": "This browser doesn't receive notifications. Use the app installed on the phone (Chrome on Android, or the home screen icon on iPhone).",
+  "Excluir a visita de {cliente} em {data}? Os lembretes na agenda também saem.": "Delete the visit with {cliente} on {data}? The calendar reminders are removed too.",
 };
 export default en;
