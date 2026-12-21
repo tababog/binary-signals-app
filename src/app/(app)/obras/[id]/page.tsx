@@ -259,16 +259,53 @@ async function AbaCaixa({ obraId }: { obraId: string }) {
     include: { fornecedor: true, criadoPor: true },
     orderBy: [{ data: "desc" }, { criadoEm: "desc" }],
   });
+  // Horas da equipe no ponto (entrada e saída) entram como custo de mão de obra da obra, por funcionário
+  const registros = await db.registroPonto.findMany({ where: { obraId, saida: { not: null } }, include: { usuario: { select: { nome: true } } } });
+  const equipe = [...registros.reduce((m, r) => {
+    const atual = m.get(r.usuarioId) ?? { nome: r.usuario.nome, ms: 0, custo: 0, dias: new Set<string>(), ultimo: r.entrada };
+    atual.ms += duracaoMs(r);
+    atual.custo += custoPonto([r]);
+    atual.dias.add(data(r.entrada));
+    if (r.entrada > atual.ultimo) atual.ultimo = r.entrada;
+    return m.set(r.usuarioId, atual);
+  }, new Map<string, { nome: string; ms: number; custo: number; dias: Set<string>; ultimo: Date }>()).entries()].sort((a, b) => b[1].custo - a[1].custo);
+  const custoEquipe = equipe.reduce((s, [, e]) => s + e.custo, 0);
   const entradas = lancamentos.filter((l) => l.tipo === "ENTRADA").reduce((s, l) => s + l.valorCent, 0);
-  const saidas = lancamentos.filter((l) => l.tipo === "SAIDA").reduce((s, l) => s + l.valorCent, 0);
+  const saidas = lancamentos.filter((l) => l.tipo === "SAIDA").reduce((s, l) => s + l.valorCent, 0) + custoEquipe;
 
   return (
     <div className="space-y-4">
       <div className="grid grid-cols-3 gap-2 sm:gap-3">
         <Indicador compacto rotulo={t("Entradas")} valor={dinheiro(entradas)} tom="bom" />
-        <Indicador compacto rotulo={t("Saídas")} valor={dinheiro(saidas)} tom="ruim" />
-        <Indicador compacto rotulo={t("Saldo")} valor={dinheiro(entradas - saidas)} tom={entradas - saidas < 0 ? "ruim" : "bom"} detalhe={t("Sem contar horas da equipe")} />
+        <Indicador compacto rotulo={t("Saídas")} valor={dinheiro(saidas)} tom="ruim" detalhe={custoEquipe > 0 ? t("com {valor} da equipe", { valor: dinheiro(custoEquipe) }) : undefined} />
+        <Indicador compacto rotulo={t("Saldo")} valor={dinheiro(entradas - saidas)} tom={entradas - saidas < 0 ? "ruim" : "bom"} />
       </div>
+      {equipe.length > 0 && (
+        <div className="cartao">
+          <div className="mb-1 flex flex-wrap items-center justify-between gap-2">
+            <h2>{t("Mão de obra da equipe (ponto)")}</h2>
+            <span className="font-semibold tabular-nums text-red-700">− {dinheiro(custoEquipe)}</span>
+          </div>
+          <p className="mb-2 text-xs text-stone-500">
+            {t("Entra sozinho no custo da obra quando o funcionário abre e fecha o ponto (horas × valor da hora ou diária). Não lance o pagamento desses funcionários de novo como despesa, senão o custo fica em dobro.")}
+          </p>
+          <ul className="divide-y divide-stone-100 text-sm">
+            {equipe.map(([id, e]) => (
+              <li key={id} className="flex items-center justify-between gap-3 py-2">
+                <span className="min-w-0">
+                  <span className="block font-medium">{e.nome}</span>
+                  <span className="block text-xs text-stone-500">{t("{h} em {n} dia(s) · último {data}", { h: horas(e.ms), n: e.dias.size, data: data(e.ultimo) })}</span>
+                  {e.custo === 0 && (
+                    <Link href={`/funcionarios/${id}`} className="block text-xs font-semibold text-amber-800 underline">{t("Sem valor da hora/diária no cadastro: o custo fica $0. Corrigir")}</Link>
+                  )}
+                </span>
+                <span className="whitespace-nowrap font-medium tabular-nums text-red-700">− {dinheiro(e.custo)}</span>
+              </li>
+            ))}
+          </ul>
+          <Link href={`/obras/${obraId}?aba=equipe`} className="link mt-1 inline-block text-sm">{t("Ver as horas dia a dia")}</Link>
+        </div>
+      )}
       <div className="cartao">
         {lancamentos.length === 0 ? (
           <Vazio>{t("Nenhum lançamento ainda. Use “Lançar Despesa” ou “Pagamento do cliente”.")}</Vazio>
