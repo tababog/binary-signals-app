@@ -165,3 +165,4 @@ Pasta `reels-953/`. Nenhum agendado ainda.
 - Sex 18/12 18h ET: TESTE (trial) banheiro e cozinha PUBLICADO (confirmado): https://www.instagram.com/reel/DhG4mW4hlTQ/
 - Sáb 19/12 12h ET: fechamento Beaver NÃO publicado (o dia já tinha um Reel às 8h52 ET, DhIeaF6gxrx, e o Terreno 17 marcado para 16h por outra conversa; regra de 1 Reel por dia). REMARCADO para sábado 26/12 12h ET (trig_01WVcSHkmhz5qT9UKU1ct7tQ).
 - Dom 20/12 12h ET: soprador (5 sites) NÃO publicado (o dia já tinha um Reel às 8h55 ET, cabana de Tioga, DhLDc-qIMrH; regra de 1 Reel por dia). Aprovado, no estoque, aguardando o Alessandro escolher o dia. Quando sair, vai também para o Facebook.
+- Seg 21/12: Instagram DESCONECTADO do Windsor (motivo: senha alterada). NÃO saíram a fachada de Elmira (12h ET) nem o TESTE soprador espalhada (18h ET). Os dois seguem aprovados, no estoque. Nada publica até o Alessandro reconectar (link enviado no chat em 21/12).
