@@ -31,7 +31,7 @@ export default async function EditarOrcamento({ params }: { params: { id: string
         </Formulario>
       </div>
       <form action={excluirOrcamento.bind(null, orc.id)} className="mt-6">
-        <BotaoEnviar className="botao-perigo" confirmar={t("Excluir este orçamento e as duas opções?")}>{t("Excluir orçamento")}</BotaoEnviar>
+        <BotaoEnviar className="botao-perigo" confirmar={t("Excluir este orçamento e as opções dele?")}>{t("Excluir orçamento")}</BotaoEnviar>
       </form>
     </>
   );

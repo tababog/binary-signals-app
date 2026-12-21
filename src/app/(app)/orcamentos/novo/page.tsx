@@ -24,7 +24,7 @@ export default async function NovoOrcamento({ searchParams }: { searchParams: { 
       <Voltar href={visita ? `/visitas/${visita.id}` : "/orcamentos"} rotulo={visita ? t("Visita") : t("Orçamentos")} />
       <Cabecalho
         titulo={t("Novo orçamento")}
-        subtitulo={t("Primeiro os dados do trabalho. Depois você monta as duas opções (Essential e Premium) com itens e preços.")}
+        subtitulo={t("Primeiro os dados do trabalho. Depois você monta o orçamento com itens e preço (e, se quiser, uma 2ª opção).")}
       />
       <div className="cartao max-w-3xl">
         <Formulario acao={criarOrcamento}>

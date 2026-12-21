@@ -15,12 +15,12 @@ const OBRIGADO: Record<string, string> = {
   FALAR: `Thank you! ${EMPRESA.sociosOu} will contact you soon.`,
 };
 
-function Botoes({ escolher }: { escolher: (acao: string) => void }) {
+function Botoes({ escolher, unica }: { escolher: (acao: string) => void; unica: boolean }) {
   const { pending } = useFormStatus();
   return (
     <div className="grid gap-2 sm:grid-cols-[2fr_1fr_1fr]">
       <button type="submit" disabled={pending} onClick={() => escolher("APROVAR")} className="rounded-xl bg-marca-600 px-3 py-3 text-base font-bold text-white hover:bg-marca-700 disabled:opacity-60">
-        {pending ? "Sending..." : "Approve selected option"}
+        {pending ? "Sending..." : unica ? "Approve this proposal" : "Approve selected option"}
       </button>
       <button type="submit" disabled={pending} onClick={() => escolher("RECUSAR")} className="rounded-xl border-2 border-red-300 bg-white px-3 py-3 font-bold text-red-700 disabled:opacity-60">
         Decline
@@ -35,7 +35,9 @@ function Botoes({ escolher }: { escolher: (acao: string) => void }) {
 /** Opções, assinatura na tela e os botões aprovar / recusar / falar da proposta para o cliente (inglês). */
 export function RespostaProposta({ token, opcoes, hoje, previa }: { token: string; opcoes: OpcaoProposta[]; hoje: string; previa: boolean }) {
   const [estado, despachar] = useFormState<EstadoResposta, FormData>(responderProposta.bind(null, token), undefined);
-  const [escolhida, setEscolhida] = useState<number | null>(null);
+  // Proposta com uma opção só: ela já vem escolhida e o cartão não mostra "Option 1"
+  const unica = opcoes.length === 1;
+  const [escolhida, setEscolhida] = useState<number | null>(unica ? opcoes[0].ordem : null);
   const [forma, setForma] = useState<string | null>(null);
   const opcaoEscolhida = opcoes.find((o) => o.ordem === escolhida);
   const [erro, setErro] = useState<string | null>(null);
@@ -109,7 +111,7 @@ export function RespostaProposta({ token, opcoes, hoje, previa }: { token: strin
             key={o.ordem}
             className={`flex cursor-pointer flex-col gap-2 rounded-2xl border-2 p-4 ${escolhida === o.ordem ? "border-marca-600 ring-4 ring-marca-100" : "border-stone-200"}`}
           >
-            <span className="text-xl font-bold text-logo">Option {i + 1} · {o.nome}</span>
+            <span className="text-xl font-bold text-logo">{unica ? o.nome : `Option ${i + 1} · ${o.nome}`}</span>
             {o.descricao && <span className="whitespace-pre-line text-sm">{o.descricao}</span>}
             {(o.escopo?.length ?? 0) > 0 && (
               <span className="block">
@@ -134,14 +136,14 @@ export function RespostaProposta({ token, opcoes, hoje, previa }: { token: strin
             )}
             {o.dias > 0 && <span className="text-sm text-stone-600">About {o.dias} working {o.dias === 1 ? "day" : "days"}</span>}
             <span className="mt-auto block border-t border-stone-200 pt-3">
-              <span className="block text-xs font-bold uppercase tracking-wide text-stone-500">Price for this option</span>
+              <span className="block text-xs font-bold uppercase tracking-wide text-stone-500">{unica ? "Total price" : "Price for this option"}</span>
               <span className="block text-3xl font-extrabold tabular-nums text-logo">{dolar(o.precoCent)}</span>
             </span>
             <span className="rounded-lg bg-stone-50 px-3 py-2 text-sm">
               <b>Payment:</b>{" "}
               {o.pagamentos.length === 1 ? FORMAS_PAGAMENTO_PROPOSTA[o.pagamentos[0]].texto : `your choice of ${o.pagamentos.map((f) => FORMAS_PAGAMENTO_PROPOSTA[f].nome).join(" or ")}`}
             </span>
-            <span className="flex items-center gap-2 pt-1 font-bold text-logo">
+            <span className={unica ? "hidden" : "flex items-center gap-2 pt-1 font-bold text-logo"}>
               <input
                 type="radio"
                 name="opcao"
@@ -213,7 +215,7 @@ export function RespostaProposta({ token, opcoes, hoje, previa }: { token: strin
         </label>
         <label className="text-sm font-semibold" htmlFor="mensagem">Message for us (optional)</label>
         <textarea id="mensagem" name="mensagem" rows={2} className="w-full rounded-lg border border-stone-300 bg-white p-3 text-base" placeholder="Questions, best time to call..." />
-        <Botoes escolher={(a) => { if (acao.current) acao.current.value = a; }} />
+        <Botoes unica={unica} escolher={(a) => { if (acao.current) acao.current.value = a; }} />
         {(erro || estado?.erro) && <p className="rounded-lg bg-red-50 p-3 text-sm font-semibold text-red-800">{erro ?? estado?.erro}</p>}
       </div>
     </form>

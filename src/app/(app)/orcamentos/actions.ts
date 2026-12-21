@@ -8,7 +8,7 @@ import { exigirAdmin } from "@/lib/auth";
 import { paraCentavos, texto } from "@/lib/format";
 import { CATEGORIAS_DESPESA, CONDADOS_CT, PREFIXO_PERSONALIZADO, SUBSERVICOS, TIPOS_SERVICO, UNIDADES, descreverServicos, descreverSubservicos, nomesServicos, todosServicos } from "@/lib/constantes";
 import { rateioCustosFixos } from "@/lib/custos-fixos";
-import { OPCOES_PADRAO, STATUS_ORCAMENTO, referenciaHistorico } from "@/lib/orcamento";
+import { MAX_OPCOES, OPCAO_PRINCIPAL, SEGUNDA_OPCAO, STATUS_ORCAMENTO, referenciaHistorico } from "@/lib/orcamento";
 import { gerarEscopo, gerarPerguntas, limparLinhasEscopo, precosDeMaterial, sugerirOrcamento, type DadosPrecificacao } from "@/lib/precificacao-ia";
 import { dinheiro } from "@/lib/format";
 import type { EstadoForm } from "@/components/Formulario";
@@ -71,7 +71,8 @@ export async function criarOrcamento(_e: EstadoForm, form: FormData): Promise<Es
       ...lido.dados,
       clienteId,
       visitaId,
-      opcoes: { create: OPCOES_PADRAO.map((nome, ordem) => ({ nome, ordem })) },
+      // Começa com uma opção; a segunda é opcional ("Adicionar 2ª opção")
+      opcoes: { create: [{ nome: OPCAO_PRINCIPAL, ordem: 0 }] },
     },
   });
   revalidatePath("/orcamentos");
@@ -246,23 +247,25 @@ export async function salvarRespostas(id: string, _e: EstadoForm, form: FormData
   return { ok: getT()("Respostas salvas.") };
 }
 
-/** Pesquisa o mercado e troca os itens das duas opções pela sugestão da IA. */
+/** Pesquisa o mercado e troca os itens das opções (uma ou duas) pela sugestão da IA. */
 export async function sugerirOpcoes(id: string, _e: EstadoForm): Promise<EstadoForm> {
   await exigirAdmin();
   const t = getT();
   try {
-    const s = await sugerirOrcamento(await dadosParaIA(id));
-    if (!s) return { erro: t("A IA não está ligada: falta a chave ANTHROPIC_API_KEY na Vercel.") };
     const opcoes = await db.opcaoOrcamento.findMany({ where: { orcamentoId: id }, orderBy: { ordem: "asc" } });
+    const quantidade = Math.max(1, Math.min(MAX_OPCOES, opcoes.length));
+    const s = await sugerirOrcamento(await dadosParaIA(id), quantidade);
+    if (!s) return { erro: t("A IA não está ligada: falta a chave ANTHROPIC_API_KEY na Vercel.") };
     await db.$transaction([
       db.orcamento.update({ where: { id }, data: { mercado: JSON.stringify(s.mercado) } }),
-      ...opcoes.slice(0, 2).flatMap((o, i) => [
+      ...opcoes.slice(0, quantidade).flatMap((o, i) => [
         // Troca só os itens que a IA tinha sugerido; a mão de obra e o que o Alessandro lançou ficam
         db.itemOpcao.deleteMany({ where: { opcaoId: o.id, fonte: { in: ["Sugestão da IA", "AI suggestion", "Sugerencia de la IA"] } } }),
         db.opcaoOrcamento.update({
           where: { id: o.id },
           data: {
-            nome: s.opcoes[i].nome || o.nome,
+            // Com uma opção só, o nome que você deu fica
+            nome: quantidade === 1 ? o.nome : s.opcoes[i].nome || o.nome,
             descricao: s.opcoes[i].descricao,
             diasPrevistos: s.opcoes[i].diasPrevistos,
             precoCent: 0,
@@ -278,7 +281,7 @@ export async function sugerirOpcoes(id: string, _e: EstadoForm): Promise<EstadoF
     return { erro: t((e as Error).message) };
   }
   atualizar(id);
-  return { ok: t("Pronto: mercado pesquisado, sugestão de preço e material das duas opções. Agora coloque a mão de obra.") };
+  return { ok: t("Pronto: mercado pesquisado, sugestão de preço e material. Agora coloque a mão de obra.") };
 }
 
 /** Busca na Home Depot e na Lowe's o preço da lista de material digitada e lança como itens de material. */
@@ -328,7 +331,7 @@ export async function precificarMaterial(opcaoId: string, _e: EstadoForm, form: 
 /**
  * Cria o link da proposta para o cliente (etapa 8): guarda uma cópia do orçamento em inglês, com as formas de
  * pagamento que cada opção oferece (formasDaOpcao).
- * As duas opções precisam ter o preço final definido (a sugestão de mercado não vai para o cliente sem decisão).
+ * Cada opção precisa ter o preço final definido (a sugestão de mercado não vai para o cliente sem decisão).
  */
 export async function criarProposta(orcamentoId: string, _e: EstadoForm): Promise<EstadoForm> {
   await exigirAdmin();
@@ -339,8 +342,8 @@ export async function criarProposta(orcamentoId: string, _e: EstadoForm): Promis
   });
   if (!orc) return { erro: t("Orçamento não encontrado.") };
   if (orc.opcoes.length === 0) return { erro: t("O orçamento ainda não tem opções.") };
-  if (orc.opcoes.some((o) => o.precoCent <= 0)) return { erro: t("Defina o preço final das duas opções antes de enviar para o cliente.") };
-  if (orc.opcoes.some((o) => !o.escopo?.trim())) return { erro: t("Escreva o escopo do trabalho das duas opções antes de enviar para o cliente.") };
+  if (orc.opcoes.some((o) => o.precoCent <= 0)) return { erro: t("Defina o preço final antes de enviar para o cliente.") };
+  if (orc.opcoes.some((o) => !o.escopo?.trim())) return { erro: t("Escreva o escopo do trabalho antes de enviar para o cliente.") };
 
   const conteudo = await montarConteudo(orc);
   await db.proposta.create({ data: { orcamentoId, token: novoToken(), conteudo: JSON.stringify(conteudo) } });
@@ -376,4 +379,24 @@ export async function escreverEscopo(opcaoId: string, _e: EstadoForm): Promise<E
   }
   atualizar(opcao.orcamentoId);
   return { ok: t("Escopo escrito. Confira, corrija se precisar e salve a opção.") };
+}
+
+/** Segunda opção (opcional) para o cliente escolher, ex.: Premium. */
+export async function adicionarSegundaOpcao(orcamentoId: string) {
+  await exigirAdmin();
+  const opcoes = await db.opcaoOrcamento.findMany({ where: { orcamentoId }, orderBy: { ordem: "asc" } });
+  if (opcoes.length >= MAX_OPCOES) return;
+  await db.opcaoOrcamento.create({ data: { orcamentoId, nome: SEGUNDA_OPCAO, ordem: (opcoes.at(-1)?.ordem ?? -1) + 1 } });
+  atualizar(orcamentoId);
+}
+
+/** Tira uma opção do orçamento (só quando há mais de uma; a primeira nunca fica sozinha sem opção). */
+export async function removerOpcao(opcaoId: string) {
+  await exigirAdmin();
+  const opcao = await db.opcaoOrcamento.findUnique({ where: { id: opcaoId } });
+  if (!opcao) return;
+  const total = await db.opcaoOrcamento.count({ where: { orcamentoId: opcao.orcamentoId } });
+  if (total <= 1) return;
+  await db.opcaoOrcamento.delete({ where: { id: opcaoId } });
+  atualizar(opcao.orcamentoId);
 }

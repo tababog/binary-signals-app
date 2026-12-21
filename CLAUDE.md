@@ -16,8 +16,8 @@ Conversa com o usuário em português; telas internas em português.
    + a parte da obra nos custos fixos da empresa (rateio, etapa 10).
    Categorias definidas em `CATEGORIAS_DESPESA` (`src/lib/constantes.ts`); nenhum custo pode ficar de fora do preço.
    Toda tela, relatório ou orçamento deve mostrar o multiplicador (preço ÷ custo) e alertar quando ficar abaixo de 2x.
-3. **Todo orçamento tem duas opções** para o cliente (por exemplo, Essencial e Premium), cada uma com itens,
-   materiais, mão de obra, custo, preço e multiplicador.
+3. **O orçamento tem uma opção; a segunda é opcional** (alterado pelo Alessandro em 21/12/2026: "Adicionar 2ª opção",
+   ex.: Premium). Cada opção tem itens, materiais, mão de obra, custo, preço e multiplicador.
 4. **Banco de preços histórico.** Cada trabalho concluído (e cada trabalho antigo que o Alessandro informar) vira
    referência: tipo de serviço, cidade/região, quantidades (sq ft, unidades, ft lineares), custo de material,
    horas, preço cobrado e lucro real. Ao precificar, usar primeiro esse histórico, depois o mercado.
