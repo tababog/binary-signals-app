@@ -25,7 +25,7 @@ export default async function Visitas() {
           {proximas.length === 0 ? (
             <Vazio>{t("Nenhuma visita agendada.")}</Vazio>
           ) : (
-            <ul className="divide-y divide-stone-100">{proximas.map((v) => <ItemVisita key={v.id} v={v} agora={agora} />)}</ul>
+            <ul className="divide-y divide-stone-100">{proximas.map((v) => <ItemVisita key={v.id} v={v} agora={agora} excluir />)}</ul>
           )}
         </div>
         <div className="cartao">
@@ -33,7 +33,7 @@ export default async function Visitas() {
           {anteriores.length === 0 ? (
             <Vazio>{t("Nenhuma ainda.")}</Vazio>
           ) : (
-            <ul className="divide-y divide-stone-100">{anteriores.map((v) => <ItemVisita key={v.id} v={v} agora={agora} />)}</ul>
+            <ul className="divide-y divide-stone-100">{anteriores.map((v) => <ItemVisita key={v.id} v={v} agora={agora} excluir />)}</ul>
           )}
         </div>
       </div>

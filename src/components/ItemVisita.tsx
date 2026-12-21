@@ -4,6 +4,8 @@ import { LembreteVisita } from "./LembreteVisita";
 import { MensagemCliente } from "./MensagemCliente";
 import { descreverServicos } from "@/lib/constantes";
 import { getT } from "@/i18n/servidor";
+import { BotaoEnviar } from "./BotaoEnviar";
+import { excluirVisita } from "@/app/(app)/visitas/actions";
 
 type Visita = {
   id: string;
@@ -19,7 +21,7 @@ type Visita = {
 };
 
 /** Uma visita na lista: cliente, hora, serviço, e atalhos para o mapa e o telefone. */
-export function ItemVisita({ v, agora }: { v: Visita; agora: Date }) {
+export function ItemVisita({ v, agora, excluir }: { v: Visita; agora: Date; /** Mostra o botão Excluir (lista de visitas). */ excluir?: boolean }) {
   const t = getT();
   const atrasada = v.status === "AGENDADA" && v.dataHora < agora;
   const dia = data(v.dataHora);
@@ -59,6 +61,13 @@ export function ItemVisita({ v, agora }: { v: Visita; agora: Date }) {
           <a className="botao-secundario px-2 py-1" href={`tel:${v.cliente.telefone.replace(/[^\d+]/g, "")}`}>{t("Ligar")}</a>
         )}
         {(v.cliente.telefone || v.cliente.email) && <MensagemCliente nome={v.cliente.nome} telefone={v.cliente.telefone} email={v.cliente.email ?? null} />}
+        {excluir && (
+          <form action={excluirVisita.bind(null, v.id)}>
+            <BotaoEnviar className="botao-secundario px-2 py-1 text-red-700" confirmar={t("Excluir a visita de {cliente} em {data}? Os lembretes na agenda também saem.", { cliente: v.cliente.nome, data: dataHora(v.dataHora) })}>
+              {t("Excluir")}
+            </BotaoEnviar>
+          </form>
+        )}
       </div>
       {v.status === "AGENDADA" && !atrasada && <LembreteVisita v={v} compacto />}
     </li>
