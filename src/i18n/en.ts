@@ -997,5 +997,11 @@ const en: Record<string, string> = {
   "Primeiro os dados do trabalho. Depois você monta o orçamento com itens e preço (e, se quiser, uma 2ª opção).": "First the job details. Then you build the estimate with items and price (and, if you want, a 2nd option).",
   "Excluir este orçamento e as opções dele?": "Delete this estimate and its options?",
   "A IA não devolveu as opções. Tente de novo.": "The AI didn't return the options. Try again.",
+  "com {valor} da equipe": "incl. {valor} crew",
+  "Mão de obra da equipe (ponto)": "Crew labor (time clock)",
+  "Entra sozinho no custo da obra quando o funcionário abre e fecha o ponto (horas × valor da hora ou diária). Não lance o pagamento desses funcionários de novo como despesa, senão o custo fica em dobro.": "Added to the job cost automatically when the employee clocks in and out (hours × hourly or daily rate). Don't enter these employees' pay again as an expense, or the cost doubles.",
+  "{h} em {n} dia(s) · último {data}": "{h} over {n} day(s) · last {data}",
+  "Sem valor da hora/diária no cadastro: o custo fica $0. Corrigir": "No hourly/daily rate on file: the cost is $0. Fix it",
+  "Ver as horas dia a dia": "See hours day by day",
 };
 export default en;

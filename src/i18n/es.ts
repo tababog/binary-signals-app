@@ -997,5 +997,11 @@ const es: Record<string, string> = {
   "Primeiro os dados do trabalho. Depois você monta o orçamento com itens e preço (e, se quiser, uma 2ª opção).": "Primero los datos del trabajo. Después arma el presupuesto con ítems y precio (y, si quiere, una 2ª opción).",
   "Excluir este orçamento e as opções dele?": "¿Eliminar este presupuesto y sus opciones?",
   "A IA não devolveu as opções. Tente de novo.": "La IA no devolvió las opciones. Intente de nuevo.",
+  "com {valor} da equipe": "con {valor} del equipo",
+  "Mão de obra da equipe (ponto)": "Mano de obra del equipo (horario)",
+  "Entra sozinho no custo da obra quando o funcionário abre e fecha o ponto (horas × valor da hora ou diária). Não lance o pagamento desses funcionários de novo como despesa, senão o custo fica em dobro.": "Entra solo en el costo de la obra cuando el empleado marca entrada y salida (horas × valor por hora o diaria). No registre el pago de estos empleados otra vez como gasto, o el costo queda doble.",
+  "{h} em {n} dia(s) · último {data}": "{h} en {n} día(s) · último {data}",
+  "Sem valor da hora/diária no cadastro: o custo fica $0. Corrigir": "Sin valor por hora/diaria en el registro: el costo queda $0. Corregir",
+  "Ver as horas dia a dia": "Ver las horas día a día",
 };
 export default es;
