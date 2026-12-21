@@ -1007,5 +1007,18 @@ const en: Record<string, string> = {
   "📄 Baixar o contrato assinado (PDF)": "📄 Download the signed contract (PDF)",
   "Esperando o cliente assinar o contrato (aparece para ele logo depois de aprovar).": "Waiting for the client to sign the contract (shown to them right after approving).",
   "Contrato assinado": "Contract signed",
+  "Pronto! Mandei um aviso de teste para este celular.": "Done! I sent a test notification to this phone.",
+  "Não consegui ligar os avisos ({motivo}).": "I couldn't turn on notifications ({motivo}).",
+  "🔔 Avisos no celular": "🔔 Phone notifications",
+  "Receba um aviso quando o cliente aprovar ou recusar a proposta, pedir para conversar ou assinar o contrato.": "Get a notification when a client approves or declines a proposal, asks to talk or signs the contract.",
+  "Ligados neste celular": "On for this phone",
+  "Testar": "Test",
+  "Aviso de teste enviado.": "Test notification sent.",
+  "Desligar": "Turn off",
+  "Ligando...": "Turning on...",
+  "Ativar avisos neste celular": "Turn on notifications on this phone",
+  "No iPhone, os avisos só funcionam com o app instalado: toque em Compartilhar → \"Adicionar à Tela de Início\", abra o app pelo ícone e volte aqui.": "On iPhone, notifications only work with the app installed: tap Share → \"Add to Home Screen\", open the app from the icon and come back here.",
+  "Os avisos estão bloqueados para este app. Libere nas configurações do celular (Notificações) e abra o app de novo.": "Notifications are blocked for this app. Allow them in the phone settings (Notifications) and open the app again.",
+  "Este navegador não recebe avisos. Use o app instalado no celular (Chrome no Android, ou o ícone na tela inicial do iPhone).": "This browser doesn't receive notifications. Use the app installed on the phone (Chrome on Android, or the home screen icon on iPhone).",
 };
 export default en;

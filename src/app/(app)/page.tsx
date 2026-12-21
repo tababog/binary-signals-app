@@ -1,3 +1,4 @@
+import { AtivarAvisos } from "@/components/AtivarAvisos";
 import { FORMAS_PAGAMENTO_PROPOSTA, lerConteudo, RESPOSTAS_PROPOSTA, type FormaPagamentoProposta } from "@/lib/proposta";
 import { marcarRespostaVista } from "./orcamentos/actions";
 import Link from "next/link";
@@ -172,6 +173,7 @@ export default async function Painel() {
               </Formulario>
             </details>
           </div>
+          <AtivarAvisos />
           {extrasPorObra.length > 0 && (
             <div className="cartao border-amber-200 bg-amber-50">
               <h2 className="mb-2">{t("➕ Extras para receber ({valor})", { valor: dinheiro(extrasPorObra.reduce((s, x) => s + x.total, 0)) })}</h2>

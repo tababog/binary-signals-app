@@ -4,6 +4,25 @@ import { headers } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { db } from "@/lib/db";
 import { lerConteudo, substituida, vencida } from "@/lib/proposta";
+import { avisarAdmins } from "@/lib/avisos";
+
+const usd = (c: number) => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: c % 100 ? 2 : 0 }).format(c / 100);
+
+/** Aviso no celular dos administradores quando o cliente responde (regra: ninguém precisa ficar olhando o app). */
+async function avisarResposta(tipo: "APROVADA" | "RECUSADA" | "FALAR" | "ASSINADO", conteudo: string, orcamentoId: string, ordem: number | null, mensagem: string | null) {
+  const c = lerConteudo(conteudo);
+  const op = c.opcoes.find((o) => o.ordem === ordem);
+  const valor = op ? usd(op.precoCent) : "";
+  const recado = mensagem ? ` · "${mensagem.slice(0, 120)}"` : "";
+  const textos = {
+    APROVADA: { pt: [`✅ ${c.cliente} aprovou a proposta`, `${op?.nome ?? ""} ${valor}${recado}`], en: [`✅ ${c.cliente} approved the proposal`, `${op?.nome ?? ""} ${valor}${recado}`], es: [`✅ ${c.cliente} aprobó la propuesta`, `${op?.nome ?? ""} ${valor}${recado}`] },
+    RECUSADA: { pt: [`❌ ${c.cliente} recusou a proposta`, `${c.projeto}${recado}`], en: [`❌ ${c.cliente} declined the proposal`, `${c.projeto}${recado}`], es: [`❌ ${c.cliente} rechazó la propuesta`, `${c.projeto}${recado}`] },
+    FALAR: { pt: [`💬 ${c.cliente} quer conversar`, `${c.projeto}${recado}`], en: [`💬 ${c.cliente} wants to talk`, `${c.projeto}${recado}`], es: [`💬 ${c.cliente} quiere conversar`, `${c.projeto}${recado}`] },
+    ASSINADO: { pt: [`✍ ${c.cliente} assinou o contrato`, `${op?.nome ?? ""} ${valor}`], en: [`✍ ${c.cliente} signed the contract`, `${op?.nome ?? ""} ${valor}`], es: [`✍ ${c.cliente} firmó el contrato`, `${op?.nome ?? ""} ${valor}`] },
+  }[tipo];
+  const par = (k: "pt" | "en" | "es") => ({ titulo: textos[k][0], corpo: textos[k][1].trim() });
+  await avisarAdmins({ pt: par("pt"), en: par("en"), es: par("es"), url: `/orcamentos/${orcamentoId}` });
+}
 
 export type EstadoResposta = { erro?: string; ok?: string } | undefined;
 
@@ -53,6 +72,7 @@ export async function responderProposta(token: string, _: EstadoResposta, form: 
       ...(proposta.orcamento.visitaId ? [db.visita.update({ where: { id: proposta.orcamento.visitaId }, data: { resultado: "FECHOU" } })] : []),
     ]);
     revalidatePath(`/p/${token}`);
+    await avisarResposta("APROVADA", proposta.conteudo, proposta.orcamentoId, ordem, registro.mensagem);
     return { ok: "APROVADA" };
   }
 
@@ -62,12 +82,14 @@ export async function responderProposta(token: string, _: EstadoResposta, form: 
       db.orcamento.update({ where: { id: proposta.orcamentoId }, data: { status: "RECUSADO" } }),
     ]);
     revalidatePath(`/p/${token}`);
+    await avisarResposta("RECUSADA", proposta.conteudo, proposta.orcamentoId, null, registro.mensagem);
     return { ok: "RECUSADA" };
   }
 
   if (acao === "FALAR") {
     await db.proposta.update({ where: { id: proposta.id }, data: { ...registro, resposta: "FALAR", nomeAssinatura: nome || null } });
     revalidatePath(`/p/${token}`);
+    await avisarResposta("FALAR", proposta.conteudo, proposta.orcamentoId, null, registro.mensagem);
     return { ok: "FALAR" };
   }
 
@@ -100,5 +122,6 @@ export async function assinarContrato(token: string, _: EstadoResposta, form: Fo
   });
   revalidatePath(`/p/${token}`);
   revalidatePath("/");
+  await avisarResposta("ASSINADO", proposta.conteudo, proposta.orcamentoId, proposta.opcaoOrdem, null);
   return { ok: "ASSINADO" };
 }

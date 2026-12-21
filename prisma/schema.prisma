@@ -39,11 +39,12 @@ model Usuario {
   conviteHash       String?
   conviteExpira     DateTime?
 
-  registros   RegistroPonto[]
-  lancamentos Lancamento[]
-  visitas     Visita[]
-  recibos     ReciboFuncionario[]
-  extras      ExtraObra[]
+  registros       RegistroPonto[]
+  lancamentos     Lancamento[]
+  visitas         Visita[]
+  recibos         ReciboFuncionario[]
+  extras          ExtraObra[]
+  inscricoesAviso InscricaoAviso[]
 
   @@index([conviteHash])
 }
@@ -448,4 +449,24 @@ model ReciboFuncionario {
   lancadoEm    DateTime?
 
   @@index([lancadoEm])
+}
+
+// Avisos no celular (notificação push) dos administradores: uma inscrição por aparelho/navegador.
+model InscricaoAviso {
+  id        String   @id @default(cuid())
+  usuarioId String
+  usuario   Usuario  @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  endpoint  String   @unique
+  p256dh    String
+  auth      String
+  navegador String?
+  criadoEm  DateTime @default(now())
+
+  @@index([usuarioId])
+}
+
+// Configurações guardadas pelo próprio app (ex.: as chaves VAPID dos avisos, geradas na primeira vez).
+model Configuracao {
+  chave String @id
+  valor String
 }
