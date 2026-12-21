@@ -250,7 +250,13 @@ Cite each number with its source name and URL. Be concise.`,
 }
 
 /** Passo 2: transforma a pesquisa em duas opções com itens de custo. */
-async function organizar(c: Anthropic, d: DadosPrecificacao, pesquisa: string, paginas: Map<string, string>) {
+async function organizar(c: Anthropic, d: DadosPrecificacao, pesquisa: string, paginas: Map<string, string>, quantidade: number) {
+  const opcoesTexto =
+    quantidade === 1
+      ? `This estimate has exactly ONE option for the client (good quality, the materials this job calls for), named "Standard".`
+      : `Every estimate has exactly two options
+for the client: first "Essential" (good quality, budget-conscious materials) and then "Premium" (upgraded materials and
+finishes).`;
   const r = await c.beta.messages.parse({
     model: MODELO,
     max_tokens: 16000,
@@ -258,9 +264,7 @@ async function organizar(c: Anthropic, d: DadosPrecificacao, pesquisa: string, p
     fallbacks: "default",
     thinking: { type: "adaptive" },
     output_config: { effort: "medium", format: betaZodOutputFormat(Sugestao) },
-    system: `You build job estimates for ${EMPRESA.nomeCompleto} (${EMPRESA.estado}). Every estimate has exactly two options
-for the client: first "Essential" (good quality, budget-conscious materials) and then "Premium" (upgraded materials and
-finishes). For each option list the MATERIAL cost ${EMPRESA.curto} will pay (not the selling price): every material with
+    system: `You build job estimates for ${EMPRESA.nomeCompleto} (${EMPRESA.estado}). ${opcoesTexto} For each option list the MATERIAL cost ${EMPRESA.curto} will pay (not the selling price): every material with
 realistic quantities and current Home Depot/Lowe's unit prices, plus material delivery, equipment rental,
 permits/inspections and dumpster/disposal when the job needs them. Do NOT include any labor, installation or
 subcontractor cost: the contractor adds labor himself. Do not add overhead or profit to the cost items.
@@ -317,14 +321,14 @@ function faixaEstreita(recomendadoUsd: number, minimoUsd: number, maximoUsd: num
  * Pesquisa o mercado e sugere as duas opções. Devolve null sem a chave da API;
  * lança um erro com mensagem em português se a API falhar.
  */
-export async function sugerirOrcamento(d: DadosPrecificacao): Promise<SugestaoPrecificacao | null> {
+export async function sugerirOrcamento(d: DadosPrecificacao, quantidade = 2): Promise<SugestaoPrecificacao | null> {
   const c = api();
   if (!c) return null;
   const hoje = new Date().toISOString().slice(0, 10);
   try {
     const { texto, paginas } = await pesquisar(c, d, hoje);
-    const s = await organizar(c, d, texto, paginas);
-    if (!s || s.opcoes.length < 2) throw new Error("A IA não devolveu as duas opções. Tente de novo.");
+    const s = await organizar(c, d, texto, paginas, quantidade);
+    if (!s || s.opcoes.length < quantidade) throw new Error("A IA não devolveu as opções. Tente de novo.");
     const urls = new Set(paginas.keys());
     return {
       mercado: {
@@ -340,7 +344,7 @@ export async function sugerirOrcamento(d: DadosPrecificacao): Promise<SugestaoPr
         // Só fontes que a busca realmente abriu
         fontes: s.mercado.fontes.filter((f) => urls.has(f.url)).slice(0, 8),
       },
-      opcoes: s.opcoes.slice(0, 2).map((o) => ({
+      opcoes: s.opcoes.slice(0, quantidade).map((o) => ({
         nome: o.nome,
         descricao: o.descricao,
         diasPrevistos: Math.max(0, Math.round(o.dias_previstos)),

@@ -109,15 +109,18 @@ export async function montarConteudo(
 }
 
 /** Mensagem que acompanha o link (sempre em inglês, regra 9). */
-export function mensagemProposta(nomeCliente: string, link: string) {
+export function mensagemProposta(nomeCliente: string, link: string, quantidadeOpcoes = 2) {
+  const duas = quantidadeOpcoes > 1;
   const primeiro = nomeCliente.trim().split(/\s+/)[0] ?? "";
   return [
     `Hi ${primeiro},`,
     "",
-    `Thank you for the opportunity to quote your project. Here is your proposal from ${EMPRESA.marca}, with ${EMPRESA.temPortfolio ? "our portfolio and " : ""}two options for you to choose from:`,
+    `Thank you for the opportunity to quote your project. Here is your proposal from ${EMPRESA.marca}, with ${EMPRESA.temPortfolio ? "our portfolio and " : ""}${duas ? "two options for you to choose from" : "the scope and price of the work"}:`,
     link,
     "",
-    "You can approve the option you prefer and sign right on the page, or let us know if you would like to talk.",
+    duas
+      ? "You can approve the option you prefer and sign right on the page, or let us know if you would like to talk."
+      : "You can approve the proposal and sign right on the page, or let us know if you would like to talk.",
     "",
     "Best regards,",
     EMPRESA.sociosE,

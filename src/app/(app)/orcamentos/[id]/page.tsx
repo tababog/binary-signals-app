@@ -7,7 +7,7 @@ import { exigirAdmin } from "@/lib/auth";
 import { centavosParaCampo, data, dinheiro } from "@/lib/format";
 import { CATEGORIAS_DESPESA, UNIDADES, descreverServicos, nomeCategoria } from "@/lib/constantes";
 import { rateioCustosFixos } from "@/lib/custos-fixos";
-import { STATUS_ORCAMENTO, calcularOpcao, lerMercado, referenciaHistorico, type CalculoOpcao } from "@/lib/orcamento";
+import { MAX_OPCOES, STATUS_ORCAMENTO, calcularOpcao, lerMercado, referenciaHistorico, type CalculoOpcao } from "@/lib/orcamento";
 import { META_MULTIPLICADOR } from "@/lib/precos";
 import { iaDisponivel } from "@/lib/precificacao-ia";
 import { Cabecalho, Campo, Voltar } from "@/components/ui";
@@ -26,6 +26,8 @@ import {
   salvarRespostas,
   sugerirOpcoes,
   criarProposta,
+  adicionarSegundaOpcao,
+  removerOpcao,
   escreverEscopo,
 } from "../actions";
 import { getT, type T } from "@/i18n/servidor";
@@ -105,7 +107,8 @@ export default async function Orcamento({ params }: { params: { id: string } }) 
         </div>
       </div>
 
-      {/* Comparação rápida das duas opções */}
+      {/* Comparação rápida das opções (só quando há duas) */}
+      {orc.opcoes.length > 1 && (
       <div className="mb-4 grid grid-cols-2 gap-3">
         {orc.opcoes.map((o, i) => (
           <a key={o.id} href={`#opcao-${o.id}`} className="cartao block">
@@ -119,6 +122,7 @@ export default async function Orcamento({ params }: { params: { id: string } }) 
           </a>
         ))}
       </div>
+      )}
 
       <PropostaCliente
         t={t}
@@ -179,9 +183,9 @@ export default async function Orcamento({ params }: { params: { id: string } }) 
                 )}
               </div>
               <div>
-                <h3 className="text-sm font-semibold">{t("2. Pesquisar o mercado e sugerir as duas opções")}</h3>
+                <h3 className="text-sm font-semibold">{t("2. Pesquisar o mercado e sugerir o preço e o material")}</h3>
                 <p className="mb-2 text-xs text-stone-500">
-                  {t("Busca Thumbtack, Angi/HomeAdvisor, HomeGuide, Homewyse e Home Depot/Lowe's para {cidade}: dá o preço que se cobra na região por cada opção (valor exato e faixa estreita) e lança o material de Essential e Premium, com as fontes. A mão de obra você coloca. Leva 1 a 2 minutos.", { cidade: orc.cidade || "Connecticut" })}
+                  {t("Busca Thumbtack, Angi/HomeAdvisor, HomeGuide, Homewyse e Home Depot/Lowe's para {cidade}: dá o preço que se cobra na região (valor exato e faixa estreita) e lança o material de cada opção, com as fontes. A mão de obra você coloca. Leva 1 a 2 minutos.", { cidade: orc.cidade || "Connecticut" })}
                 </p>
                 <Formulario acao={sugerirOpcoes.bind(null, orc.id)} className="space-y-2">
                   <BotaoEnviar
@@ -199,9 +203,15 @@ export default async function Orcamento({ params }: { params: { id: string } }) 
 
       <div className="grid gap-4 xl:grid-cols-2">
         {orc.opcoes.map((o, i) => (
-          <OpcaoCard key={o.id} t={t} opcao={o} calc={calculos[i]} numero={i + 1} outra={orc.opcoes[1 - i]} custoDia={custoDia} ia={ia} />
+          <OpcaoCard key={o.id} t={t} opcao={o} calc={calculos[i]} numero={i + 1} outra={orc.opcoes[1 - i]} custoDia={custoDia} ia={ia} removivel={orc.opcoes.length > 1} />
         ))}
       </div>
+      {orc.opcoes.length < MAX_OPCOES && (
+        <form action={adicionarSegundaOpcao.bind(null, orc.id)} className="mt-4">
+          <BotaoEnviar className="botao-secundario w-full">{t("+ Adicionar 2ª opção (ex.: Premium)")}</BotaoEnviar>
+          <p className="mt-1 text-center text-xs text-stone-500">{t("Opcional: para o cliente escolher entre duas opções.")}</p>
+        </form>
+      )}
     </>
   );
 }
@@ -273,12 +283,12 @@ function Referencias({
   );
 }
 
-function OpcaoCard({ t, opcao, calc, numero, outra, custoDia, ia }: { t: T; opcao: Opcao; calc: CalculoOpcao; numero: number; outra?: Opcao; custoDia: number; ia: boolean }) {
+function OpcaoCard({ t, opcao, calc, numero, outra, custoDia, ia, removivel }: { t: T; opcao: Opcao; calc: CalculoOpcao; numero: number; outra?: Opcao; custoDia: number; ia: boolean; removivel: boolean }) {
   const abaixo = calc.multiplicador !== null && calc.multiplicador < META_MULTIPLICADOR;
   return (
     <div id={`opcao-${opcao.id}`} className="cartao scroll-mt-20">
       <div className="mb-3 flex items-start justify-between gap-2">
-        <h2>{t("Opção {n}: {nome}", { n: numero, nome: opcao.nome })}</h2>
+        <h2>{removivel ? t("Opção {n}: {nome}", { n: numero, nome: opcao.nome }) : opcao.nome}</h2>
         <Multiplicador valor={calc.multiplicador} />
       </div>
 
@@ -432,6 +442,13 @@ function OpcaoCard({ t, opcao, calc, numero, outra, custoDia, ia }: { t: T; opca
           {t("⚠ Abaixo da meta 2x. Para chegar ao dobro, o preço seria {valor}.", { valor: dinheiro(calc.custoTotal * 2) })}
         </p>
       )}
+      {removivel && (
+        <form action={removerOpcao.bind(null, opcao.id)} className="mt-3 text-right">
+          <BotaoEnviar className="text-sm text-red-700 hover:underline" confirmar={t("Tirar a opção \"{nome}\" deste orçamento? Os itens dela são apagados.", { nome: opcao.nome })}>
+            {t("Remover esta opção")}
+          </BotaoEnviar>
+        </form>
+      )}
     </div>
   );
 }
@@ -475,7 +492,7 @@ function PropostaCliente({
     <div className="cartao mb-4">
       <h2 className="mb-1">{t("Proposta para o cliente")}</h2>
       <p className="mb-3 text-sm text-stone-600">
-        {t("O cliente recebe um link com o portfólio inteiro e, no final, as duas opções com assinatura e os botões aprovar, recusar ou conversar. Tudo em inglês.")}{" "}
+        {t("O cliente recebe um link com o portfólio inteiro e, no final, o orçamento com assinatura e os botões aprovar, recusar ou conversar. Tudo em inglês.")}{" "}
         <a href="/portfolio" className="link">{t("Ver portfólio")}</a>
       </p>
 
@@ -525,7 +542,7 @@ function PropostaCliente({
                 )}
                 {aberta && (
                   <div className="mt-3">
-                    <EnviarProposta link={link} mensagem={mensagemProposta(cliente.nome, link)} telefone={cliente.telefone} email={cliente.email} />
+                    <EnviarProposta link={link} mensagem={mensagemProposta(cliente.nome, link, c.opcoes.length)} telefone={cliente.telefone} email={cliente.email} />
                   </div>
                 )}
                 {i > 0 && !p.resposta && <p className="mt-1 text-xs text-stone-500">{t("Link antigo: substituído pelo novo, o cliente vê um aviso para usar o último link.")}</p>}
@@ -552,7 +569,7 @@ function PropostaCliente({
               </ul>
             )}
           </div>
-          {!prontas && <p className="text-sm text-amber-800">{t("Antes de enviar: escreva o escopo do trabalho e defina o preço final das duas opções.")}</p>}
+          {!prontas && <p className="text-sm text-amber-800">{t("Antes de enviar: escreva o escopo do trabalho e defina o preço final.")}</p>}
           <BotaoEnviar className={ultima ? "botao-secundario w-full" : "botao w-full"} aguardando={t("Preparando a proposta...")}>
             {ultima ? t("Criar novo link com o orçamento atual") : t("Criar link da proposta")}
           </BotaoEnviar>

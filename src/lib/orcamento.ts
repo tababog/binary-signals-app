@@ -9,8 +9,13 @@ export const STATUS_ORCAMENTO = {
   RECUSADO: "Recusado",
 } as const;
 
-/** Nomes padrão das duas opções (regra 3: todo orçamento tem duas opções). */
-export const OPCOES_PADRAO = ["Essential", "Premium"];
+/**
+ * Regra 3 (atualizada pelo Alessandro em 21/12/2026): o orçamento começa com uma opção; a segunda (ex.: Premium) é
+ * opcional, adicionada no próprio orçamento. Nome da opção única e da segunda opção.
+ */
+export const OPCAO_PRINCIPAL = "Standard";
+export const SEGUNDA_OPCAO = "Premium";
+export const MAX_OPCOES = 2;
 
 /** Arredonda o preço sugerido para cima, em dezenas de dólares (fica com cara de preço de proposta). */
 function arredondarPreco(centavos: number) {
