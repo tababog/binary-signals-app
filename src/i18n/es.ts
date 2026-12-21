@@ -1007,5 +1007,18 @@ const es: Record<string, string> = {
   "📄 Baixar o contrato assinado (PDF)": "📄 Descargar el contrato firmado (PDF)",
   "Esperando o cliente assinar o contrato (aparece para ele logo depois de aprovar).": "Esperando que el cliente firme el contrato (le aparece justo después de aprobar).",
   "Contrato assinado": "Contrato firmado",
+  "Pronto! Mandei um aviso de teste para este celular.": "¡Listo! Envié un aviso de prueba a este celular.",
+  "Não consegui ligar os avisos ({motivo}).": "No pude activar los avisos ({motivo}).",
+  "🔔 Avisos no celular": "🔔 Avisos en el celular",
+  "Receba um aviso quando o cliente aprovar ou recusar a proposta, pedir para conversar ou assinar o contrato.": "Reciba un aviso cuando el cliente apruebe o rechace la propuesta, pida conversar o firme el contrato.",
+  "Ligados neste celular": "Activados en este celular",
+  "Testar": "Probar",
+  "Aviso de teste enviado.": "Aviso de prueba enviado.",
+  "Desligar": "Desactivar",
+  "Ligando...": "Activando...",
+  "Ativar avisos neste celular": "Activar avisos en este celular",
+  "No iPhone, os avisos só funcionam com o app instalado: toque em Compartilhar → \"Adicionar à Tela de Início\", abra o app pelo ícone e volte aqui.": "En el iPhone, los avisos solo funcionan con la app instalada: toque Compartir → \"Agregar a inicio\", abra la app desde el ícono y vuelva aquí.",
+  "Os avisos estão bloqueados para este app. Libere nas configurações do celular (Notificações) e abra o app de novo.": "Los avisos están bloqueados para esta app. Permítalos en la configuración del celular (Notificaciones) y abra la app de nuevo.",
+  "Este navegador não recebe avisos. Use o app instalado no celular (Chrome no Android, ou o ícone na tela inicial do iPhone).": "Este navegador no recibe avisos. Use la app instalada en el celular (Chrome en Android, o el ícono de inicio en el iPhone).",
 };
 export default es;
