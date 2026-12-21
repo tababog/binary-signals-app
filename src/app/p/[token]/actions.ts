@@ -73,3 +73,32 @@ export async function responderProposta(token: string, _: EstadoResposta, form: 
 
   return { erro: "Please choose an answer." };
 }
+
+/** Depois de aprovar a proposta, o cliente assina o contrato na tela (nome, assinatura, data, IP e navegador). */
+export async function assinarContrato(token: string, _: EstadoResposta, form: FormData): Promise<EstadoResposta> {
+  const proposta = await db.proposta.findUnique({ where: { token } });
+  if (!proposta || proposta.resposta !== "APROVADA") return { erro: "This contract is not available." };
+  if (proposta.contratoAssinadoEm) return { erro: "This contract has already been signed." };
+  if (form.get("li") !== "on") return { erro: "Please confirm that you have read the contract." };
+  const nome = String(form.get("nome") ?? "").trim().slice(0, 120);
+  if (nome.length < 3) return { erro: "Please type your full name." };
+  const assinatura = String(form.get("assinatura") ?? "");
+  if (!assinatura.startsWith("data:image/png;base64,") || assinatura.length < 2000) return { erro: "Please sign in the box." };
+  if (assinatura.length > ASSINATURA_MAX) return { erro: "The signature is too large. Please clear it and sign again." };
+  const h = headers();
+  await db.proposta.update({
+    where: { id: proposta.id },
+    data: {
+      contratoAssinadoEm: new Date(),
+      contratoNome: nome,
+      contratoAssinatura: assinatura,
+      contratoIp: (h.get("x-forwarded-for") ?? h.get("x-real-ip") ?? "").split(",")[0].trim().slice(0, 64) || null,
+      contratoNavegador: (h.get("user-agent") ?? "").slice(0, 300) || null,
+      // Volta a aparecer no Painel do administrador
+      respostaVista: false,
+    },
+  });
+  revalidatePath(`/p/${token}`);
+  revalidatePath("/");
+  return { ok: "ASSINADO" };
+}

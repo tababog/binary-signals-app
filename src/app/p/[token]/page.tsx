@@ -6,6 +6,7 @@ import { usuarioAtual } from "@/lib/auth";
 import { getT } from "@/i18n/servidor";
 import { Portfolio, RodapeEmpresa } from "@/components/Portfolio";
 import { RespostaProposta } from "@/components/RespostaProposta";
+import { AssinarContrato } from "@/components/AssinarContrato";
 import { CLAUSULA_TRABALHO_EXTRA, FORMAS_PAGAMENTO_PROPOSTA, completarEscopo, VALIDADE_DIAS, lerConteudo, substituida, vencida, type FormaPagamentoProposta } from "@/lib/proposta";
 import { EMPRESA } from "@/lib/empresa";
 
@@ -61,13 +62,44 @@ export default async function PaginaProposta({ params }: { params: { token: stri
                 {proposta.formaPagamento && (
                   <p className="mt-2 text-sm">Payment: {FORMAS_PAGAMENTO_PROPOSTA[proposta.formaPagamento as FormaPagamentoProposta]?.texto}</p>
                 )}
-                <p className="mt-2 text-sm">We will contact you shortly with the contract and the start date.</p>
+                {!EMPRESA.temContrato && <p className="mt-2 text-sm">We will contact you shortly with the contract and the start date.</p>}
               </>
             ) : (
               <p className="font-semibold">Thank you for letting us know. You declined this proposal. If anything changes, we would be glad to help with your project.</p>
             )}
           </div>
-        ) : (
+        ) : null}
+        {proposta.resposta === "APROVADA" && escolhida && EMPRESA.temContrato && (
+          <div id="contract" className="mt-6 scroll-mt-4 rounded-2xl border-2 border-logo p-4">
+            <h3 className="text-xl font-bold text-logo">{proposta.contratoAssinadoEm ? "Your signed contract" : "Next step: sign your contract"}</h3>
+            {proposta.contratoAssinadoEm ? (
+              <>
+                <p className="mt-2 font-semibold text-emerald-800">
+                  Contract signed by {proposta.contratoNome} on {dataLonga(proposta.contratoAssinadoEm)}. Thank you! We will contact you to confirm the start date.
+                </p>
+                {proposta.contratoAssinatura && <img src={proposta.contratoAssinatura} alt="Contract signature" className="mt-3 h-20 rounded bg-white" />}
+                <a href={`/p/${params.token}/contrato`} target="_blank" className="mt-3 inline-block rounded-xl bg-logo px-4 py-3 font-bold text-white">Download your signed contract (PDF)</a>
+                <p className="mt-2 text-sm text-stone-600">Under Connecticut law you may cancel within three business days. The Notice of Cancellation is at the end of the contract.</p>
+              </>
+            ) : (
+              <>
+                <p className="mt-2 text-sm text-stone-700">
+                  This Home Improvement Contract follows the {escolhida.nome} option you approved. Please read it and sign below.
+                </p>
+                <ul className="my-3 space-y-1 rounded-xl bg-stone-50 p-3 text-sm">
+                  <li><b>Contract price:</b> {dolar(escolhida.precoCent)}</li>
+                  <li><b>Payment:</b> {FORMAS_PAGAMENTO_PROPOSTA[proposta.formaPagamento as FormaPagamentoProposta]?.texto ?? "As agreed"}</li>
+                  <li><b>Schedule:</b> start date to be confirmed in writing{escolhida.dias > 0 ? `; about ${escolhida.dias} working days of work` : ""}.</li>
+                  <li><b>Extra work:</b> changes to the scope are billed separately, as agreed in a written change order.</li>
+                  <li><b>Your right to cancel:</b> you may cancel within three business days after signing (Notice of Cancellation included).</li>
+                </ul>
+                <a href={`/p/${params.token}/contrato`} target="_blank" className="mb-4 inline-block rounded-xl border-2 border-logo px-4 py-3 font-bold text-logo">Read the full contract (PDF)</a>
+                <AssinarContrato token={params.token} nomeInicial={proposta.nomeAssinatura ?? c.cliente} hoje={dataLonga(new Date())} previa={previa} />
+              </>
+            )}
+          </div>
+        )}
+        {!fechada && (
           <>
             <ul className="mb-4 list-disc space-y-1 pl-5 text-sm text-stone-600">
               <li>

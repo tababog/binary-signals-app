@@ -362,30 +362,36 @@ model Orcamento {
 // sobre aquele texto e preço mesmo se o orçamento mudar depois.
 // resposta: null (sem resposta), "APROVADA", "RECUSADA" ou "FALAR" (quer conversar; ainda pode aprovar depois).
 model Proposta {
-  id             String    @id @default(cuid())
-  orcamentoId    String
-  orcamento      Orcamento @relation(fields: [orcamentoId], references: [id], onDelete: Cascade)
-  token          String    @unique
-  conteudo       String
+  id                 String    @id @default(cuid())
+  orcamentoId        String
+  orcamento          Orcamento @relation(fields: [orcamentoId], references: [id], onDelete: Cascade)
+  token              String    @unique
+  conteudo           String
   // Forma de pagamento escolhida pelo cliente ao aprovar: "METADE" (50/50) ou "TERCOS" (1/3 · 1/3 · 1/3);
   // as que cada opção oferece ficam em conteudo (src/lib/proposta.ts, formasDaOpcao)
-  formaPagamento String?
+  formaPagamento     String?
   // O cliente marcou que entendeu a cláusula de trabalho extra (mudança no escopo pode ser cobrada à parte)
-  aceitouExtras  Boolean   @default(false)
-  criadaEm       DateTime  @default(now())
+  aceitouExtras      Boolean   @default(false)
+  criadaEm           DateTime  @default(now())
   // Primeira vez que o cliente abriu o link (visitas dos administradores não contam)
-  vistaEm        DateTime?
-  resposta       String?
-  opcaoOrdem     Int?
-  nomeAssinatura String?
+  vistaEm            DateTime?
+  resposta           String?
+  opcaoOrdem         Int?
+  nomeAssinatura     String?
   // Assinatura desenhada na tela (PNG em data URL)
-  assinatura     String?
-  mensagem       String?
-  respondidaEm   DateTime?
-  ip             String?
-  navegador      String?
+  assinatura         String?
+  mensagem           String?
+  respondidaEm       DateTime?
+  ip                 String?
+  navegador          String?
   // O administrador já viu a resposta no Painel
-  respostaVista  Boolean   @default(false)
+  respostaVista      Boolean   @default(false)
+  // Contrato assinado na tela pelo cliente logo depois de aprovar a proposta (data, nome, assinatura, IP, navegador)
+  contratoAssinadoEm DateTime?
+  contratoNome       String?
+  contratoAssinatura String?
+  contratoIp         String?
+  contratoNavegador  String?
 
   @@index([orcamentoId])
 }

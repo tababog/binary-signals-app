@@ -21,6 +21,8 @@ export type DadosContrato = {
   pagamento: string;
   inicio: string;
   termino: string;
+  /** Contrato assinado na tela (proposta online): a assinatura vai no PDF e os campos ficam travados. */
+  assinaturaCliente?: { png: Uint8Array; nome: string; data: string; registro: string };
 };
 
 const LARGURA = 612;
@@ -106,10 +108,16 @@ class Escritor {
     f.setFontSize(tamanho);
     this.y -= altura + 6;
   }
-  /** Linha para assinar à mão, com o nome e a data em campos editáveis embaixo. */
-  assinatura(rotulo: string, nome: string, data: string) {
-    this.espaco(96);
+  /** Linha para assinar à mão, com o nome e a data em campos editáveis embaixo (ou a assinatura feita na tela). */
+  async assinatura(rotulo: string, nome: string, data: string, imagem?: Uint8Array, registro?: string) {
+    this.espaco(96 + (registro ? 14 : 0));
     this.y -= 30;
+    if (imagem) {
+      const img = await this.doc.embedPng(imagem);
+      const alt = 40;
+      const larg = Math.min(AREA * 0.6, (img.width / img.height) * alt);
+      this.pagina.drawImage(img, { x: MARGEM + 4, y: this.y + 1, width: larg, height: alt });
+    }
     const largNome = AREA * 0.6;
     this.pagina.drawLine({ start: { x: MARGEM, y: this.y }, end: { x: MARGEM + largNome, y: this.y }, thickness: 0.8 });
     this.y -= 2;
@@ -120,6 +128,7 @@ class Escritor {
     this.y = y0;
     this.campo("data_assinatura", data, { rotulo: "Date", largura: AREA - largNome - 16, x: MARGEM + largNome + 16, tamanho: 9 });
     this.y = Math.min(y1, this.y);
+    if (registro) this.texto(registro, { tamanho: 7.5, cor: CINZA });
   }
 }
 
@@ -133,7 +142,7 @@ function cabecalho(e: Escritor, logo: Awaited<ReturnType<PDFDocument["embedPng"]
   e.y = ALTURA - MARGEM - 88;
 }
 
-function avisoCancelamento(e: Escritor, d: DadosContrato, via: string) {
+async function avisoCancelamento(e: Escritor, d: DadosContrato, via: string) {
   e.titulo(`NOTICE OF CANCELLATION  (${via})`);
   e.campo("data_transacao", d.data, { rotulo: "Date of transaction", largura: 160 });
   e.texto(
@@ -146,7 +155,7 @@ function avisoCancelamento(e: Escritor, d: DadosContrato, via: string) {
   e.texto(`To cancel this transaction, mail or deliver a signed and dated copy of this cancellation notice, or any other written notice, to ${EMPRESA.nome}, ${EMPRESA.endereco}, not later than midnight of:`, { tamanho: 9, depois: 2 });
   e.campo("cancelar_ate", d.cancelarAte, { largura: 160 });
   e.texto("I hereby cancel this transaction.", { tamanho: 9, negrito: true });
-  e.assinatura("Buyer's signature", d.cliente.nome, "");
+  await e.assinatura("Buyer's signature", d.cliente.nome, "");
 }
 
 export async function gerarContratoPDF(d: DadosContrato) {
@@ -208,16 +217,25 @@ export async function gerarContratoPDF(d: DadosContrato) {
     "YOU, THE BUYER, MAY CANCEL THIS TRANSACTION AT ANY TIME PRIOR TO MIDNIGHT OF THE THIRD BUSINESS DAY AFTER THE DATE OF THIS TRANSACTION. SEE THE ATTACHED NOTICE OF CANCELLATION FORM FOR AN EXPLANATION OF THIS RIGHT.",
     { tamanho: 10, negrito: true },
   );
-  e.assinatura("Homeowner signature", d.cliente.nome, d.data);
-  e.assinatura(`Contractor signature - ${EMPRESA.nome}`, EMPRESA.responsavel, d.data);
+  const a = d.assinaturaCliente;
+  await e.assinatura("Homeowner signature", a?.nome ?? d.cliente.nome, a?.data ?? d.data, a?.png, a?.registro);
+  await e.assinatura(
+    `Contractor signature - ${EMPRESA.nome}`,
+    EMPRESA.responsavel,
+    d.data,
+    undefined,
+    a ? `Issued electronically by ${EMPRESA.nome} through its online proposal system.` : undefined,
+  );
 
   // Formulário de cancelamento em duas vias, cada uma na sua página (uma fica com o cliente)
   for (const via of ["Customer copy", "Contractor copy"]) {
     e.novaPagina();
     cabecalho(e, logo, negrito, fonte, "NOTICE OF CANCELLATION");
-    avisoCancelamento(e, d, via);
+    await avisoCancelamento(e, d, via);
   }
 
   doc.getForm().updateFieldAppearances(fonte);
+  // Assinado: campos só de leitura, para o PDF não ser mudado depois (flatten do pdf-lib deixa o arquivo com erro de xref)
+  if (d.assinaturaCliente) for (const f of doc.getForm().getFields()) f.enableReadOnly();
   return doc.save();
 }

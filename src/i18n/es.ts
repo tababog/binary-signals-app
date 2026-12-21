@@ -1003,5 +1003,9 @@ const es: Record<string, string> = {
   "{h} em {n} dia(s) · último {data}": "{h} en {n} día(s) · último {data}",
   "Sem valor da hora/diária no cadastro: o custo fica $0. Corrigir": "Sin valor por hora/diaria en el registro: el costo queda $0. Corregir",
   "Ver as horas dia a dia": "Ver las horas día a día",
+  "✍ Contrato assinado por {nome} em {data}": "✍ Contrato firmado por {nome} el {data}",
+  "📄 Baixar o contrato assinado (PDF)": "📄 Descargar el contrato firmado (PDF)",
+  "Esperando o cliente assinar o contrato (aparece para ele logo depois de aprovar).": "Esperando que el cliente firme el contrato (le aparece justo después de aprobar).",
+  "Contrato assinado": "Contrato firmado",
 };
 export default es;
