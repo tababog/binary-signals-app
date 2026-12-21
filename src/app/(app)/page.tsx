@@ -205,7 +205,7 @@ export default async function Painel() {
                       <span className="min-w-0">
                         <b>{r.orcamento.cliente.nome}</b> ·{" "}
                         <b className={r.resposta === "APROVADA" ? "text-emerald-800" : r.resposta === "RECUSADA" ? "text-red-800" : "text-amber-900"}>
-                          {t(RESPOSTAS_PROPOSTA[r.resposta as keyof typeof RESPOSTAS_PROPOSTA] ?? r.resposta ?? "")}
+                          {r.contratoAssinadoEm ? t("Contrato assinado") : t(RESPOSTAS_PROPOSTA[r.resposta as keyof typeof RESPOSTAS_PROPOSTA] ?? r.resposta ?? "")}
                         </b>
                         <span className="block text-stone-600">
                           {r.respondidaEm && `${data(r.respondidaEm)} ${hora(r.respondidaEm)}`}

@@ -10,7 +10,9 @@ import { EMPRESA } from "@/lib/empresa";
 const dolar = (c: number) => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: c % 100 ? 2 : 0 }).format(c / 100);
 
 const OBRIGADO: Record<string, string> = {
-  APROVADA: "Thank you! Your approval and signature were received. We will contact you shortly with the contract and the start date.",
+  APROVADA: EMPRESA.temContrato
+    ? "Thank you! Your approval and signature were received. Next step: sign your contract below."
+    : "Thank you! Your approval and signature were received. We will contact you shortly with the contract and the start date.",
   RECUSADA: "Thank you for letting us know. If anything changes, we would be glad to help with your project.",
   FALAR: `Thank you! ${EMPRESA.sociosOu} will contact you soon.`,
 };

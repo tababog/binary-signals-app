@@ -522,6 +522,18 @@ function PropostaCliente({
                       <p>{t("Opção aprovada: {opcao} · {valor}", { opcao: opcao.nome, valor: dinheiro(opcao.precoCent) })}</p>
                     )}
                     {p.aceitouExtras && <p>{t("✓ Aceitou que mudança no escopo é trabalho extra e pode ser cobrada à parte")}</p>}
+                    {p.resposta === "APROVADA" && EMPRESA.temContrato && (
+                      <div className={`mt-2 rounded-lg p-2 ${p.contratoAssinadoEm ? "bg-emerald-50 text-emerald-900" : "bg-amber-50 text-amber-900"}`}>
+                        {p.contratoAssinadoEm ? (
+                          <>
+                            <p className="font-semibold">{t("✍ Contrato assinado por {nome} em {data}", { nome: p.contratoNome ?? "", data: quando(p.contratoAssinadoEm) })}{p.contratoIp && ` · IP ${p.contratoIp}`}</p>
+                            <a href={`/p/${p.token}/contrato`} target="_blank" className="link font-semibold">{t("📄 Baixar o contrato assinado (PDF)")}</a>
+                          </>
+                        ) : (
+                          <p>{t("Esperando o cliente assinar o contrato (aparece para ele logo depois de aprovar).")}</p>
+                        )}
+                      </div>
+                    )}
                     {p.formaPagamento && (
                       <p>{t("Pagamento escolhido: {forma}", { forma: t(FORMAS_PAGAMENTO_PROPOSTA[p.formaPagamento as FormaPagamentoProposta]?.pt ?? p.formaPagamento) })}</p>
                     )}
