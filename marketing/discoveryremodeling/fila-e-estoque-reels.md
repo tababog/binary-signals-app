@@ -167,3 +167,4 @@ Pasta `reels-953/`. Nenhum agendado ainda.
 - Dom 20/12 12h ET: soprador (5 sites) NÃO publicado (o dia já tinha um Reel às 8h55 ET, cabana de Tioga, DhLDc-qIMrH; regra de 1 Reel por dia). Aprovado, no estoque, aguardando o Alessandro escolher o dia. Quando sair, vai também para o Facebook.
 - Seg 21/12: Instagram DESCONECTADO do Windsor (motivo: senha alterada). NÃO saíram a fachada de Elmira (12h ET) nem o TESTE soprador espalhada (18h ET). Os dois seguem aprovados, no estoque. Nada publica até o Alessandro reconectar (link enviado no chat em 21/12).
 - Ter 22/12 12h ET: Instagram continua desconectado (senha alterada). Escada NÃO publicada; segue aprovada, no estoque.
+- Ter 22/12 18h ET: ainda desconectado. TESTE 5 sites com casas no fundo NÃO publicado; segue aprovado, no estoque.
