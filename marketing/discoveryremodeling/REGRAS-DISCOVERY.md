@@ -612,3 +612,14 @@ Regras: usar a descrição do produto (interior/exterior, uso). Se uma linha nã
 - Vale para tudo: Reel, foto, carrossel (`create_multi_photo_post`) e story (`create_video_story` / `create_photo_story`).
 - Mesmas regras do Instagram: publicar UMA vez; se der timeout, NÃO repetir, conferir depois com `get_data` (connector `facebook_organic`, campos `post_id`, `post_message`, `post_created_time`).
 - Se o Facebook falhar, o Instagram continua valendo: avisar o Alessandro, sem repostar no Instagram.
+
+## 28/12 — Recibos e lançamentos: três lugares, o Excel é o principal
+
+- Todo recibo escaneado e todo lançamento vai para **três lugares**: a página da casa (Casas Discovery + Caixa),
+  a **pasta privada de recibos da casa no Drive** (a foto) e a **planilha "DESPESAS COM REFORMA" da casa**
+  (aba Lançamentos, que alimenta o Fluxo de Caixa).
+- **A planilha (Excel) é a principal**: o total dela tem que bater com o da página. Conferir depois de cada lançamento.
+- Conta que não existir no plano de contas da planilha: acrescentar no fim do plano e uma linha no Fluxo de Caixa
+  (dentro do intervalo do "Total de Saídas"), para o total somar.
+- Feito em 28/12 para a 953 (todos os lançamentos e todas as fotos). Outras casas: quando o Alessandro liberar.
+- As pastas de recibos continuam privadas (nunca compartilhar).
