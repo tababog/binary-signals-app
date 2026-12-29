@@ -1,12 +1,12 @@
 ﻿Data,Mes,Grupo,Categoria,Descricao,Valor,Tipo,Obs,Fora da lista
-29/05/2026,mai/26,Viagem,ALIMENTACAO,,13.34,Saída,,sim
-30/05/2026,mai/26,Viagem,ALIMENTACAO,,2.49,Saída,,sim
-30/05/2026,mai/26,Viagem,ALIMENTACAO,,47.81,Saída,,sim
-30/05/2026,mai/26,Viagem,ALIMENTACAO,,51.84,Saída,,sim
-30/05/2026,mai/26,Viagem,ALIMENTACAO,,14.26,Saída,,sim
+29/05/2026,mai/26,Viagem,ALIMENTACAO,,13.34,Saída,"Fora do caixa da casa desde 29/12: despesa de viagem do dono, coberta pela taxa de serviço de reforma. Lançar aqui seria cobrar duas vezes.",1
+30/05/2026,mai/26,Viagem,ALIMENTACAO,,2.49,Saída,"Fora do caixa da casa desde 29/12: despesa de viagem do dono, coberta pela taxa de serviço de reforma. Lançar aqui seria cobrar duas vezes.",1
+30/05/2026,mai/26,Viagem,ALIMENTACAO,,47.81,Saída,"Fora do caixa da casa desde 29/12: despesa de viagem do dono, coberta pela taxa de serviço de reforma. Lançar aqui seria cobrar duas vezes.",1
+30/05/2026,mai/26,Viagem,ALIMENTACAO,,51.84,Saída,"Fora do caixa da casa desde 29/12: despesa de viagem do dono, coberta pela taxa de serviço de reforma. Lançar aqui seria cobrar duas vezes.",1
+30/05/2026,mai/26,Viagem,ALIMENTACAO,,14.26,Saída,"Fora do caixa da casa desde 29/12: despesa de viagem do dono, coberta pela taxa de serviço de reforma. Lançar aqui seria cobrar duas vezes.",1
 30/05/2026,mai/26,Reforma,FERRAMENTAS,material filmagem memoria etc,382.27,Saída,,
-31/05/2026,mai/26,Viagem,ALIMENTACAO,,15.95,Saída,,sim
-31/05/2026,mai/26,Viagem,ALIMENTACAO,,24.50,Saída,,sim
+31/05/2026,mai/26,Viagem,ALIMENTACAO,,15.95,Saída,"Fora do caixa da casa desde 29/12: despesa de viagem do dono, coberta pela taxa de serviço de reforma. Lançar aqui seria cobrar duas vezes.",1
+31/05/2026,mai/26,Viagem,ALIMENTACAO,,24.50,Saída,"Fora do caixa da casa desde 29/12: despesa de viagem do dono, coberta pela taxa de serviço de reforma. Lançar aqui seria cobrar duas vezes.",1
 02/06/2026,jun/26,Entradas,Entrada de Investidores,Adriano,5800.00,Entrada,Datas e valores informados pelo Alessandro em 28/12; lidos da aba Discovery em 29/12,
 02/06/2026,jun/26,Entradas,Entrada de Investidores,Daniel,4000.00,Entrada,Datas e valores informados pelo Alessandro em 28/12; lidos da aba Discovery em 29/12,
 02/06/2026,jun/26,Taxas Discovery,TAXA DE SERVICO DE ARREMATE,"Taxa de serviço de arremate: $1,000.00 de dentro do aporte de entrada",1000.00,Saída,Data corrigida em 28/12 (antes 23/04): o dono informou a data certa do aporte de entrada,
@@ -25,14 +25,14 @@
 11/10/2026,out/26,Reforma,PORTAS,portas,100.00,Saída,,
 12/10/2026,out/26,Entradas,Entrada de Investidores,Discovery - aporte para reforma,8800.00,Entrada,Datas e valores informados pelo Alessandro em 28/12; lidos da aba Discovery em 29/12,
 12/10/2026,out/26,Taxas Discovery,TAXA DE SERVICO DE REFORMA,"Taxa de serviço de reforma: 10% do aporte de $8,800.00",880.00,Saída,"Regra de 15/11: 10% de cada aporte para reforma. Aporte de 12/10/2026, informado pelo Alessandro em 05/12",
-18/10/2026,out/26,Viagem,GASOLINA,"Cumberland Farms Stratford CT - diesel 19,7 gal",124.00,Saída,,sim
-18/10/2026,out/26,Viagem,ALIMENTACAO,Cumberland Farms Stratford CT - bebidas e lanche,13.57,Saída,,sim
+18/10/2026,out/26,Viagem,GASOLINA,"Cumberland Farms Stratford CT - diesel 19,7 gal",124.00,Saída,"Fora do caixa da casa desde 29/12: despesa de viagem do dono, coberta pela taxa de serviço de reforma. Lançar aqui seria cobrar duas vezes.",1
+18/10/2026,out/26,Viagem,ALIMENTACAO,Cumberland Farms Stratford CT - bebidas e lanche,13.57,Saída,"Fora do caixa da casa desde 29/12: despesa de viagem do dono, coberta pela taxa de serviço de reforma. Lançar aqui seria cobrar duas vezes.",1
 19/10/2026,out/26,Reforma,LIXO,"Chemung Landfill - ticket 640318 (lixo, móveis, colchão)",133.27,Saída,,
 19/10/2026,out/26,Reforma,LIXO,"Chemung Landfill - ticket 640340 (lixo, móveis, colchões)",145.71,Saída,,
 19/10/2026,out/26,Reforma,LIXO,"Chemung Landfill - ticket 640365 (lixo, móvel, colchão)",111.63,Saída,,
 19/10/2026,out/26,Reforma,LIXO,Chemung Landfill - ticket 640402 (lixo),40.19,Saída,,
-19/10/2026,out/26,Viagem,ALIMENTACAO,Dunkin Elmira - café da manhã,26.54,Saída,,sim
-19/10/2026,out/26,Viagem,ALIMENTACAO,Buffalo Wild Wings - jantar,24.66,Saída,"$21,05 + gorjeta; total escrito à mão no recibo",sim
+19/10/2026,out/26,Viagem,ALIMENTACAO,Dunkin Elmira - café da manhã,26.54,Saída,"Fora do caixa da casa desde 29/12: despesa de viagem do dono, coberta pela taxa de serviço de reforma. Lançar aqui seria cobrar duas vezes.",1
+19/10/2026,out/26,Viagem,ALIMENTACAO,Buffalo Wild Wings - jantar,24.66,Saída,"$21,05 + gorjeta; total escrito à mão no recibo | Fora do caixa da casa desde 29/12: despesa de viagem do dono, coberta pela taxa de serviço de reforma. Lançar aqui seria cobrar duas vezes.",1
 19/10/2026,out/26,Reforma,LIMPEZA INICIAL,Zelle Chase - Adin Contractor (Adin Velasquez Perez),800.00,Saída,Categoria escolhida pelo dono na página,
 20/10/2026,out/26,Reforma,PERMIT,City of Elmira - permit 202600902 (remodel & repair + roof & siding),185.00,Saída,,
 20/10/2026,out/26,Custos fixos,AGUA,Elmira Water Board - água,113.19,Saída,,
@@ -243,7 +243,7 @@
 08/12/2026,dez/26,Reforma,ENCANAMENTO,"Lowe's Elmira - cano preto 3/4x48, tê de ferro preto 3/4, cap PVC 2in, luva PVC 2x1-1/2, tubo de extensão 1-1/4x6, c/ imposto",49.65,Saída,"Lançado em 09/12. Recibo de $320,85 dividido: parte de encanamento",
 08/12/2026,dez/26,Reforma,DECK,"Lowe's Elmira - parafusos para deck 2-1/2in (1 lb), tábua tratada 1x8x8, c/ imposto",21.16,Saída,"Lançado em 09/12. Recibo de $320,85 dividido: parte do deck",
 08/12/2026,dez/26,Reforma,ELETRICA,"Lowe's Elmira - espelhos duplos Decora (2), soquete de lâmpada 600W, c/ imposto",9.39,Saída,"Lançado em 09/12. Recibo de $320,85 dividido: parte de elétrica",
-08/12/2026,dez/26,Viagem,ALIMENTACAO,Lowe's Elmira - Coca-Cola e batata Lay's,6.32,Saída,"Lançado em 09/12. Recibo de $320,85 dividido: lanche. Pendente $75,87: tinta urethane door & trim e stack boot de duto",sim
+08/12/2026,dez/26,Viagem,ALIMENTACAO,Lowe's Elmira - Coca-Cola e batata Lay's,6.32,Saída,"Lançado em 09/12. Recibo de $320,85 dividido: lanche. Pendente $75,87: tinta urethane door & trim e stack boot de duto | Fora do caixa da casa desde 29/12: despesa de viagem do dono, coberta pela taxa de serviço de reforma. Lançar aqui seria cobrar duas vezes.",1
 08/12/2026,dez/26,Outros,OUTROS,"Walmart Horseheads - varão do box, cortina e argolas do chuveiro, toalha, esponjas, sabonete líquido e camiseta, c/ imposto",43.64,Saída,Lançado em 10/12. Categoria escolhida pelo dono na página,
 09/12/2026,dez/26,Reforma,ENCANAMENTO,"Chapel Lumber Elmira - porca slip nut 1-1/4, c/ imposto",1.93,Saída,Lançado em 09/12. Pago em dinheiro,
 09/12/2026,dez/26,Reforma,DECK,"Lowe's Elmira - decking 5/4x6x10, 4x4x8 tratado, parafusos estruturais 4-1/2in, c/ imposto",49.61,Saída,"Lançado em 09/12. Recibo de $55,24 dividido: parte do deck",
@@ -258,7 +258,7 @@
 21/12/2026,dez/26,Reforma,BANHEIRO,"Lowe's Elmira - perfil Jolly PVC 3/8 para azulejo, varão cromado do box 72in, c/ imposto",34.84,Saída,"Lançado em 23/12. Recibo de $500,64 dividido: parte de banheiro",
 21/12/2026,dez/26,Reforma,APPLIANCES,"Lowe's Elmira - saídas de ventilação 4in com veneziana (2), fita Nashua, c/ imposto",20.97,Saída,"Lançado em 23/12. Recibo de $500,64 dividido: parte de appliances. Fita Nashua ($6,65) posta aqui por dedução (duto da secadora): conferir",
 21/12/2026,dez/26,Reforma,ENCANAMENTO,"Lowe's Elmira - fita veda-rosca, luva de ferro 3/4x1/2, abraçadeira #8, c/ imposto",10.79,Saída,"Lançado em 23/12. Recibo de $500,64 dividido: parte de encanamento",
-21/12/2026,dez/26,Viagem,ALIMENTACAO,Lowe's Elmira - energético Alani e Doritos,7.24,Saída,"Lançado em 23/12. Recibo de $500,64 dividido: lanche",sim
+21/12/2026,dez/26,Viagem,ALIMENTACAO,Lowe's Elmira - energético Alani e Doritos,7.24,Saída,"Lançado em 23/12. Recibo de $500,64 dividido: lanche | Fora do caixa da casa desde 29/12: despesa de viagem do dono, coberta pela taxa de serviço de reforma. Lançar aqui seria cobrar duas vezes.",1
 21/12/2026,dez/26,Reforma,ENCANAMENTO,"Home Depot Painted Post NY - adaptador de latão flare 1/2 x MIP 1/2, niple preto 3/8x3, c/ imposto",9.30,Saída,Lançado em 23/12.,
 21/12/2026,dez/26,Outros,OUTROS,"Lowe's Elmira - fluido de diesel (DEF) 2,5 gal, c/ imposto",18.45,Saída,"Lançado em 23/12. Recibo de $500,64 dividido: última parte. Categoria escolhida pelo dono na página",
 21/12/2026,dez/26,Reforma,LIXA DO PISO,Zelle - Jouberth Munhoz - lixa do piso (2º pagamento),600.00,Saída,Lançado em 23/12. Categoria escolhida pelo dono na página. Comprovante sem data: usada 21/12 (dia do envio; print das 10:18). Conferir a data,
@@ -279,3 +279,8 @@
 23/12/2026,dez/26,Reforma,MAO DE OBRA - REFORMA GERAL,Zelle - Adin Contractor - mão de obra,2400.00,Saída,Lançado em 28/12 pelo botão Lançar agora. Categoria escolhida pelo dono na página. Data 23/12 confirmada pelo dono em 28/12,
 28/12/2026,dez/26,Entradas,Entrada de Investidores,Discovery - aporte (data confirmada pelo dono),13100.00,Entrada,Datas e valores informados pelo Alessandro em 28/12; lidos da aba Discovery em 29/12,
 28/12/2026,dez/26,Taxas Discovery,TAXA DE SERVICO DE REFORMA,"Taxa de serviço de reforma: 10% do aporte de $13,100.00",1310.00,Saída,Regra de 15/11: 10% de cada aporte para reforma. Aporte de 28/12/2026. Lançada em 29/12: a conferência mostrou que era a única das catorze que faltava,
+29/07/2026,jul/26,Custos fixos,SEGURO MENSAL,Seguro (lançamento manual),276.90,Saída,"Lançamento manual do dono, criado em 28/12 e lançado na página em 28/12 pelo botão Lançar agora. Trazido para o razão em 29/12",
+26/10/2026,out/26,Custos fixos,SEGURO MENSAL,Seguro (lançamento manual),136.22,Saída,"Lançamento manual do dono, criado em 28/12 e lançado na página em 28/12 pelo botão Lançar agora. Trazido para o razão em 29/12",
+13/12/2026,dez/26,Custos fixos,AGUA,Água (lançamento manual),32.79,Saída,"Lançamento manual do dono, criado em 28/12 e lançado na página em 28/12 pelo botão Lançar agora. Trazido para o razão em 29/12",
+15/11/2026,nov/26,Reforma,ELETRICA,"Amazon - ventilador de teto flush mount 42in (pedido 111-2352483-8026603), c/ imposto",68.25,Saída,Lançado na página em 29/12 pelo botão Lançar agora. Pago no cartão final 9901,
+15/11/2026,nov/26,Reforma,ELETRICA,"Amazon - arandela LED 12W (pedido 111-0444774-8910645), c/ imposto",29.37,Saída,"Lançado na página em 29/12 pelo botão Lançar agora. Inclui cupom de -$4,80. O cartão não aparece no print: conferir",
